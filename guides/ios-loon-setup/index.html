@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-base="../..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iOS Loon 代理客户端订阅导入与插件分流教程 | vpncloud.blog</title>
+  <meta name="description" content="介绍苹果 iOS 客户端 Loon 添加节点订阅、设置策略组图标与安装常用去广告/流媒体分流插件的完整步骤。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://vpncloud.blog/guides/ios-loon-setup/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="vpncloud.blog">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="iOS Loon 代理客户端订阅导入与插件分流教程 | vpncloud.blog">
+  <meta property="og:description" content="介绍苹果 iOS 客户端 Loon 添加节点订阅、设置策略组图标与安装常用去广告/流媒体分流插件的完整步骤。">
+  <meta property="og:url" content="https://vpncloud.blog/guides/ios-loon-setup/">
+  <meta property="og:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="iOS Loon 代理客户端订阅导入与插件分流教程 | vpncloud.blog">
+  <meta name="twitter:description" content="介绍苹果 iOS 客户端 Loon 添加节点订阅、设置策略组图标与安装常用去广告/流媒体分流插件的完整步骤。">
+  <meta name="twitter:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://vpncloud.blog/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://vpncloud.blog/guides/"},{"@type":"ListItem","position":3,"name":"iOS Loon 客户端配置与插件管理教程","item":"https://vpncloud.blog/guides/ios-loon-setup/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"iOS Loon 客户端配置与插件管理教程","description":"介绍苹果 iOS 客户端 Loon 添加节点订阅、设置策略组图标与安装常用去广告/流媒体分流插件的完整步骤。","datePublished":"2026-12-01","dateModified":"2026-12-02","author":{"@type":"Organization","name":"vpncloud.blog"},"publisher":{"@type":"Organization","name":"vpncloud.blog"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">VC</span>
+        <span>vpncloud.blog</span>
+        <span class="brand-tag">中文机场资讯</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html" aria-current="page">使用教程</a><a href="../../blog/index.html">博客文章</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-icon" data-open-search aria-label="站内搜索">
+          <span>搜索</span>
+        </button>
+        <button type="button" id="mobile-menu-toggle" class="btn-icon mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="展开导航菜单">
+          <span>菜单</span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="移动端导航">
+      <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html" aria-current="page">使用教程</a><a href="../../blog/index.html">博客文章</a>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb" aria-label="面包屑导航"><div class="container"><ol><li><a href="../../index.html">首页</a></li><li><a href="../../guides/index.html">使用教程</a></li><li aria-current="page">iOS 教程</li></ol></div></nav>
+
+  <main>
+    
+      <section class="page-header">
+        <div class="container">
+          <div class="badge-row"><span class="badge badge-blue">iOS</span><span class="badge">推荐工具：Loon</span></div>
+          <h1>iOS Loon 客户端配置与插件管理教程</h1>
+          <div class="page-meta">
+            <span>发布日期：2026-12-01</span>
+            <span>最后更新：2026-12-02</span>
+          </div>
+        </div>
+      </section>
+      <div class="container content-layout">
+        <article class="prose">
+          <div class="callout callout-info">
+            <div class="callout-title">快速结论</div>
+            <p style="margin:0;">Loon 既支持直接导入单条订阅链接，也支持通过一键配置 URL（Loon 托管配置）同时获取节点与分流规则；日常保持运行模式为「自动分流」即可。</p>
+          </div>
+
+          <h2>详细配置步骤</h2>
+          
+          <h3>1. 导入节点或托管配置</h3>
+          <p>在机场面板复制 Loon 订阅链接（或通用节点订阅）。打开 Loon →「节点 → 节点订阅 → +」，粘贴订阅 URL 并点击更新。</p>
+          <h3>2. 确认分流规则已加载</h3>
+          <p>进入「分流」页面检查是否包含国内直连（DIRECT）与海外代理（PROXY）规则；若仅有节点无规则，建议导入基础分流规则配置。</p>
+          <h3>3. 在首页开启 VPN 开关</h3>
+          <p>回到「仪表盘」将运行模式选为「自动分流」，打开顶部连接开关并授予系统 VPN 权限。</p>
+          <h3>4. 节点测速与切换</h3>
+          <p>点击「节点」或「策略组」右侧测速按钮，选取响应稳定的区域节点。</p>
+
+          <h2>常见问题与排错技巧</h2>
+          <ul>
+            <li>Loon 的插件机制（Plugin）功能强大，但只建议从可信开源仓库安装精简规则插件，避免引入不明脚本影响稳定性。</li>
+          </ul>
+
+          <h2>相关知识百科</h2>
+          <ul>
+            <li><a href="../../glossary/clash-rules-tun/index.html">Clash 分流规则与 TUN 模式详解</a></li>
+          </ul>
+        </article>
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>其他平台教程</h3>
+            <ul class="sidebar-list">
+              <li><a href="../../guides/ios/index.html">iOS 客户端教程</a></li><li><a href="../../guides/ios-stash-rule-setup/index.html">iOS 客户端教程</a></li><li><a href="../../guides/ios-quantumult-x-setup/index.html">iOS 客户端教程</a></li><li><a href="../../guides/ios-singbox-setup/index.html">iOS 客户端教程</a></li><li><a href="../../guides/windows/index.html">Windows 客户端教程</a></li><li><a href="../../guides/android/index.html">Android 客户端教程</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>新手相关推荐</h3>
+            <ul class="sidebar-list">
+              <li><a href="../../recommend/beginner/index.html">新手入门梯子推荐</a></li>
+              <li><a href="../../blog/how-to-choose-airport-2026/index.html">新手如何挑选靠谱机场</a></li>
+              <li><a href="../../compare/index.html">机场参数横向对比</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>vpncloud.blog</h3>
+          <p style="font-size:0.86rem;line-height:1.6;margin:0;color:#94a3b8;">专注中文机场推荐、VPN 节点资料整理、透明单价计算与多平台客户端配置教程。坚持客观核验与明确披露未核实信息。</p>
+        </div>
+        <div>
+          <h3>核心栏目</h3>
+          <ul>
+            <li><a href="../../index.html">网站首页</a></li>
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/index.html">多维排行榜</a></li>
+            <li><a href="../../airport/index.html">机场资料库</a></li>
+            <li><a href="../../review/index.html">独立资料评测</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>教程与百科</h3>
+          <ul>
+            <li><a href="../../guides/windows/index.html">Windows 教程</a></li>
+            <li><a href="../../guides/android/index.html">Android 教程</a></li>
+            <li><a href="../../guides/ios/index.html">iOS 教程</a></li>
+            <li><a href="../../guides/macos/index.html">macOS 教程</a></li>
+            <li><a href="../../glossary/index.html">知识百科词条</a></li>
+            <li><a href="../../blog/index.html">选购指南文章</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>站点规范与政策</h3>
+          <ul>
+            <li><a href="../../editorial-policy/index.html">编辑政策与核验标准</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式与纠错</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+            <li><a href="../../sitemap-index.xml">站点地图 (Sitemap)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 vpncloud.blog · 资料核验更新：2026-12-02</span>
+        <span>本站仅做公开技术资料整理与网络工具科普，不提供任何代理节点售卖服务。</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="search-modal" class="search-backdrop" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="search-dialog">
+      <div class="search-head">
+        <label id="search-modal-title" for="site-search-input" class="sr-only">搜索本站机场、评测、教程与百科</label>
+        <input id="site-search-input" type="search" placeholder="搜索机场名称、性价比排行、Clash 教程或术语（Esc 关闭）" autocomplete="off">
+        <button type="button" id="site-search-close" class="btn btn-secondary btn-sm">关闭</button>
+      </div>
+      <div id="site-search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="../../js/search-index.js"></script>
+  <script src="../../js/main.js"></script>
+  
+</body>
+</html>

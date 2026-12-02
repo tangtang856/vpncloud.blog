@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-base="../..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>公司内网办公 VPN 与个人代理客户端同时使用的路由冲突解决 | vpncloud.blog</title>
+  <meta name="description" content="解决程序员和远程办公族在同时打开 EasyConnect / Cisco AnyConnect / WireGuard 与 Clash 时互相顶掉断网的问题。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://vpncloud.blog/blog/dual-vpn-company-intranet/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="vpncloud.blog">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="公司内网办公 VPN 与个人代理客户端同时使用的路由冲突解决 | vpncloud.blog">
+  <meta property="og:description" content="解决程序员和远程办公族在同时打开 EasyConnect / Cisco AnyConnect / WireGuard 与 Clash 时互相顶掉断网的问题。">
+  <meta property="og:url" content="https://vpncloud.blog/blog/dual-vpn-company-intranet/">
+  <meta property="og:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="公司内网办公 VPN 与个人代理客户端同时使用的路由冲突解决 | vpncloud.blog">
+  <meta name="twitter:description" content="解决程序员和远程办公族在同时打开 EasyConnect / Cisco AnyConnect / WireGuard 与 Clash 时互相顶掉断网的问题。">
+  <meta name="twitter:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://vpncloud.blog/"},{"@type":"ListItem","position":2,"name":"博客文章","item":"https://vpncloud.blog/blog/"},{"@type":"ListItem","position":3,"name":"公司内网 VPN 与个人机场代理共存的路由冲突解决方案","item":"https://vpncloud.blog/blog/dual-vpn-company-intranet/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"公司内网 VPN 与个人机场代理共存的路由冲突解决方案","description":"解决程序员和远程办公族在同时打开 EasyConnect / Cisco AnyConnect / WireGuard 与 Clash 时互相顶掉断网的问题。","datePublished":"2026-12-01","dateModified":"2026-12-02","author":{"@type":"Organization","name":"vpncloud.blog"},"publisher":{"@type":"Organization","name":"vpncloud.blog"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">VC</span>
+        <span>vpncloud.blog</span>
+        <span class="brand-tag">中文机场资讯</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html">使用教程</a><a href="../../blog/index.html" aria-current="page">博客文章</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-icon" data-open-search aria-label="站内搜索">
+          <span>搜索</span>
+        </button>
+        <button type="button" id="mobile-menu-toggle" class="btn-icon mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="展开导航菜单">
+          <span>菜单</span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="移动端导航">
+      <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html">使用教程</a><a href="../../blog/index.html" aria-current="page">博客文章</a>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb" aria-label="面包屑导航"><div class="container"><ol><li><a href="../../index.html">首页</a></li><li><a href="../../blog/index.html">博客文章</a></li><li aria-current="page">公司内网 VPN 与个人机场代理共存的路由冲突解决方案</li></ol></div></nav>
+
+  <main>
+    
+      <section class="page-header">
+        <div class="container">
+          <div class="badge-row"><span class="badge badge-blue">故障排查</span></div>
+          <h1>公司内网 VPN 与个人机场代理共存的路由冲突解决方案</h1>
+          <div class="page-meta">
+            <span>发布：2026-12-01</span>
+            <span>更新：2026-12-02</span>
+            <span>预计阅读：4 分钟</span>
+          </div>
+        </div>
+      </section>
+      <div class="container content-layout">
+        <article class="prose">
+          <div class="callout callout-info">
+            <div class="callout-title">核心结论（快速回答）</div>
+            <p style="margin:0;">两个同时试图接管全局路由表（TUN 虚拟网卡）的软件必然打架。最稳妥的共存办法是：**关闭个人机场客户端的 TUN 模式，只保留「系统代理」**，让公司 VPN 走虚拟网卡接管内网 IP 段，同时在 Clash 规则中把公司内网域名设为 `DIRECT` 直连。</p>
+          </div>
+
+          
+          <h2 id="s1">一、为什么两个 TUN 不能同时开</h2>
+          <p>公司 VPN 客户端（如 AnyConnect、FortiClient、EasyConnect）与 Clash TUN 模式都会修改操作系统的 `0.0.0.0/0` 默认路由跃点数，后启动的一方会劫持另一方的出口导致内网彻底失联或外网彻底断开。</p>
+          
+          <h2 id="s2">二、零冲突标准操作流程</h2>
+          <p>1）完全关闭个人代理客户端的 TUN 模式；2）先连接公司办公 VPN；3）打开个人代理客户端且仅开启「系统代理（HTTP/SOCKS）」，并在代理规则前置加入公司内网域名/IP 段走 `DIRECT`。</p>
+          
+          <h2 id="s3">三、更彻底的物理/软件隔离技巧</h2>
+          <p>如果公司 VPN 严格禁止任何本地代理共存，可将公司内网工作环境放进独立浏览器配置或虚拟机/容器内隔离。</p>
+          
+
+          <h2>常见问题（FAQ）</h2>
+          <div class="faq-list">
+            
+            <details class="faq-item">
+              <summary>只在系统代理下用浏览器，怎么让内网 OA 系统不被代理？</summary>
+              <div class="faq-body">在 Clash Verge Rev 的设置「绕过列表（Bypass）」中添加公司内网域名后缀及 `10.0.0.0/8;172.16.0.0/12;192.168.0.0/16`。</div>
+            </details>
+          </div>
+
+          <h2>参考来源与延伸阅读</h2>
+          <ul>
+            <li>vpncloud.blog 常见故障排查与安全实务文档（2026-12）</li>
+            <li><a href="../../blog/system-proxy-vs-tun-mode/index.html">系统代理 vs TUN 模式对比</a></li><li><a href="../../blog/mtu-packet-fragmentation-fix/index.html">MTU 与大包分片排查指南</a></li>
+          </ul>
+        </article>
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>文章目录</h3>
+            <ul class="sidebar-list">
+              <li><a href="#s1">一、为什么两个 TUN 不能同时开</a></li><li><a href="#s2">二、零冲突标准操作流程</a></li><li><a href="#s3">三、更彻底的物理/软件隔离技巧</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>更多相关文章</h3>
+            <ul class="sidebar-list">
+              <li><a href="../../blog/ip-v4-vs-ipv6-proxy-nodes/index.html">开启本地 IPv6 后代理变慢、AI 报错或漏分流的排查指南</a></li><li><a href="../../blog/node-timeout-troubleshooting/index.html">机场所有节点突然全部超时（Timeout）的 6 步排查指南</a></li><li><a href="../../blog/system-time-sync-tls-error/index.html">系统时间误差导致代理全部连不上的原理与修复</a></li><li><a href="../../blog/clash-proxy-leftover-no-internet/index.html">退出代理软件后国内网页也打不开？系统代理残留一键清理</a></li><li><a href="../../blog/airport-subscription-download-fail/index.html">更新机场订阅失败（超时 / 403 / SSL 错误）解决指南</a></li><li><a href="../../blog/windows-uwp-loopback-fix/index.html">Windows 微软商店与 UWP 应用代理无法联网解决方案</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>vpncloud.blog</h3>
+          <p style="font-size:0.86rem;line-height:1.6;margin:0;color:#94a3b8;">专注中文机场推荐、VPN 节点资料整理、透明单价计算与多平台客户端配置教程。坚持客观核验与明确披露未核实信息。</p>
+        </div>
+        <div>
+          <h3>核心栏目</h3>
+          <ul>
+            <li><a href="../../index.html">网站首页</a></li>
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/index.html">多维排行榜</a></li>
+            <li><a href="../../airport/index.html">机场资料库</a></li>
+            <li><a href="../../review/index.html">独立资料评测</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>教程与百科</h3>
+          <ul>
+            <li><a href="../../guides/windows/index.html">Windows 教程</a></li>
+            <li><a href="../../guides/android/index.html">Android 教程</a></li>
+            <li><a href="../../guides/ios/index.html">iOS 教程</a></li>
+            <li><a href="../../guides/macos/index.html">macOS 教程</a></li>
+            <li><a href="../../glossary/index.html">知识百科词条</a></li>
+            <li><a href="../../blog/index.html">选购指南文章</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>站点规范与政策</h3>
+          <ul>
+            <li><a href="../../editorial-policy/index.html">编辑政策与核验标准</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式与纠错</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+            <li><a href="../../sitemap-index.xml">站点地图 (Sitemap)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 vpncloud.blog · 资料核验更新：2026-12-02</span>
+        <span>本站仅做公开技术资料整理与网络工具科普，不提供任何代理节点售卖服务。</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="search-modal" class="search-backdrop" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="search-dialog">
+      <div class="search-head">
+        <label id="search-modal-title" for="site-search-input" class="sr-only">搜索本站机场、评测、教程与百科</label>
+        <input id="site-search-input" type="search" placeholder="搜索机场名称、性价比排行、Clash 教程或术语（Esc 关闭）" autocomplete="off">
+        <button type="button" id="site-search-close" class="btn btn-secondary btn-sm">关闭</button>
+      </div>
+      <div id="site-search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="../../js/search-index.js"></script>
+  <script src="../../js/main.js"></script>
+  
+</body>
+</html>

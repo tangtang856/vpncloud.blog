@@ -53,15 +53,19 @@
     
     <section class="page-header">
       <div class="container">
-        <h1>多平台代理客户端使用教程中心</h1>
-        <p class="section-sub">覆盖 Windows、Android、iOS、macOS 四大操作系统与订阅链接导入基础教程，图文步骤清晰，安全避免来历不明软件。</p>
+        <h1>多平台代理客户端使用教程中心（共 30 篇）</h1>
+        <p class="section-sub">覆盖 Windows、Android、iOS、macOS、Linux、OpenWrt 软路由、Apple TV、游戏主机及开发者工具配置。</p>
       </div>
     </section>
     <section class="section">
       <div class="container">
-        <div class="grid grid-3">
+        <div class="filter-bar" data-filter-group="guides-all-grid">
+          <button type="button" class="filter-btn is-active" data-filter="all">全部教程 (30)</button>
+          <button type="button" class="filter-btn" data-filter="Windows">Windows</button><button type="button" class="filter-btn" data-filter="Android">Android</button><button type="button" class="filter-btn" data-filter="iOS">iOS</button><button type="button" class="filter-btn" data-filter="macOS">macOS</button><button type="button" class="filter-btn" data-filter="通用基础">通用基础</button><button type="button" class="filter-btn" data-filter="Linux">Linux</button><button type="button" class="filter-btn" data-filter="OpenWrt 软路由">OpenWrt 软路由</button><button type="button" class="filter-btn" data-filter="Apple TV (tvOS)">Apple TV (tvOS)</button><button type="button" class="filter-btn" data-filter="游戏主机">游戏主机</button><button type="button" class="filter-btn" data-filter="开发工具">开发工具</button><button type="button" class="filter-btn" data-filter="规则进阶">规则进阶</button><button type="button" class="filter-btn" data-filter="安全防泄露">安全防泄露</button>
+        </div>
+        <div id="guides-all-grid" class="grid grid-3">
           
-          <article class="card">
+          <article class="card" data-tags="Windows">
             <div class="badge-row"><span class="badge badge-blue">Windows</span><span class="badge">Clash Verge Rev / v2rayN</span></div>
             <h3><a href="../guides/windows/index.html">Windows 电脑端代理客户端配置教程</a></h3>
             <p>手把手演示 Windows 系统如何使用 Clash Verge Rev 与 v2rayN 导入机场订阅链接、开启系统代理与规则分流。</p>
@@ -69,7 +73,7 @@
               <a class="btn btn-primary btn-sm" href="../guides/windows/index.html">阅读教程</a>
             </div>
           </article>
-          <article class="card">
+          <article class="card" data-tags="Android">
             <div class="badge-row"><span class="badge badge-blue">Android</span><span class="badge">Clash Meta for Android / v2rayNG</span></div>
             <h3><a href="../guides/android/index.html">Android 手机端代理客户端配置教程</a></h3>
             <p>详细介绍安卓手机端使用 Clash Meta for Android 与 v2rayNG 导入 VPN 机场订阅、设置自动更新与电池白名单的方法。</p>
@@ -77,7 +81,7 @@
               <a class="btn btn-primary btn-sm" href="../guides/android/index.html">阅读教程</a>
             </div>
           </article>
-          <article class="card">
+          <article class="card" data-tags="iOS">
             <div class="badge-row"><span class="badge badge-blue">iOS</span><span class="badge">Shadowrocket / Stash / Quantumult X</span></div>
             <h3><a href="../guides/ios/index.html">iOS iPhone/iPad 代理客户端配置教程</a></h3>
             <p>说明 iOS 设备如何通过非国区 Apple ID 安装 Shadowrocket（小火箭）或 Stash，安全导入机场订阅与配置分流。</p>
@@ -85,7 +89,7 @@
               <a class="btn btn-primary btn-sm" href="../guides/ios/index.html">阅读教程</a>
             </div>
           </article>
-          <article class="card">
+          <article class="card" data-tags="macOS">
             <div class="badge-row"><span class="badge badge-blue">macOS</span><span class="badge">Clash Verge Rev / Surge / Stash for Mac</span></div>
             <h3><a href="../guides/macos/index.html">macOS 苹果电脑代理客户端配置教程</a></h3>
             <p>讲解 MacBook / iMac（Apple Silicon 与 Intel）使用 Clash Verge Rev 配置机场节点、终端代理与增强模式的完整步骤。</p>
@@ -93,12 +97,212 @@
               <a class="btn btn-primary btn-sm" href="../guides/macos/index.html">阅读教程</a>
             </div>
           </article>
-          <article class="card">
+          <article class="card" data-tags="通用基础">
             <div class="badge-row"><span class="badge badge-blue">通用基础</span><span class="badge">Clash Verge Rev / Shadowrocket / v2rayN / sing-box</span></div>
             <h3><a href="../guides/subscription-setup/index.html">机场订阅链接导入与分流基础教程</a></h3>
             <p>一文讲清什么是机场订阅链接（Subscription URL）、不同客户端格式区别、如何安全重置订阅以及如何排查节点超时。</p>
             <div class="card-foot">
               <a class="btn btn-primary btn-sm" href="../guides/subscription-setup/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-tags="Windows">
+            <div class="badge-row"><span class="badge badge-blue">Windows</span><span class="badge">v2rayN / Xray-core / sing-box</span></div>
+            <h3><a href="../guides/windows-v2rayn-setup/index.html">Windows v2rayN 配置与内核管理教程</a></h3>
+            <p>手把手讲解 Windows 端 v2rayN 客户端下载、Xray/sing-box 核心切换、订阅导入以及绕过大陆路由配置。</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="../guides/windows-v2rayn-setup/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-tags="Windows">
+            <div class="badge-row"><span class="badge badge-blue">Windows</span><span class="badge">Clash Verge Rev / Mihomo</span></div>
+            <h3><a href="../guides/windows-clash-tun-mode/index.html">Windows Clash Verge Rev 开启 TUN 虚拟网卡教程</a></h3>
+            <p>解决开启系统代理后 Discord、Steam、终端或游戏仍无法走代理的问题，详细演示服务模式安装与 TUN 接管。</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="../guides/windows-clash-tun-mode/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-tags="Windows">
+            <div class="badge-row"><span class="badge badge-blue">Windows</span><span class="badge">NekoBox / NekoRay / sing-box</span></div>
+            <h3><a href="../guides/windows-nekoray-setup/index.html">Windows NekoBox 客户端配置教程</a></h3>
+            <p>介绍轻量开源多协议客户端 NekoBox for PC 的订阅管理、sing-box 内核开启与 TUN 分流操作步骤。</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="../guides/windows-nekoray-setup/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-tags="Android">
+            <div class="badge-row"><span class="badge badge-blue">Android</span><span class="badge">v2rayNG</span></div>
+            <h3><a href="../guides/android-v2rayng-setup/index.html">Android v2rayNG 进阶配置与分应用代理教程</a></h3>
+            <p>演示安卓手机使用 v2rayNG 导入机场订阅、开启绕过局域网与大陆、以及设置微信/银行 App 绕过代理的方法。</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="../guides/android-v2rayng-setup/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-tags="Android">
+            <div class="badge-row"><span class="badge badge-blue">Android</span><span class="badge">sing-box for Android (SFA)</span></div>
+            <h3><a href="../guides/android-singbox-setup/index.html">Android sing-box 客户端配置指南</a></h3>
+            <p>讲解安卓平台使用官方 sing-box（SFA）导入机场 sing-box 订阅配置、切换出站节点组与防杀后台设置。</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="../guides/android-singbox-setup/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-tags="Android">
+            <div class="badge-row"><span class="badge badge-blue">Android</span><span class="badge">Surfboard</span></div>
+            <h3><a href="../guides/android-surfboard-setup/index.html">Android Surfboard 代理客户端配置教程</a></h3>
+            <p>演示安卓端轻量级 Surge 兼容客户端 Surfboard 导入机场订阅、节点分组测速与自动分流设置。</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="../guides/android-surfboard-setup/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-tags="iOS">
+            <div class="badge-row"><span class="badge badge-blue">iOS</span><span class="badge">Stash</span></div>
+            <h3><a href="../guides/ios-stash-rule-setup/index.html">iOS Stash 客户端进阶配置与规则覆写教程</a></h3>
+            <p>讲解苹果 iPhone/iPad 上 Stash 客户端导入 Clash 订阅、使用覆写（Override）锁定 ChatGPT 节点与开启 iCloud 同步。</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="../guides/ios-stash-rule-setup/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-tags="iOS">
+            <div class="badge-row"><span class="badge badge-blue">iOS</span><span class="badge">Quantumult X</span></div>
+            <h3><a href="../guides/ios-quantumult-x-setup/index.html">iOS Quantumult X（圈 X）入门配置教程</a></h3>
+            <p>详细说明 iPhone 用户如何在 Quantumult X 中添加机场节点订阅（Resource）、配置基础分流策略并解决常见超时报错。</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="../guides/ios-quantumult-x-setup/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-tags="iOS">
+            <div class="badge-row"><span class="badge badge-blue">iOS</span><span class="badge">Loon</span></div>
+            <h3><a href="../guides/ios-loon-setup/index.html">iOS Loon 客户端配置与插件管理教程</a></h3>
+            <p>介绍苹果 iOS 客户端 Loon 添加节点订阅、设置策略组图标与安装常用去广告/流媒体分流插件的完整步骤。</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="../guides/ios-loon-setup/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-tags="iOS">
+            <div class="badge-row"><span class="badge badge-blue">iOS</span><span class="badge">sing-box for iOS (SFI)</span></div>
+            <h3><a href="../guides/ios-singbox-setup/index.html">iOS 免费开源客户端 sing-box（SFI）使用教程</a></h3>
+            <p>不想花钱买付费软件？演示如何在非国区 App Store 免费下载官方 sing-box for iOS 并导入机场 JSON 订阅。</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="../guides/ios-singbox-setup/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-tags="macOS">
+            <div class="badge-row"><span class="badge badge-blue">macOS</span><span class="badge">Surge for Mac</span></div>
+            <h3><a href="../guides/macos-surge-setup/index.html">macOS Surge 桌面端配置与网关模式教程</a></h3>
+            <p>详解 Mac 上专业网络工具 Surge 导入托管配置、开启增强模式接管终端、以及作为局域网网关（Gateway）的设置方法。</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="../guides/macos-surge-setup/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-tags="macOS">
+            <div class="badge-row"><span class="badge badge-blue">macOS</span><span class="badge">Stash for Mac</span></div>
+            <h3><a href="../guides/macos-stash-setup/index.html">macOS Stash 桌面客户端配置教程</a></h3>
+            <p>介绍 Apple Silicon（M1–M4）与 Intel Mac 使用 Stash for Mac 直接兼容 Clash 订阅、开启 TUN 与状态栏快捷切换的步骤。</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="../guides/macos-stash-setup/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-tags="macOS">
+            <div class="badge-row"><span class="badge badge-blue">macOS</span><span class="badge">Clash Verge Rev / Surge / zsh</span></div>
+            <h3><a href="../guides/macos-terminal-proxy/index.html">macOS 终端命令行代理环境变量配置教程</a></h3>
+            <p>解决 Mac 浏览器可以翻墙但终端 `brew install`、`git clone`、`curl` 仍然连接超时的问题，提供快捷 alias 与端口设置。</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="../guides/macos-terminal-proxy/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-tags="Linux">
+            <div class="badge-row"><span class="badge badge-blue">Linux</span><span class="badge">Mihomo / Clash Verge Rev (Linux)</span></div>
+            <h3><a href="../guides/linux-clash-mihomo/index.html">Linux 系统部署 Mihomo（Clash.Meta）客户端教程</a></h3>
+            <p>讲解 Ubuntu / Debian / Arch Linux 桌面或无头服务器通过命令行安装 Mihomo 内核、拉取机场订阅并配置环境变量代理。</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="../guides/linux-clash-mihomo/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-tags="Linux">
+            <div class="badge-row"><span class="badge badge-blue">Linux</span><span class="badge">sing-box</span></div>
+            <h3><a href="../guides/linux-singbox-service/index.html">Linux 下使用 systemd 运行 sing-box 客户端教程</a></h3>
+            <p>说明如何在 Debian / Ubuntu 环境中安装官方 sing-box、验证 JSON 配置文件并通过 systemd 稳定托管运行。</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="../guides/linux-singbox-service/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-tags="OpenWrt 软路由">
+            <div class="badge-row"><span class="badge badge-blue">OpenWrt 软路由</span><span class="badge">OpenWrt PassWall / Xray / sing-box</span></div>
+            <h3><a href="../guides/openwrt-passwall-setup/index.html">OpenWrt 软路由 PassWall 配置机场订阅教程</a></h3>
+            <p>手把手演示家用 OpenWrt 软路由或旁路由安装配置 PassWall、添加机场订阅、配置中国大陆白名单与自动切换。</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="../guides/openwrt-passwall-setup/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-tags="OpenWrt 软路由">
+            <div class="badge-row"><span class="badge badge-blue">OpenWrt 软路由</span><span class="badge">OpenClash / Mihomo</span></div>
+            <h3><a href="../guides/openwrt-openclash-setup/index.html">OpenWrt OpenClash 订阅导入与运行模式教程</a></h3>
+            <p>讲解路由器 OpenClash 插件导入机场 Clash 订阅、正确选择 Fake-IP 与 Redir-Host 模式以及解决国内 DNS 异常的方法。</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="../guides/openwrt-openclash-setup/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-tags="Apple TV (tvOS)">
+            <div class="badge-row"><span class="badge badge-blue">Apple TV (tvOS)</span><span class="badge">Stash for tvOS / Shadowrocket for tvOS / Surge for tvOS / OpenWrt</span></div>
+            <h3><a href="../guides/apple-tv-proxy-setup/index.html">Apple TV（tvOS）代理与 4K 流媒体观看教程</a></h3>
+            <p>介绍 Apple TV 观看 Netflix、Disney+ 与 YouTube 4K 的三种可行方案：tvOS 原生客户端（Stash/Surge/Shadowrocket）与旁路由网关方案。</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="../guides/apple-tv-proxy-setup/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-tags="游戏主机">
+            <div class="badge-row"><span class="badge badge-blue">游戏主机</span><span class="badge">Clash Verge Rev / OpenWrt PassWall / OpenClash</span></div>
+            <h3><a href="../guides/gaming-console-proxy/index.html">PS5 / Switch / Xbox 游戏主机网络加速教程</a></h3>
+            <p>解决游戏主机无法直接安装 Clash/Shadowrocket 的问题，详解通过 Windows/Mac 开启允许局域网连接或软路由加速的设置。</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="../guides/gaming-console-proxy/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-tags="开发工具">
+            <div class="badge-row"><span class="badge badge-blue">开发工具</span><span class="badge">Git / OpenSSH / Clash Verge Rev / v2rayN</span></div>
+            <h3><a href="../guides/git-ssh-proxy-setup/index.html">Git HTTPS 与 SSH 连接走代理加速 GitHub 教程</a></h3>
+            <p>详解程序员遇到 `git clone` 或 `git push` 连接 GitHub 超时时，如何分别为 HTTPS 与 `git@github.com` SSH 协议配置本地代理。</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="../guides/git-ssh-proxy-setup/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-tags="开发工具">
+            <div class="badge-row"><span class="badge badge-blue">开发工具</span><span class="badge">Docker Desktop / Docker Engine (Linux)</span></div>
+            <h3><a href="../guides/docker-proxy-config/index.html">Docker 拉取海外镜像配置代理完整教程</a></h3>
+            <p>解决 `docker pull` 拉取 Docker Hub、GHCR 或 GCR 镜像超时的问题，分别给出 Docker Desktop 界面设置与 Linux systemd daemon 配置。</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="../guides/docker-proxy-config/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-tags="开发工具">
+            <div class="badge-row"><span class="badge badge-blue">开发工具</span><span class="badge">pip / uv / conda / huggingface-cli</span></div>
+            <h3><a href="../guides/python-pip-conda-proxy/index.html">Python pip / uv / conda 与 HuggingFace 代理设置教程</a></h3>
+            <p>讲解 AI 与 Python 开发者如何为 pip、uv、conda 以及 HuggingFace Hub 下载模型权重配置稳定高速代理。</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="../guides/python-pip-conda-proxy/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-tags="开发工具">
+            <div class="badge-row"><span class="badge badge-blue">开发工具</span><span class="badge">npm / pnpm / yarn</span></div>
+            <h3><a href="../guides/nodejs-npm-pnpm-proxy/index.html">Node.js npm / pnpm / yarn 命令行代理配置教程</a></h3>
+            <p>解决前端与 Node.js 开发拉取海外依赖包、`npx` 下载模板或 Electron 二进制文件失败的代理配置方法。</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="../guides/nodejs-npm-pnpm-proxy/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-tags="规则进阶">
+            <div class="badge-row"><span class="badge badge-blue">规则进阶</span><span class="badge">Clash Verge Rev / Mihomo</span></div>
+            <h3><a href="../guides/clash-custom-rules-override/index.html">Clash Verge Rev 自定义规则覆写固定 AI 节点教程</a></h3>
+            <p>教你通过 Clash Verge Rev 全局扩展脚本或覆写规则，把 ChatGPT、Claude 与 Gemini 强制锁定在指定的美国或日本低风控节点。</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="../guides/clash-custom-rules-override/index.html">阅读教程</a>
+            </div>
+          </article>
+          <article class="card" data-tags="安全防泄露">
+            <div class="badge-row"><span class="badge badge-blue">安全防泄露</span><span class="badge">Clash Verge Rev / Chrome / Edge / Shadowrocket</span></div>
+            <h3><a href="../guides/dns-leak-check-fix/index.html">代理环境下 DNS 泄露检测与防泄露配置教程</a></h3>
+            <p>解释什么是 DNS 泄露、为什么会导致流媒体与 AI 解锁失败，并演示如何在浏览器与 Clash/v2ray 客户端正确关闭冲突设置。</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="../guides/dns-leak-check-fix/index.html">阅读教程</a>
             </div>
           </article>
         </div>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-base="../..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>系统代理（HTTP/SOCKS）与 TUN 虚拟网卡到底有什么区别 | vpncloud.blog</title>
+  <meta name="description" content="讲清浏览器、终端 CLI、Discord、Steam 与网游对系统代理和 TUN 模式的支持边界，避免无效折腾。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://vpncloud.blog/blog/system-proxy-vs-tun-mode/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="vpncloud.blog">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="系统代理（HTTP/SOCKS）与 TUN 虚拟网卡到底有什么区别 | vpncloud.blog">
+  <meta property="og:description" content="讲清浏览器、终端 CLI、Discord、Steam 与网游对系统代理和 TUN 模式的支持边界，避免无效折腾。">
+  <meta property="og:url" content="https://vpncloud.blog/blog/system-proxy-vs-tun-mode/">
+  <meta property="og:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="系统代理（HTTP/SOCKS）与 TUN 虚拟网卡到底有什么区别 | vpncloud.blog">
+  <meta name="twitter:description" content="讲清浏览器、终端 CLI、Discord、Steam 与网游对系统代理和 TUN 模式的支持边界，避免无效折腾。">
+  <meta name="twitter:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://vpncloud.blog/"},{"@type":"ListItem","position":2,"name":"博客文章","item":"https://vpncloud.blog/blog/"},{"@type":"ListItem","position":3,"name":"系统代理 vs TUN 虚拟网卡模式：原理与使用场景对比","item":"https://vpncloud.blog/blog/system-proxy-vs-tun-mode/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"系统代理 vs TUN 虚拟网卡模式：原理与使用场景对比","description":"讲清浏览器、终端 CLI、Discord、Steam 与网游对系统代理和 TUN 模式的支持边界，避免无效折腾。","datePublished":"2026-11-30","dateModified":"2026-12-02","author":{"@type":"Organization","name":"vpncloud.blog"},"publisher":{"@type":"Organization","name":"vpncloud.blog"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">VC</span>
+        <span>vpncloud.blog</span>
+        <span class="brand-tag">中文机场资讯</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html">使用教程</a><a href="../../blog/index.html" aria-current="page">博客文章</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-icon" data-open-search aria-label="站内搜索">
+          <span>搜索</span>
+        </button>
+        <button type="button" id="mobile-menu-toggle" class="btn-icon mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="展开导航菜单">
+          <span>菜单</span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="移动端导航">
+      <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html">使用教程</a><a href="../../blog/index.html" aria-current="page">博客文章</a>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb" aria-label="面包屑导航"><div class="container"><ol><li><a href="../../index.html">首页</a></li><li><a href="../../blog/index.html">博客文章</a></li><li aria-current="page">系统代理 vs TUN 虚拟网卡模式：原理与使用场景对比</li></ol></div></nav>
+
+  <main>
+    
+      <section class="page-header">
+        <div class="container">
+          <div class="badge-row"><span class="badge badge-blue">客户端生态</span></div>
+          <h1>系统代理 vs TUN 虚拟网卡模式：原理与使用场景对比</h1>
+          <div class="page-meta">
+            <span>发布：2026-11-30</span>
+            <span>更新：2026-12-02</span>
+            <span>预计阅读：5 分钟</span>
+          </div>
+        </div>
+      </section>
+      <div class="container content-layout">
+        <article class="prose">
+          <div class="callout callout-info">
+            <div class="callout-title">核心结论（快速回答）</div>
+            <p style="margin:0;">**系统代理（System Proxy）**只是在操作系统登记了一个本地端口（仅支持 TCP，且只对主动遵循系统设置的应用生效，如浏览器）；**TUN 模式**则在系统底层创建虚拟网卡接管几乎所有程序的 TCP 与 UDP 流量，适合终端、游戏、桌面聊天和 AI IDE。</p>
+          </div>
+
+          
+          <h2 id="s1">一、什么情况只需要开「系统代理」</h2>
+          <p>平时只在 Chrome/Edge/Safari 看网页、上 YouTube、用网页版 ChatGPT，开启系统代理资源占用最低、不需要管理员权限、也不会和公司内网驱动冲突。</p>
+          
+          <h2 id="s2">二、什么时候必须打开「TUN 模式」</h2>
+          <p>当出现以下场景时必须切到 TUN：1）使用 Discord 语音或外服游戏 UDP 联机；2）终端 git/curl/docker/python 不认系统代理；3）UWP 应用或部分独立桌面端 AI 软件连不上网。</p>
+          
+          <h2 id="s3">三、注意不要混淆冲突</h2>
+          <p>打开 TUN 模式后通常可以把「系统代理」开关关掉，减少局部环回流量折腾。</p>
+          
+
+          <h2>常见问题（FAQ）</h2>
+          <div class="faq-list">
+            
+            <details class="faq-item">
+              <summary>Windows 开 TUN 模式一定要点安装服务模式吗？</summary>
+              <div class="faq-body">是的，因为创建系统级虚拟网卡与修改全局路由表需要管理员/系统服务权限，不安装服务模式则需每次手动以管理员身份启动客户端。</div>
+            </details>
+          </div>
+
+          <h2>参考来源与延伸阅读</h2>
+          <ul>
+            <li>vpncloud.blog 网络技术与流媒体公开资料整理（2026-12）</li>
+            <li><a href="../../guides/windows-clash-tun-mode/index.html">Windows Clash 开启 TUN 模式教程</a></li><li><a href="../../glossary/clash-rules-tun/index.html">Clash 分流规则与 TUN 模式详解</a></li>
+          </ul>
+        </article>
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>文章目录</h3>
+            <ul class="sidebar-list">
+              <li><a href="#s1">一、什么情况只需要开「系统代理」</a></li><li><a href="#s2">二、什么时候必须打开「TUN 模式」</a></li><li><a href="#s3">三、注意不要混淆冲突</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>更多相关文章</h3>
+            <ul class="sidebar-list">
+              <li><a href="../../blog/mihomo-clash-meta-core-guide/index.html">Mihomo（Clash.Meta）内核与 2026 主流桌面客户端盘点</a></li><li><a href="../../blog/sing-box-universal-core-guide/index.html">下一代通用代理内核 sing-box 生态盘点</a></li><li><a href="../../blog/geoip-geosite-mrs-rules/index.html">Clash 分流规则集演进：GeoIP、Geosite 与 `.mrs` 格式解析</a></li><li><a href="../../blog/how-to-choose-airport-2026/index.html">2026 新手如何选择靠谱机场与 VPN 节点</a></li><li><a href="../../blog/airport-vs-traditional-vpn/index.html">机场代理与传统商业 VPN 的核心区别</a></li><li><a href="../../blog/iepl-iplc-vs-relay/index.html">IEPL/IPLC 专线与公网中转线路对比</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>vpncloud.blog</h3>
+          <p style="font-size:0.86rem;line-height:1.6;margin:0;color:#94a3b8;">专注中文机场推荐、VPN 节点资料整理、透明单价计算与多平台客户端配置教程。坚持客观核验与明确披露未核实信息。</p>
+        </div>
+        <div>
+          <h3>核心栏目</h3>
+          <ul>
+            <li><a href="../../index.html">网站首页</a></li>
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/index.html">多维排行榜</a></li>
+            <li><a href="../../airport/index.html">机场资料库</a></li>
+            <li><a href="../../review/index.html">独立资料评测</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>教程与百科</h3>
+          <ul>
+            <li><a href="../../guides/windows/index.html">Windows 教程</a></li>
+            <li><a href="../../guides/android/index.html">Android 教程</a></li>
+            <li><a href="../../guides/ios/index.html">iOS 教程</a></li>
+            <li><a href="../../guides/macos/index.html">macOS 教程</a></li>
+            <li><a href="../../glossary/index.html">知识百科词条</a></li>
+            <li><a href="../../blog/index.html">选购指南文章</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>站点规范与政策</h3>
+          <ul>
+            <li><a href="../../editorial-policy/index.html">编辑政策与核验标准</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式与纠错</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+            <li><a href="../../sitemap-index.xml">站点地图 (Sitemap)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 vpncloud.blog · 资料核验更新：2026-12-02</span>
+        <span>本站仅做公开技术资料整理与网络工具科普，不提供任何代理节点售卖服务。</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="search-modal" class="search-backdrop" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="search-dialog">
+      <div class="search-head">
+        <label id="search-modal-title" for="site-search-input" class="sr-only">搜索本站机场、评测、教程与百科</label>
+        <input id="site-search-input" type="search" placeholder="搜索机场名称、性价比排行、Clash 教程或术语（Esc 关闭）" autocomplete="off">
+        <button type="button" id="site-search-close" class="btn btn-secondary btn-sm">关闭</button>
+      </div>
+      <div id="site-search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="../../js/search-index.js"></script>
+  <script src="../../js/main.js"></script>
+  
+</body>
+</html>

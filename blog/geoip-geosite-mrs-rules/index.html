@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-base="../..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>规则集格式演进：GeoIP、Geosite 与高效 `.mrs` 二进制规则 | vpncloud.blog</title>
+  <meta name="description" content="解释为什么手机或软路由加载庞大分流规则有时内存飙升，以及 Mihomo 新一代 `.mrs` 二进制规则集带来的提速。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://vpncloud.blog/blog/geoip-geosite-mrs-rules/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="vpncloud.blog">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="规则集格式演进：GeoIP、Geosite 与高效 `.mrs` 二进制规则 | vpncloud.blog">
+  <meta property="og:description" content="解释为什么手机或软路由加载庞大分流规则有时内存飙升，以及 Mihomo 新一代 `.mrs` 二进制规则集带来的提速。">
+  <meta property="og:url" content="https://vpncloud.blog/blog/geoip-geosite-mrs-rules/">
+  <meta property="og:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="规则集格式演进：GeoIP、Geosite 与高效 `.mrs` 二进制规则 | vpncloud.blog">
+  <meta name="twitter:description" content="解释为什么手机或软路由加载庞大分流规则有时内存飙升，以及 Mihomo 新一代 `.mrs` 二进制规则集带来的提速。">
+  <meta name="twitter:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://vpncloud.blog/"},{"@type":"ListItem","position":2,"name":"博客文章","item":"https://vpncloud.blog/blog/"},{"@type":"ListItem","position":3,"name":"Clash 分流规则集演进：GeoIP、Geosite 与 `.mrs` 格式解析","item":"https://vpncloud.blog/blog/geoip-geosite-mrs-rules/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Clash 分流规则集演进：GeoIP、Geosite 与 `.mrs` 格式解析","description":"解释为什么手机或软路由加载庞大分流规则有时内存飙升，以及 Mihomo 新一代 `.mrs` 二进制规则集带来的提速。","datePublished":"2026-11-30","dateModified":"2026-12-02","author":{"@type":"Organization","name":"vpncloud.blog"},"publisher":{"@type":"Organization","name":"vpncloud.blog"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">VC</span>
+        <span>vpncloud.blog</span>
+        <span class="brand-tag">中文机场资讯</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html">使用教程</a><a href="../../blog/index.html" aria-current="page">博客文章</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-icon" data-open-search aria-label="站内搜索">
+          <span>搜索</span>
+        </button>
+        <button type="button" id="mobile-menu-toggle" class="btn-icon mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="展开导航菜单">
+          <span>菜单</span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="移动端导航">
+      <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html">使用教程</a><a href="../../blog/index.html" aria-current="page">博客文章</a>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb" aria-label="面包屑导航"><div class="container"><ol><li><a href="../../index.html">首页</a></li><li><a href="../../blog/index.html">博客文章</a></li><li aria-current="page">Clash 分流规则集演进：GeoIP、Geosite 与 `.mrs` 格式解析</li></ol></div></nav>
+
+  <main>
+    
+      <section class="page-header">
+        <div class="container">
+          <div class="badge-row"><span class="badge badge-blue">客户端生态</span></div>
+          <h1>Clash 分流规则集演进：GeoIP、Geosite 与 `.mrs` 格式解析</h1>
+          <div class="page-meta">
+            <span>发布：2026-11-30</span>
+            <span>更新：2026-12-02</span>
+            <span>预计阅读：5 分钟</span>
+          </div>
+        </div>
+      </section>
+      <div class="container content-layout">
+        <article class="prose">
+          <div class="callout callout-info">
+            <div class="callout-title">核心结论（快速回答）</div>
+            <p style="margin:0;">传统纯文本 YAML 域名列表动辄数万行，在内存较小的软路由或手机上解析极慢且吃内存；Mihomo（Clash.Meta）与 sing-box 分别引入了编译后的二进制规则集（`.mrs` 与 `.srs`），读取耗时与内存占用降低数倍。</p>
+          </div>
+
+          
+          <h2 id="s1">一、GeoIP 与 Geosite 的作用分工</h2>
+          <p>Geosite 负责按域名分类（如国内网站域名直接走直连，免去 DNS 查询前先判断归属）；GeoIP 则负责对无法匹配域名（如纯 IP 请求或 DNS 返回结果）按国家 IP 段兜底分流。</p>
+          
+          <h2 id="s2">二、为什么软件提示下载 `Country.mmdb` 或 `geosite.dat` 失败</h2>
+          <p>客户端首次启动或定期更新分流库需要从 GitHub 拉取数据库，如果当前未连代理直连 GitHub 失败，就会导致部分网站分流失效；可使用规则提供商或客户端自带代理更新。</p>
+          
+          <h2 id="s3">三、保持默认规则更新频率即可</h2>
+          <p>无需每天折腾手工写规则，每周或每月自动同步一次主流规则集已足以应对绝大多数国内外站点。</p>
+          
+
+          <h2>常见问题（FAQ）</h2>
+          <div class="faq-list">
+            
+            <details class="faq-item">
+              <summary>旧版 Clash 配置文件写的 `RULE-SET` 会报错吗？</summary>
+              <div class="faq-body">如果使用了新格式 `.mrs` 规则集，必须使用最新版 Clash Verge Rev / Mihomo 内核；老旧停止更新的客户端无法解析二进制规则。</div>
+            </details>
+          </div>
+
+          <h2>参考来源与延伸阅读</h2>
+          <ul>
+            <li>vpncloud.blog 网络技术与流媒体公开资料整理（2026-12）</li>
+            <li><a href="../../blog/mihomo-clash-meta-core-guide/index.html">Mihomo 内核生态现状</a></li><li><a href="../../guides/clash-custom-rules-override/index.html">Clash 自定义覆写固定 AI 节点教程</a></li>
+          </ul>
+        </article>
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>文章目录</h3>
+            <ul class="sidebar-list">
+              <li><a href="#s1">一、GeoIP 与 Geosite 的作用分工</a></li><li><a href="#s2">二、为什么软件提示下载 `Country.mmdb` 或 `geosite.dat` 失败</a></li><li><a href="#s3">三、保持默认规则更新频率即可</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>更多相关文章</h3>
+            <ul class="sidebar-list">
+              <li><a href="../../blog/mihomo-clash-meta-core-guide/index.html">Mihomo（Clash.Meta）内核与 2026 主流桌面客户端盘点</a></li><li><a href="../../blog/sing-box-universal-core-guide/index.html">下一代通用代理内核 sing-box 生态盘点</a></li><li><a href="../../blog/system-proxy-vs-tun-mode/index.html">系统代理 vs TUN 虚拟网卡模式：原理与使用场景对比</a></li><li><a href="../../blog/how-to-choose-airport-2026/index.html">2026 新手如何选择靠谱机场与 VPN 节点</a></li><li><a href="../../blog/airport-vs-traditional-vpn/index.html">机场代理与传统商业 VPN 的核心区别</a></li><li><a href="../../blog/iepl-iplc-vs-relay/index.html">IEPL/IPLC 专线与公网中转线路对比</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>vpncloud.blog</h3>
+          <p style="font-size:0.86rem;line-height:1.6;margin:0;color:#94a3b8;">专注中文机场推荐、VPN 节点资料整理、透明单价计算与多平台客户端配置教程。坚持客观核验与明确披露未核实信息。</p>
+        </div>
+        <div>
+          <h3>核心栏目</h3>
+          <ul>
+            <li><a href="../../index.html">网站首页</a></li>
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/index.html">多维排行榜</a></li>
+            <li><a href="../../airport/index.html">机场资料库</a></li>
+            <li><a href="../../review/index.html">独立资料评测</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>教程与百科</h3>
+          <ul>
+            <li><a href="../../guides/windows/index.html">Windows 教程</a></li>
+            <li><a href="../../guides/android/index.html">Android 教程</a></li>
+            <li><a href="../../guides/ios/index.html">iOS 教程</a></li>
+            <li><a href="../../guides/macos/index.html">macOS 教程</a></li>
+            <li><a href="../../glossary/index.html">知识百科词条</a></li>
+            <li><a href="../../blog/index.html">选购指南文章</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>站点规范与政策</h3>
+          <ul>
+            <li><a href="../../editorial-policy/index.html">编辑政策与核验标准</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式与纠错</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+            <li><a href="../../sitemap-index.xml">站点地图 (Sitemap)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 vpncloud.blog · 资料核验更新：2026-12-02</span>
+        <span>本站仅做公开技术资料整理与网络工具科普，不提供任何代理节点售卖服务。</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="search-modal" class="search-backdrop" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="search-dialog">
+      <div class="search-head">
+        <label id="search-modal-title" for="site-search-input" class="sr-only">搜索本站机场、评测、教程与百科</label>
+        <input id="site-search-input" type="search" placeholder="搜索机场名称、性价比排行、Clash 教程或术语（Esc 关闭）" autocomplete="off">
+        <button type="button" id="site-search-close" class="btn btn-secondary btn-sm">关闭</button>
+      </div>
+      <div id="site-search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="../../js/search-index.js"></script>
+  <script src="../../js/main.js"></script>
+  
+</body>
+</html>

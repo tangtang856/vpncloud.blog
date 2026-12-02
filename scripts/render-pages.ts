@@ -138,7 +138,7 @@ function buildHomePage() {
     .join("");
 
   const blogCards = articles
-    .slice(0, 4)
+    .slice(0, 6)
     .map(
       (ar) => `
     <article class="card">
@@ -1480,24 +1480,29 @@ function buildComparePage() {
 }
 
 // ==========================================
-// 7. GUIDES (/guides/ + 5 guides)
+// 7. GUIDES (/guides/ + 30 guides)
 // ==========================================
 function buildGuidesPages() {
   const hubBase = getBasePrefix("guides/index.html");
+  const osCategories = [...new Set(guides.map((g) => g.osName))];
   const hubBody = `
     <section class="page-header">
       <div class="container">
-        <h1>多平台代理客户端使用教程中心</h1>
-        <p class="section-sub">覆盖 Windows、Android、iOS、macOS 四大操作系统与订阅链接导入基础教程，图文步骤清晰，安全避免来历不明软件。</p>
+        <h1>多平台代理客户端使用教程中心（共 ${guides.length} 篇）</h1>
+        <p class="section-sub">覆盖 Windows、Android、iOS、macOS、Linux、OpenWrt 软路由、Apple TV、游戏主机及开发者工具配置。</p>
       </div>
     </section>
     <section class="section">
       <div class="container">
-        <div class="grid grid-3">
+        <div class="filter-bar" data-filter-group="guides-all-grid">
+          <button type="button" class="filter-btn is-active" data-filter="all">全部教程 (${guides.length})</button>
+          ${osCategories.map((c) => `<button type="button" class="filter-btn" data-filter="${esc(c)}">${esc(c)}</button>`).join("")}
+        </div>
+        <div id="guides-all-grid" class="grid grid-3">
           ${guides
             .map(
               (g) => `
-          <article class="card">
+          <article class="card" data-tags="${esc(g.osName)}">
             <div class="badge-row"><span class="badge badge-blue">${esc(g.osName)}</span><span class="badge">${esc(g.clients.join(" / "))}</span></div>
             <h3><a href="${toRel(hubBase, `guides/${g.slug}/index.html`)}">${esc(g.h1)}</a></h3>
             <p>${esc(g.description)}</p>
@@ -1536,7 +1541,9 @@ function buildGuidesPages() {
   for (const g of guides) {
     const relPath = `guides/${g.slug}/index.html`;
     const base = getBasePrefix(relPath);
-    const otherGuides = guides.filter((x) => x.slug !== g.slug);
+    const sameOs = guides.filter((x) => x.slug !== g.slug && x.osName === g.osName);
+    const otherOs = guides.filter((x) => x.slug !== g.slug && x.osName !== g.osName);
+    const otherGuides = [...sameOs, ...otherOs].slice(0, 6);
 
     const body = `
       <section class="page-header">
@@ -1640,24 +1647,29 @@ function buildGuidesPages() {
 }
 
 // ==========================================
-// 8. BLOG ARTICLES (/blog/ + 5 articles)
+// 8. BLOG ARTICLES (/blog/ + 100 articles)
 // ==========================================
 function buildBlogPages() {
   const hubBase = getBasePrefix("blog/index.html");
+  const blogCategories = [...new Set(articles.map((a) => a.category))];
   const hubBody = `
     <section class="page-header">
       <div class="container">
-        <h1>机场选购指南与网络科普文章</h1>
-        <p class="section-sub">围绕常见搜索需求撰写的深度解析：如何选机场、专线与中转区别、AI 节点风控要求与省钱计费分析。</p>
+        <h1>机场选购指南与网络科普文章（共 ${articles.length} 篇）</h1>
+        <p class="section-sub">涵盖选购避坑、14 家品牌专项对比、AI 生产力专题、流媒体解锁、三大运营商路由、协议技术、故障排查与隐私安全。</p>
       </div>
     </section>
     <section class="section">
       <div class="container">
-        <div class="grid grid-2">
+        <div class="filter-bar" data-filter-group="blog-all-grid">
+          <button type="button" class="filter-btn is-active" data-filter="all">全部文章 (${articles.length})</button>
+          ${blogCategories.map((c) => `<button type="button" class="filter-btn" data-filter="${esc(c)}">${esc(c)}</button>`).join("")}
+        </div>
+        <div id="blog-all-grid" class="grid grid-2">
           ${articles
             .map(
               (ar) => `
-          <article class="card">
+          <article class="card" data-tags="${esc(ar.category)}">
             <div class="badge-row"><span class="badge badge-blue">${esc(ar.category)}</span><span class="badge">更新：${esc(ar.updatedAt)}</span></div>
             <h3><a href="${toRel(hubBase, `blog/${ar.slug}/index.html`)}">${esc(ar.title)}</a></h3>
             <p>${esc(ar.description)}</p>
@@ -1696,7 +1708,9 @@ function buildBlogPages() {
   for (const ar of articles) {
     const relPath = `blog/${ar.slug}/index.html`;
     const base = getBasePrefix(relPath);
-    const otherArticles = articles.filter((x) => x.slug !== ar.slug);
+    const sameCategory = articles.filter((x) => x.slug !== ar.slug && x.category === ar.category);
+    const fallbackOthers = articles.filter((x) => x.slug !== ar.slug && x.category !== ar.category);
+    const otherArticles = [...sameCategory, ...fallbackOthers].slice(0, 6);
 
     const body = `
       <section class="page-header">
@@ -2163,7 +2177,7 @@ Sitemap: ${SITE_DOMAIN}/sitemap-index.xml
 }
 
 function cleanOldBrandFolders() {
-  for (const dir of ["airport", "review"]) {
+  for (const dir of ["airport", "review", "guides", "blog"]) {
     const target = path.join(ROOT, dir);
     if (fs.existsSync(target)) {
       fs.rmSync(target, { recursive: true, force: true });

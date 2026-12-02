@@ -22,7 +22,7 @@
 1. 在 Bing Webmaster Tools 左侧菜单进入 **Sitemaps（站点地图）**。
 2. 点击 **Submit sitemap（提交站点地图）**，填入：
    - `https://vpncloud.blog/sitemap-index.xml`
-3. 提交后可在列表中查看状态（待抓取 / 成功）以及已发现 URL 数量（当前共 67 个可索引页面，`404.html` 已自动排除）。
+3. 提交后可在列表中查看状态（待抓取 / 成功）以及已发现 URL 数量（当前共 187 个可索引页面，`404.html` 已自动排除）。
 
 ---
 

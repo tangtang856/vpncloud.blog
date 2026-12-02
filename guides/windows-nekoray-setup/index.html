@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-base="../..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows NekoRay / NekoBox 客户端配置与 sing-box 内核使用指南 | vpncloud.blog</title>
+  <meta name="description" content="介绍轻量开源多协议客户端 NekoBox for PC 的订阅管理、sing-box 内核开启与 TUN 分流操作步骤。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://vpncloud.blog/guides/windows-nekoray-setup/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="vpncloud.blog">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="Windows NekoRay / NekoBox 客户端配置与 sing-box 内核使用指南 | vpncloud.blog">
+  <meta property="og:description" content="介绍轻量开源多协议客户端 NekoBox for PC 的订阅管理、sing-box 内核开启与 TUN 分流操作步骤。">
+  <meta property="og:url" content="https://vpncloud.blog/guides/windows-nekoray-setup/">
+  <meta property="og:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Windows NekoRay / NekoBox 客户端配置与 sing-box 内核使用指南 | vpncloud.blog">
+  <meta name="twitter:description" content="介绍轻量开源多协议客户端 NekoBox for PC 的订阅管理、sing-box 内核开启与 TUN 分流操作步骤。">
+  <meta name="twitter:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://vpncloud.blog/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://vpncloud.blog/guides/"},{"@type":"ListItem","position":3,"name":"Windows NekoBox 客户端配置教程","item":"https://vpncloud.blog/guides/windows-nekoray-setup/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Windows NekoBox 客户端配置教程","description":"介绍轻量开源多协议客户端 NekoBox for PC 的订阅管理、sing-box 内核开启与 TUN 分流操作步骤。","datePublished":"2026-12-01","dateModified":"2026-12-02","author":{"@type":"Organization","name":"vpncloud.blog"},"publisher":{"@type":"Organization","name":"vpncloud.blog"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">VC</span>
+        <span>vpncloud.blog</span>
+        <span class="brand-tag">中文机场资讯</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html" aria-current="page">使用教程</a><a href="../../blog/index.html">博客文章</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-icon" data-open-search aria-label="站内搜索">
+          <span>搜索</span>
+        </button>
+        <button type="button" id="mobile-menu-toggle" class="btn-icon mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="展开导航菜单">
+          <span>菜单</span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="移动端导航">
+      <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html" aria-current="page">使用教程</a><a href="../../blog/index.html">博客文章</a>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb" aria-label="面包屑导航"><div class="container"><ol><li><a href="../../index.html">首页</a></li><li><a href="../../guides/index.html">使用教程</a></li><li aria-current="page">Windows 教程</li></ol></div></nav>
+
+  <main>
+    
+      <section class="page-header">
+        <div class="container">
+          <div class="badge-row"><span class="badge badge-blue">Windows</span><span class="badge">推荐工具：NekoBox / NekoRay / sing-box</span></div>
+          <h1>Windows NekoBox 客户端配置教程</h1>
+          <div class="page-meta">
+            <span>发布日期：2026-12-01</span>
+            <span>最后更新：2026-12-02</span>
+          </div>
+        </div>
+      </section>
+      <div class="container content-layout">
+        <article class="prose">
+          <div class="callout callout-info">
+            <div class="callout-title">快速结论</div>
+            <p style="margin:0;">NekoBox 基于 sing-box 内核，对 VLESS Reality、Hysteria 2 与 TUIC 等新协议兼容极好；只需在「分组」导入机场订阅 URL，选中节点按回车激活并勾选「系统代理」或「VPN 模式」即可。</p>
+          </div>
+
+          <h2>详细配置步骤</h2>
+          
+          <h3>1. 获取与解压 NekoBox</h3>
+          <p>从 GitHub 官方开源仓库下载 Windows 64 位压缩包，解压至纯英文目录后右键以常规权限或管理员权限（需 TUN 时）启动 `nekobox.exe`。</p>
+          <h3>2. 添加机场订阅分组</h3>
+          <p>点击「首选项 → 分组 → 新建分组」，类型选择「订阅」，将机场面板的通用订阅 URL 填入，保存后点击「更新订阅」。</p>
+          <h3>3. 批量测试节点真连接</h3>
+          <p>选中分组内所有节点，右键选择「当前分组 → 测试 → URL Test」，按延迟排序选择可用低延迟节点。</p>
+          <h3>4. 启用系统代理或 VPN（TUN）</h3>
+          <p>顶部勾选「系统代理」即可让浏览器走代理；若需全局虚拟网卡接管，以管理员身份运行软件并勾选「VPN 模式」。</p>
+
+          <h2>常见问题与排错技巧</h2>
+          <ul>
+            <li>NekoBox 支持将单个节点导出为本地 SOCKS5 端口，方便爬虫或特定软件单独调用。</li><li>若遇到部分机场仅提供 Clash YAML 订阅，可在 NekoBox 更新订阅时确认其是否支持自动解析，或向机场获取通用/sing-box 订阅。</li>
+          </ul>
+
+          <h2>相关知识百科</h2>
+          <ul>
+            <li><a href="../../glossary/trojan-vless-ss/index.html">Trojan / VLESS / Shadowsocks 协议解析</a></li><li><a href="../../glossary/clash-rules-tun/index.html">Clash 分流规则与 TUN 模式详解</a></li>
+          </ul>
+        </article>
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>其他平台教程</h3>
+            <ul class="sidebar-list">
+              <li><a href="../../guides/windows/index.html">Windows 客户端教程</a></li><li><a href="../../guides/windows-v2rayn-setup/index.html">Windows 客户端教程</a></li><li><a href="../../guides/windows-clash-tun-mode/index.html">Windows 客户端教程</a></li><li><a href="../../guides/android/index.html">Android 客户端教程</a></li><li><a href="../../guides/ios/index.html">iOS 客户端教程</a></li><li><a href="../../guides/macos/index.html">macOS 客户端教程</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>新手相关推荐</h3>
+            <ul class="sidebar-list">
+              <li><a href="../../recommend/beginner/index.html">新手入门梯子推荐</a></li>
+              <li><a href="../../blog/how-to-choose-airport-2026/index.html">新手如何挑选靠谱机场</a></li>
+              <li><a href="../../compare/index.html">机场参数横向对比</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>vpncloud.blog</h3>
+          <p style="font-size:0.86rem;line-height:1.6;margin:0;color:#94a3b8;">专注中文机场推荐、VPN 节点资料整理、透明单价计算与多平台客户端配置教程。坚持客观核验与明确披露未核实信息。</p>
+        </div>
+        <div>
+          <h3>核心栏目</h3>
+          <ul>
+            <li><a href="../../index.html">网站首页</a></li>
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/index.html">多维排行榜</a></li>
+            <li><a href="../../airport/index.html">机场资料库</a></li>
+            <li><a href="../../review/index.html">独立资料评测</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>教程与百科</h3>
+          <ul>
+            <li><a href="../../guides/windows/index.html">Windows 教程</a></li>
+            <li><a href="../../guides/android/index.html">Android 教程</a></li>
+            <li><a href="../../guides/ios/index.html">iOS 教程</a></li>
+            <li><a href="../../guides/macos/index.html">macOS 教程</a></li>
+            <li><a href="../../glossary/index.html">知识百科词条</a></li>
+            <li><a href="../../blog/index.html">选购指南文章</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>站点规范与政策</h3>
+          <ul>
+            <li><a href="../../editorial-policy/index.html">编辑政策与核验标准</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式与纠错</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+            <li><a href="../../sitemap-index.xml">站点地图 (Sitemap)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 vpncloud.blog · 资料核验更新：2026-12-02</span>
+        <span>本站仅做公开技术资料整理与网络工具科普，不提供任何代理节点售卖服务。</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="search-modal" class="search-backdrop" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="search-dialog">
+      <div class="search-head">
+        <label id="search-modal-title" for="site-search-input" class="sr-only">搜索本站机场、评测、教程与百科</label>
+        <input id="site-search-input" type="search" placeholder="搜索机场名称、性价比排行、Clash 教程或术语（Esc 关闭）" autocomplete="off">
+        <button type="button" id="site-search-close" class="btn btn-secondary btn-sm">关闭</button>
+      </div>
+      <div id="site-search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="../../js/search-index.js"></script>
+  <script src="../../js/main.js"></script>
+  
+</body>
+</html>

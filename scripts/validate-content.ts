@@ -70,9 +70,27 @@ function main() {
   }
 
   if (airports.length < 14) errors.push(`[Insufficient Airport Profiles] ${airports.length} < 14`);
-  if (guides.length < 5) errors.push(`[Insufficient Guides] ${guides.length} < 5`);
-  if (articles.length < 5) errors.push(`[Insufficient Articles] ${articles.length} < 5`);
+  if (guides.length < 30) errors.push(`[Insufficient Guides] ${guides.length} < 30`);
+  if (articles.length < 100) errors.push(`[Insufficient Articles] ${articles.length} < 100`);
   if (glossaryItems.length < 5) errors.push(`[Insufficient Glossary Items] ${glossaryItems.length} < 5`);
+
+  const articleSlugs = new Set<string>();
+  const articleTitles = new Set<string>();
+  for (const ar of articles) {
+    if (articleSlugs.has(ar.slug)) errors.push(`[Duplicate Article Slug] ${ar.slug}`);
+    if (articleTitles.has(ar.title)) errors.push(`[Duplicate Article Title] ${ar.title}`);
+    articleSlugs.add(ar.slug);
+    articleTitles.add(ar.title);
+  }
+
+  const guideSlugs = new Set<string>();
+  const guideTitles = new Set<string>();
+  for (const g of guides) {
+    if (guideSlugs.has(g.slug)) errors.push(`[Duplicate Guide Slug] ${g.slug}`);
+    if (guideTitles.has(g.title)) errors.push(`[Duplicate Guide Title] ${g.title}`);
+    guideSlugs.add(g.slug);
+    guideTitles.add(g.title);
+  }
 
   // 4. Verify docs/keyword-map.csv exists
   if (!fs.existsSync(path.join(ROOT, "docs/keyword-map.csv"))) {

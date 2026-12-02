@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-base="../..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>出差住酒店与机场公共 Wi-Fi 下使用加密代理的注意事项 | vpncloud.blog</title>
+  <meta name="description" content="讲解公共热点 Captive Portal 登录认证与代理冲突排查，以及在外网不信任 Wi-Fi 下的加密防护作用。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://vpncloud.blog/blog/travel-hotel-public-wifi-safety/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="vpncloud.blog">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="出差住酒店与机场公共 Wi-Fi 下使用加密代理的注意事项 | vpncloud.blog">
+  <meta property="og:description" content="讲解公共热点 Captive Portal 登录认证与代理冲突排查，以及在外网不信任 Wi-Fi 下的加密防护作用。">
+  <meta property="og:url" content="https://vpncloud.blog/blog/travel-hotel-public-wifi-safety/">
+  <meta property="og:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="出差住酒店与机场公共 Wi-Fi 下使用加密代理的注意事项 | vpncloud.blog">
+  <meta name="twitter:description" content="讲解公共热点 Captive Portal 登录认证与代理冲突排查，以及在外网不信任 Wi-Fi 下的加密防护作用。">
+  <meta name="twitter:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://vpncloud.blog/"},{"@type":"ListItem","position":2,"name":"博客文章","item":"https://vpncloud.blog/blog/"},{"@type":"ListItem","position":3,"name":"酒店与公共 Wi-Fi 环境下使用加密代理的注意事项","item":"https://vpncloud.blog/blog/travel-hotel-public-wifi-safety/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"酒店与公共 Wi-Fi 环境下使用加密代理的注意事项","description":"讲解公共热点 Captive Portal 登录认证与代理冲突排查，以及在外网不信任 Wi-Fi 下的加密防护作用。","datePublished":"2026-12-01","dateModified":"2026-12-02","author":{"@type":"Organization","name":"vpncloud.blog"},"publisher":{"@type":"Organization","name":"vpncloud.blog"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">VC</span>
+        <span>vpncloud.blog</span>
+        <span class="brand-tag">中文机场资讯</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html">使用教程</a><a href="../../blog/index.html" aria-current="page">博客文章</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-icon" data-open-search aria-label="站内搜索">
+          <span>搜索</span>
+        </button>
+        <button type="button" id="mobile-menu-toggle" class="btn-icon mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="展开导航菜单">
+          <span>菜单</span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="移动端导航">
+      <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html">使用教程</a><a href="../../blog/index.html" aria-current="page">博客文章</a>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb" aria-label="面包屑导航"><div class="container"><ol><li><a href="../../index.html">首页</a></li><li><a href="../../blog/index.html">博客文章</a></li><li aria-current="page">酒店与公共 Wi-Fi 环境下使用加密代理的注意事项</li></ol></div></nav>
+
+  <main>
+    
+      <section class="page-header">
+        <div class="container">
+          <div class="badge-row"><span class="badge badge-blue">实用技巧</span></div>
+          <h1>酒店与公共 Wi-Fi 环境下使用加密代理的注意事项</h1>
+          <div class="page-meta">
+            <span>发布：2026-12-01</span>
+            <span>更新：2026-12-02</span>
+            <span>预计阅读：4 分钟</span>
+          </div>
+        </div>
+      </section>
+      <div class="container content-layout">
+        <article class="prose">
+          <div class="callout callout-info">
+            <div class="callout-title">核心结论（快速回答）</div>
+            <p style="margin:0;">住酒店或连高铁/机场公共 Wi-Fi 时，**必须先关闭手机或电脑的代理软件**，让浏览器顺利弹出手机验证码认证登录页（Captive Portal）；连上外网后，再打开机场客户端的加密连接，这样还能顺便保护你在公共热点的明文元数据不被局域网嗅探。</p>
+          </div>
+
+          
+          <h2 id="s1">一、为什么连着代理打不开酒店 Wi-Fi 登录验证页面</h2>
+          <p>公共热点的强制认证页通常劫持 `http://captive.apple.com` 等内网 HTTP 跳转，开着代理客户端（尤其是 TUN 模式）会导致设备无法访问网关内网认证 IP。</p>
+          
+          <h2 id="s2">二、酒店网络屏蔽某些端口怎么办</h2>
+          <p>部分商务酒店与会展中心 Wi-Fi 会封禁非常规 UDP 端口只放行 80 和 443。此时在机场切换至基于标准 443 端口的 Trojan 或 VLESS TLS 节点通常能立刻连上。</p>
+          
+          <h2 id="s3">三、防备多端同时占用设备限额</h2>
+          <p>出差携带笔记本+手机+平板时，若购买的是 3–4 台设备基础版，记得检查家中未带走的电脑是否还在后台挂着占用名额。</p>
+          
+
+          <h2>常见问题（FAQ）</h2>
+          <div class="faq-list">
+            
+            <details class="faq-item">
+              <summary>出差连酒店 Wi-Fi 开代理安全吗？</summary>
+              <div class="faq-body">比裸连公共 Wi-Fi 更安全，因为从你设备到机场入口之间的流量全程处于加密隧道封装之下，可防止同一 Wi-Fi 下的局域网抓包。</div>
+            </details>
+          </div>
+
+          <h2>参考来源与延伸阅读</h2>
+          <ul>
+            <li>vpncloud.blog 常见故障排查与安全实务文档（2026-12）</li>
+            <li><a href="../../blog/trojan-protocol-tls-principle/index.html">Trojan TLS 443 伪装原理</a></li><li><a href="../../blog/multi-device-sharing-guide/index.html">多设备共用机场注意事项</a></li>
+          </ul>
+        </article>
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>文章目录</h3>
+            <ul class="sidebar-list">
+              <li><a href="#s1">一、为什么连着代理打不开酒店 Wi-Fi 登录验证页面</a></li><li><a href="#s2">二、酒店网络屏蔽某些端口怎么办</a></li><li><a href="#s3">三、防备多端同时占用设备限额</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>更多相关文章</h3>
+            <ul class="sidebar-list">
+              <li><a href="../../blog/telegram-proxy-socks5-mtproto/index.html">Telegram 加载图片视频缓慢的代理优化技巧</a></li><li><a href="../../blog/how-to-choose-airport-2026/index.html">2026 新手如何选择靠谱机场与 VPN 节点</a></li><li><a href="../../blog/airport-vs-traditional-vpn/index.html">机场代理与传统商业 VPN 的核心区别</a></li><li><a href="../../blog/iepl-iplc-vs-relay/index.html">IEPL/IPLC 专线与公网中转线路对比</a></li><li><a href="../../blog/ai-chatgpt-claude-nodes-guide/index.html">使用 ChatGPT 与 Claude 对 VPN 节点的要求</a></li><li><a href="../../blog/monthly-vs-payg-plans/index.html">包月套餐与按量不限时流量包对比选择</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>vpncloud.blog</h3>
+          <p style="font-size:0.86rem;line-height:1.6;margin:0;color:#94a3b8;">专注中文机场推荐、VPN 节点资料整理、透明单价计算与多平台客户端配置教程。坚持客观核验与明确披露未核实信息。</p>
+        </div>
+        <div>
+          <h3>核心栏目</h3>
+          <ul>
+            <li><a href="../../index.html">网站首页</a></li>
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/index.html">多维排行榜</a></li>
+            <li><a href="../../airport/index.html">机场资料库</a></li>
+            <li><a href="../../review/index.html">独立资料评测</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>教程与百科</h3>
+          <ul>
+            <li><a href="../../guides/windows/index.html">Windows 教程</a></li>
+            <li><a href="../../guides/android/index.html">Android 教程</a></li>
+            <li><a href="../../guides/ios/index.html">iOS 教程</a></li>
+            <li><a href="../../guides/macos/index.html">macOS 教程</a></li>
+            <li><a href="../../glossary/index.html">知识百科词条</a></li>
+            <li><a href="../../blog/index.html">选购指南文章</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>站点规范与政策</h3>
+          <ul>
+            <li><a href="../../editorial-policy/index.html">编辑政策与核验标准</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式与纠错</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+            <li><a href="../../sitemap-index.xml">站点地图 (Sitemap)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 vpncloud.blog · 资料核验更新：2026-12-02</span>
+        <span>本站仅做公开技术资料整理与网络工具科普，不提供任何代理节点售卖服务。</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="search-modal" class="search-backdrop" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="search-dialog">
+      <div class="search-head">
+        <label id="search-modal-title" for="site-search-input" class="sr-only">搜索本站机场、评测、教程与百科</label>
+        <input id="site-search-input" type="search" placeholder="搜索机场名称、性价比排行、Clash 教程或术语（Esc 关闭）" autocomplete="off">
+        <button type="button" id="site-search-close" class="btn btn-secondary btn-sm">关闭</button>
+      </div>
+      <div id="site-search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="../../js/search-index.js"></script>
+  <script src="../../js/main.js"></script>
+  
+</body>
+</html>

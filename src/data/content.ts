@@ -1,48 +1,12 @@
-export interface ArticleItem {
-  slug: string;
-  title: string;
-  h1: string;
-  description: string;
-  category: string;
-  publishedAt: string;
-  updatedAt: string;
-  readTime: string;
-  quickAnswer: string;
-  toc: { id: string; label: string }[];
-  sections: { id: string; heading: string; paragraphs: string[]; bullets?: string[] }[];
-  faqs: { q: string; a: string }[];
-  sources: string[];
-  relatedLinks: { label: string; path: string }[];
-}
+import type { ArticleItem, GlossaryItem, GuideItem } from "./types.ts";
+import { extraGuides } from "./guides-extra.ts";
+import { articlesPart1 } from "./articles-part1.ts";
+import { articlesPart2 } from "./articles-part2.ts";
+import { articlesPart3 } from "./articles-part3.ts";
 
-export interface GuideItem {
-  slug: string;
-  osName: string;
-  title: string;
-  h1: string;
-  description: string;
-  clients: string[];
-  publishedAt: string;
-  updatedAt: string;
-  quickAnswer: string;
-  steps: { title: string; detail: string }[];
-  tips: string[];
-  relatedGlossary: { label: string; path: string }[];
-}
+export type { ArticleItem, GlossaryItem, GuideItem };
 
-export interface GlossaryItem {
-  slug: string;
-  term: string;
-  title: string;
-  h1: string;
-  description: string;
-  updatedAt: string;
-  shortDef: string;
-  sections: { heading: string; body: string }[];
-  relatedGuides: { label: string; path: string }[];
-}
-
-export const guides: GuideItem[] = [
+const coreGuides: GuideItem[] = [
   {
     slug: "windows",
     osName: "Windows",
@@ -175,7 +139,9 @@ export const guides: GuideItem[] = [
   }
 ];
 
-export const articles: ArticleItem[] = [
+export const guides: GuideItem[] = [...coreGuides, ...extraGuides];
+
+const coreArticles: ArticleItem[] = [
   {
     slug: "how-to-choose-airport-2026",
     title: "2026 新手如何选择靠谱机场与 VPN 节点（避坑指南）",
@@ -436,6 +402,13 @@ export const articles: ArticleItem[] = [
       { label: "飞V 独立资料评测", path: "review/feiv/index.html" }
     ]
   }
+];
+
+export const articles: ArticleItem[] = [
+  ...coreArticles,
+  ...articlesPart1,
+  ...articlesPart2,
+  ...articlesPart3
 ];
 
 export const glossaryItems: GlossaryItem[] = [

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-base="../..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>强制退出代理软件后浏览器打不开任何网页怎么恢复 | vpncloud.blog</title>
+  <meta name="description" content="解决 Windows 电脑直接关机、任务管理器强杀 Clash/v2rayN 后留下 `127.0.0.1:7897` 死端口导致全网断网的问题。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://vpncloud.blog/blog/clash-proxy-leftover-no-internet/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="vpncloud.blog">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="强制退出代理软件后浏览器打不开任何网页怎么恢复 | vpncloud.blog">
+  <meta property="og:description" content="解决 Windows 电脑直接关机、任务管理器强杀 Clash/v2rayN 后留下 `127.0.0.1:7897` 死端口导致全网断网的问题。">
+  <meta property="og:url" content="https://vpncloud.blog/blog/clash-proxy-leftover-no-internet/">
+  <meta property="og:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="强制退出代理软件后浏览器打不开任何网页怎么恢复 | vpncloud.blog">
+  <meta name="twitter:description" content="解决 Windows 电脑直接关机、任务管理器强杀 Clash/v2rayN 后留下 `127.0.0.1:7897` 死端口导致全网断网的问题。">
+  <meta name="twitter:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://vpncloud.blog/"},{"@type":"ListItem","position":2,"name":"博客文章","item":"https://vpncloud.blog/blog/"},{"@type":"ListItem","position":3,"name":"退出代理软件后国内网页也打不开？系统代理残留一键清理","item":"https://vpncloud.blog/blog/clash-proxy-leftover-no-internet/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"退出代理软件后国内网页也打不开？系统代理残留一键清理","description":"解决 Windows 电脑直接关机、任务管理器强杀 Clash/v2rayN 后留下 `127.0.0.1:7897` 死端口导致全网断网的问题。","datePublished":"2026-12-01","dateModified":"2026-12-02","author":{"@type":"Organization","name":"vpncloud.blog"},"publisher":{"@type":"Organization","name":"vpncloud.blog"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">VC</span>
+        <span>vpncloud.blog</span>
+        <span class="brand-tag">中文机场资讯</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html">使用教程</a><a href="../../blog/index.html" aria-current="page">博客文章</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-icon" data-open-search aria-label="站内搜索">
+          <span>搜索</span>
+        </button>
+        <button type="button" id="mobile-menu-toggle" class="btn-icon mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="展开导航菜单">
+          <span>菜单</span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="移动端导航">
+      <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html">使用教程</a><a href="../../blog/index.html" aria-current="page">博客文章</a>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb" aria-label="面包屑导航"><div class="container"><ol><li><a href="../../index.html">首页</a></li><li><a href="../../blog/index.html">博客文章</a></li><li aria-current="page">退出代理软件后国内网页也打不开？系统代理残留一键清理</li></ol></div></nav>
+
+  <main>
+    
+      <section class="page-header">
+        <div class="container">
+          <div class="badge-row"><span class="badge badge-blue">故障排查</span></div>
+          <h1>退出代理软件后国内网页也打不开？系统代理残留一键清理</h1>
+          <div class="page-meta">
+            <span>发布：2026-12-01</span>
+            <span>更新：2026-12-02</span>
+            <span>预计阅读：4 分钟</span>
+          </div>
+        </div>
+      </section>
+      <div class="container content-layout">
+        <article class="prose">
+          <div class="callout callout-info">
+            <div class="callout-title">核心结论（快速回答）</div>
+            <p style="margin:0;">这是因为客户端非正常退出时没来得及把 Windows 的「系统代理」开关复原，浏览器依然把所有请求发往已经关闭的 `127.0.0.1:7897` 本地端口。只需按 `Win + I` 打开设置 → 网络和 Internet → 代理 → 手动把「使用代理服务器」改为关即可一秒恢复。</p>
+          </div>
+
+          
+          <h2 id="s1">一、Windows 一键手动关闭残留代理</h2>
+          <p>打开 Windows 设置 → 网络和 Internet → 代理 → 在「手动设置代理」处点击编辑，将「使用代理服务器」开关切换为关闭并保存。</p>
+          
+          <h2 id="s2">二、如何预防下次再发生断网</h2>
+          <p>养成通过客户端界面开关先关闭「系统代理」，或右键系统托盘图标点击「退出（Quit）」的习惯；或者日常改用支持自清理服务模式的 TUN 模式运行。</p>
+          
+          <h2 id="s3">三、macOS 上如何检查</h2>
+          <p>Mac 进入「系统设置 → 网络 → 当前 Wi-Fi 详情 → 代理」，确认里面的网页代理（HTTP）与安全网页代理（HTTPS）开关均未处于异常勾选状态。</p>
+          
+
+          <h2>常见问题（FAQ）</h2>
+          <div class="faq-list">
+            
+            <details class="faq-item">
+              <summary>为什么微信能发消息但 Chrome/Edge 提示 `ERR_PROXY_CONNECTION_FAILED`？</summary>
+              <div class="faq-body">这正是系统代理端口残留的典型报错（微信直连不受系统 HTTP 代理限制，浏览器则严格跟随系统代理端口）。</div>
+            </details>
+          </div>
+
+          <h2>参考来源与延伸阅读</h2>
+          <ul>
+            <li>vpncloud.blog 常见故障排查与安全实务文档（2026-12）</li>
+            <li><a href="../../guides/windows/index.html">Windows 客户端基础配置教程</a></li><li><a href="../../blog/system-proxy-vs-tun-mode/index.html">系统代理 vs TUN 模式对比</a></li>
+          </ul>
+        </article>
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>文章目录</h3>
+            <ul class="sidebar-list">
+              <li><a href="#s1">一、Windows 一键手动关闭残留代理</a></li><li><a href="#s2">二、如何预防下次再发生断网</a></li><li><a href="#s3">三、macOS 上如何检查</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>更多相关文章</h3>
+            <ul class="sidebar-list">
+              <li><a href="../../blog/ip-v4-vs-ipv6-proxy-nodes/index.html">开启本地 IPv6 后代理变慢、AI 报错或漏分流的排查指南</a></li><li><a href="../../blog/node-timeout-troubleshooting/index.html">机场所有节点突然全部超时（Timeout）的 6 步排查指南</a></li><li><a href="../../blog/system-time-sync-tls-error/index.html">系统时间误差导致代理全部连不上的原理与修复</a></li><li><a href="../../blog/airport-subscription-download-fail/index.html">更新机场订阅失败（超时 / 403 / SSL 错误）解决指南</a></li><li><a href="../../blog/windows-uwp-loopback-fix/index.html">Windows 微软商店与 UWP 应用代理无法联网解决方案</a></li><li><a href="../../blog/android-background-kill-fix/index.html">Android 手机锁屏后代理自动断连的后台保活设置指南</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>vpncloud.blog</h3>
+          <p style="font-size:0.86rem;line-height:1.6;margin:0;color:#94a3b8;">专注中文机场推荐、VPN 节点资料整理、透明单价计算与多平台客户端配置教程。坚持客观核验与明确披露未核实信息。</p>
+        </div>
+        <div>
+          <h3>核心栏目</h3>
+          <ul>
+            <li><a href="../../index.html">网站首页</a></li>
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/index.html">多维排行榜</a></li>
+            <li><a href="../../airport/index.html">机场资料库</a></li>
+            <li><a href="../../review/index.html">独立资料评测</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>教程与百科</h3>
+          <ul>
+            <li><a href="../../guides/windows/index.html">Windows 教程</a></li>
+            <li><a href="../../guides/android/index.html">Android 教程</a></li>
+            <li><a href="../../guides/ios/index.html">iOS 教程</a></li>
+            <li><a href="../../guides/macos/index.html">macOS 教程</a></li>
+            <li><a href="../../glossary/index.html">知识百科词条</a></li>
+            <li><a href="../../blog/index.html">选购指南文章</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>站点规范与政策</h3>
+          <ul>
+            <li><a href="../../editorial-policy/index.html">编辑政策与核验标准</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式与纠错</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+            <li><a href="../../sitemap-index.xml">站点地图 (Sitemap)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 vpncloud.blog · 资料核验更新：2026-12-02</span>
+        <span>本站仅做公开技术资料整理与网络工具科普，不提供任何代理节点售卖服务。</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="search-modal" class="search-backdrop" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="search-dialog">
+      <div class="search-head">
+        <label id="search-modal-title" for="site-search-input" class="sr-only">搜索本站机场、评测、教程与百科</label>
+        <input id="site-search-input" type="search" placeholder="搜索机场名称、性价比排行、Clash 教程或术语（Esc 关闭）" autocomplete="off">
+        <button type="button" id="site-search-close" class="btn btn-secondary btn-sm">关闭</button>
+      </div>
+      <div id="site-search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="../../js/search-index.js"></script>
+  <script src="../../js/main.js"></script>
+  
+</body>
+</html>

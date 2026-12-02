@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-base="../..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>安卓手机锁屏几分钟后科学上网自动断开的后台保活设置 | vpncloud.blog</title>
+  <meta name="description" content="解决小米 HyperOS、华为鸿蒙、OPPO ColorOS 与 vivo OriginOS 后台省电强杀 Clash Meta / v2rayNG 的常见设置方法。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://vpncloud.blog/blog/android-background-kill-fix/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="vpncloud.blog">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="安卓手机锁屏几分钟后科学上网自动断开的后台保活设置 | vpncloud.blog">
+  <meta property="og:description" content="解决小米 HyperOS、华为鸿蒙、OPPO ColorOS 与 vivo OriginOS 后台省电强杀 Clash Meta / v2rayNG 的常见设置方法。">
+  <meta property="og:url" content="https://vpncloud.blog/blog/android-background-kill-fix/">
+  <meta property="og:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="安卓手机锁屏几分钟后科学上网自动断开的后台保活设置 | vpncloud.blog">
+  <meta name="twitter:description" content="解决小米 HyperOS、华为鸿蒙、OPPO ColorOS 与 vivo OriginOS 后台省电强杀 Clash Meta / v2rayNG 的常见设置方法。">
+  <meta name="twitter:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://vpncloud.blog/"},{"@type":"ListItem","position":2,"name":"博客文章","item":"https://vpncloud.blog/blog/"},{"@type":"ListItem","position":3,"name":"Android 手机锁屏后代理自动断连的后台保活设置指南","item":"https://vpncloud.blog/blog/android-background-kill-fix/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Android 手机锁屏后代理自动断连的后台保活设置指南","description":"解决小米 HyperOS、华为鸿蒙、OPPO ColorOS 与 vivo OriginOS 后台省电强杀 Clash Meta / v2rayNG 的常见设置方法。","datePublished":"2026-12-01","dateModified":"2026-12-02","author":{"@type":"Organization","name":"vpncloud.blog"},"publisher":{"@type":"Organization","name":"vpncloud.blog"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">VC</span>
+        <span>vpncloud.blog</span>
+        <span class="brand-tag">中文机场资讯</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html">使用教程</a><a href="../../blog/index.html" aria-current="page">博客文章</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-icon" data-open-search aria-label="站内搜索">
+          <span>搜索</span>
+        </button>
+        <button type="button" id="mobile-menu-toggle" class="btn-icon mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="展开导航菜单">
+          <span>菜单</span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="移动端导航">
+      <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html">使用教程</a><a href="../../blog/index.html" aria-current="page">博客文章</a>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb" aria-label="面包屑导航"><div class="container"><ol><li><a href="../../index.html">首页</a></li><li><a href="../../blog/index.html">博客文章</a></li><li aria-current="page">Android 手机锁屏后代理自动断连的后台保活设置指南</li></ol></div></nav>
+
+  <main>
+    
+      <section class="page-header">
+        <div class="container">
+          <div class="badge-row"><span class="badge badge-blue">故障排查</span></div>
+          <h1>Android 手机锁屏后代理自动断连的后台保活设置指南</h1>
+          <div class="page-meta">
+            <span>发布：2026-12-01</span>
+            <span>更新：2026-12-02</span>
+            <span>预计阅读：4 分钟</span>
+          </div>
+        </div>
+      </section>
+      <div class="container content-layout">
+        <article class="prose">
+          <div class="callout callout-info">
+            <div class="callout-title">核心结论（快速回答）</div>
+            <p style="margin:0;">国产安卓 ROM 省电策略极激进，一旦息屏 3–5 分钟便会冻结未加白名单的 VPN 后台进程。请务必同时完成三步：1）多任务卡片下拉**锁定**客户端；2）应用耗电管理设为**无限制**；3）开启系统**允许自启动**。</p>
+          </div>
+
+          
+          <h2 id="s1">一、必做的三项系统授权</h2>
+          <p>长按桌面的 Clash Meta 或 v2rayNG 图标 → 应用信息 → 省电策略设为「无限制」；权限管理开启「自启动」；打开最近任务视图将其卡片锁定（出现小锁图标）。</p>
+          
+          <h2 id="s2">二、检查“始终开启的 VPN”功能</h2>
+          <p>在原生或类原生 Android 系统「设置 → 网络和互联网 → VPN」中点击对应客户端右侧齿轮，可按需开启「始终开启的 VPN」（注意：开启前确认节点本身稳定，否则节点挂了会导致无网）。</p>
+          
+          <h2 id="s3">三、省电与发热平衡</h2>
+          <p>如果只是偶尔查资料，不必长期挂在后台，用完顺手关闭不仅省电也能延长续航。</p>
+          
+
+          <h2>常见问题（FAQ）</h2>
+          <div class="faq-list">
+            
+            <details class="faq-item">
+              <summary>小米手机设置完无限制还是偶尔被杀怎么办？</summary>
+              <div class="faq-body">检查小米手机「安全中心 → 电池 → 锁屏后清理内存」是否设为 10 分钟清理，将其改为「从不」即可。</div>
+            </details>
+          </div>
+
+          <h2>参考来源与延伸阅读</h2>
+          <ul>
+            <li>vpncloud.blog 常见故障排查与安全实务文档（2026-12）</li>
+            <li><a href="../../guides/android/index.html">Android Clash Meta 基础教程</a></li><li><a href="../../guides/android-v2rayng-setup/index.html">Android v2rayNG 进阶配置教程</a></li>
+          </ul>
+        </article>
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>文章目录</h3>
+            <ul class="sidebar-list">
+              <li><a href="#s1">一、必做的三项系统授权</a></li><li><a href="#s2">二、检查“始终开启的 VPN”功能</a></li><li><a href="#s3">三、省电与发热平衡</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>更多相关文章</h3>
+            <ul class="sidebar-list">
+              <li><a href="../../blog/ip-v4-vs-ipv6-proxy-nodes/index.html">开启本地 IPv6 后代理变慢、AI 报错或漏分流的排查指南</a></li><li><a href="../../blog/node-timeout-troubleshooting/index.html">机场所有节点突然全部超时（Timeout）的 6 步排查指南</a></li><li><a href="../../blog/system-time-sync-tls-error/index.html">系统时间误差导致代理全部连不上的原理与修复</a></li><li><a href="../../blog/clash-proxy-leftover-no-internet/index.html">退出代理软件后国内网页也打不开？系统代理残留一键清理</a></li><li><a href="../../blog/airport-subscription-download-fail/index.html">更新机场订阅失败（超时 / 403 / SSL 错误）解决指南</a></li><li><a href="../../blog/windows-uwp-loopback-fix/index.html">Windows 微软商店与 UWP 应用代理无法联网解决方案</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>vpncloud.blog</h3>
+          <p style="font-size:0.86rem;line-height:1.6;margin:0;color:#94a3b8;">专注中文机场推荐、VPN 节点资料整理、透明单价计算与多平台客户端配置教程。坚持客观核验与明确披露未核实信息。</p>
+        </div>
+        <div>
+          <h3>核心栏目</h3>
+          <ul>
+            <li><a href="../../index.html">网站首页</a></li>
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/index.html">多维排行榜</a></li>
+            <li><a href="../../airport/index.html">机场资料库</a></li>
+            <li><a href="../../review/index.html">独立资料评测</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>教程与百科</h3>
+          <ul>
+            <li><a href="../../guides/windows/index.html">Windows 教程</a></li>
+            <li><a href="../../guides/android/index.html">Android 教程</a></li>
+            <li><a href="../../guides/ios/index.html">iOS 教程</a></li>
+            <li><a href="../../guides/macos/index.html">macOS 教程</a></li>
+            <li><a href="../../glossary/index.html">知识百科词条</a></li>
+            <li><a href="../../blog/index.html">选购指南文章</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>站点规范与政策</h3>
+          <ul>
+            <li><a href="../../editorial-policy/index.html">编辑政策与核验标准</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式与纠错</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+            <li><a href="../../sitemap-index.xml">站点地图 (Sitemap)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 vpncloud.blog · 资料核验更新：2026-12-02</span>
+        <span>本站仅做公开技术资料整理与网络工具科普，不提供任何代理节点售卖服务。</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="search-modal" class="search-backdrop" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="search-dialog">
+      <div class="search-head">
+        <label id="search-modal-title" for="site-search-input" class="sr-only">搜索本站机场、评测、教程与百科</label>
+        <input id="site-search-input" type="search" placeholder="搜索机场名称、性价比排行、Clash 教程或术语（Esc 关闭）" autocomplete="off">
+        <button type="button" id="site-search-close" class="btn btn-secondary btn-sm">关闭</button>
+      </div>
+      <div id="site-search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="../../js/search-index.js"></script>
+  <script src="../../js/main.js"></script>
+  
+</body>
+</html>

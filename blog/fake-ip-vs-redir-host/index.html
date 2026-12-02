@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-base="../..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clash 中的 Fake-IP 与 Redir-Host 两种 DNS 解析模式对比 | vpncloud.blog</title>
+  <meta name="description" content="用大白话讲清 Fake-IP（`198.18.0.x`）与 Redir-Host 在速度、局域网设备兼容、NAS 内网穿透及软路由上的区别。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://vpncloud.blog/blog/fake-ip-vs-redir-host/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="vpncloud.blog">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="Clash 中的 Fake-IP 与 Redir-Host 两种 DNS 解析模式对比 | vpncloud.blog">
+  <meta property="og:description" content="用大白话讲清 Fake-IP（`198.18.0.x`）与 Redir-Host 在速度、局域网设备兼容、NAS 内网穿透及软路由上的区别。">
+  <meta property="og:url" content="https://vpncloud.blog/blog/fake-ip-vs-redir-host/">
+  <meta property="og:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Clash 中的 Fake-IP 与 Redir-Host 两种 DNS 解析模式对比 | vpncloud.blog">
+  <meta name="twitter:description" content="用大白话讲清 Fake-IP（`198.18.0.x`）与 Redir-Host 在速度、局域网设备兼容、NAS 内网穿透及软路由上的区别。">
+  <meta name="twitter:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://vpncloud.blog/"},{"@type":"ListItem","position":2,"name":"博客文章","item":"https://vpncloud.blog/blog/"},{"@type":"ListItem","position":3,"name":"Fake-IP 与 Redir-Host 两种 DNS 运行模式深度对比","item":"https://vpncloud.blog/blog/fake-ip-vs-redir-host/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Fake-IP 与 Redir-Host 两种 DNS 运行模式深度对比","description":"用大白话讲清 Fake-IP（`198.18.0.x`）与 Redir-Host 在速度、局域网设备兼容、NAS 内网穿透及软路由上的区别。","datePublished":"2026-11-30","dateModified":"2026-12-02","author":{"@type":"Organization","name":"vpncloud.blog"},"publisher":{"@type":"Organization","name":"vpncloud.blog"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">VC</span>
+        <span>vpncloud.blog</span>
+        <span class="brand-tag">中文机场资讯</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html">使用教程</a><a href="../../blog/index.html" aria-current="page">博客文章</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-icon" data-open-search aria-label="站内搜索">
+          <span>搜索</span>
+        </button>
+        <button type="button" id="mobile-menu-toggle" class="btn-icon mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="展开导航菜单">
+          <span>菜单</span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="移动端导航">
+      <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html">使用教程</a><a href="../../blog/index.html" aria-current="page">博客文章</a>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb" aria-label="面包屑导航"><div class="container"><ol><li><a href="../../index.html">首页</a></li><li><a href="../../blog/index.html">博客文章</a></li><li aria-current="page">Fake-IP 与 Redir-Host 两种 DNS 运行模式深度对比</li></ol></div></nav>
+
+  <main>
+    
+      <section class="page-header">
+        <div class="container">
+          <div class="badge-row"><span class="badge badge-blue">协议技术</span></div>
+          <h1>Fake-IP 与 Redir-Host 两种 DNS 运行模式深度对比</h1>
+          <div class="page-meta">
+            <span>发布：2026-11-30</span>
+            <span>更新：2026-12-02</span>
+            <span>预计阅读：5 分钟</span>
+          </div>
+        </div>
+      </section>
+      <div class="container content-layout">
+        <article class="prose">
+          <div class="callout callout-info">
+            <div class="callout-title">核心结论（快速回答）</div>
+            <p style="margin:0;">在 Clash/OpenClash 中，**Fake-IP** 为域名直接秒发虚假保留 IP（`198.18.0.x`），省去本地等待远程 DNS 解析的耗时，网页响应极快且能彻底消除海外域名 DNS 泄露；**Redir-Host** 则先查真实 IP 再匹配规则，兼容性更好（适合运行内网 NAS 服务的极客），但首包略慢。</p>
+          </div>
+
+          
+          <h2 id="s1">一、Fake-IP 的工作流程与优势</h2>
+          <p>开启 TUN + Fake-IP 时，浏览器访问 `google.com` 的瞬间，本地核心立刻返回 `198.18.0.x` 让连接马上建立，并把真实域名直接通过隧道发给远端节点解析。它能解决绝大多数 DNS 污染和泄露问题。</p>
+          
+          <h2 id="s2">二、为什么有人会遇到 Fake-IP 问题</h2>
+          <p>如果你在终端运行 `ping google.com` 看到返回 `198.18.0.1` 延迟 `0.2ms`，那并不是真正连上谷歌了，而是命中了 Fake-IP 虚拟段；此外少数依赖真实本地 IP 的内网软件需要把域名加入 `fake-ip-filter` 过滤名单。</p>
+          
+          <h2 id="s3">三、普通用户的选用结论</h2>
+          <p>日常电脑、手机与普通软路由直接跟随机场订阅默认的 Fake-IP 配置即可；只有遇到特定局域网或内网打洞软件异常时再排查 `fake-ip-filter` 或换用 Redir-Host。</p>
+          
+
+          <h2>常见问题（FAQ）</h2>
+          <div class="faq-list">
+            
+            <details class="faq-item">
+              <summary>用 Fake-IP 模式 ping 谷歌延迟只有 1ms 正常吗？</summary>
+              <div class="faq-body">完全正常，`198.18.0.x` 是本机虚拟网卡返回的假地址，真正测延迟请看客户端内部对节点的 URL-Test 或浏览器实际打开速度。</div>
+            </details>
+          </div>
+
+          <h2>参考来源与延伸阅读</h2>
+          <ul>
+            <li>vpncloud.blog 网络技术与流媒体公开资料整理（2026-12）</li>
+            <li><a href="../../guides/openwrt-openclash-setup/index.html">OpenWrt OpenClash 运行模式教程</a></li><li><a href="../../guides/dns-leak-check-fix/index.html">DNS 泄露检测与防泄露教程</a></li>
+          </ul>
+        </article>
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>文章目录</h3>
+            <ul class="sidebar-list">
+              <li><a href="#s1">一、Fake-IP 的工作流程与优势</a></li><li><a href="#s2">二、为什么有人会遇到 Fake-IP 问题</a></li><li><a href="#s3">三、普通用户的选用结论</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>更多相关文章</h3>
+            <ul class="sidebar-list">
+              <li><a href="../../blog/trojan-protocol-tls-principle/index.html">Trojan 代理协议核心原理与安全性解析</a></li><li><a href="../../blog/vless-reality-protocol-guide/index.html">VLESS 与 Reality 协议原理解析与客户端要求</a></li><li><a href="../../blog/hysteria2-quic-protocol-guide/index.html">Hysteria 2（QUIC）协议优势与使用局限分析</a></li><li><a href="../../blog/shadowsocks-2022-aead-guide/index.html">Shadowsocks 与 SS-2022 协议特点与应用场景</a></li><li><a href="../../blog/tls-fingerprint-utls-explained/index.html">科普：TLS 指纹（JA3 / uTLS）对代理稳定性的作用</a></li><li><a href="../../blog/how-to-choose-airport-2026/index.html">2026 新手如何选择靠谱机场与 VPN 节点</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>vpncloud.blog</h3>
+          <p style="font-size:0.86rem;line-height:1.6;margin:0;color:#94a3b8;">专注中文机场推荐、VPN 节点资料整理、透明单价计算与多平台客户端配置教程。坚持客观核验与明确披露未核实信息。</p>
+        </div>
+        <div>
+          <h3>核心栏目</h3>
+          <ul>
+            <li><a href="../../index.html">网站首页</a></li>
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/index.html">多维排行榜</a></li>
+            <li><a href="../../airport/index.html">机场资料库</a></li>
+            <li><a href="../../review/index.html">独立资料评测</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>教程与百科</h3>
+          <ul>
+            <li><a href="../../guides/windows/index.html">Windows 教程</a></li>
+            <li><a href="../../guides/android/index.html">Android 教程</a></li>
+            <li><a href="../../guides/ios/index.html">iOS 教程</a></li>
+            <li><a href="../../guides/macos/index.html">macOS 教程</a></li>
+            <li><a href="../../glossary/index.html">知识百科词条</a></li>
+            <li><a href="../../blog/index.html">选购指南文章</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>站点规范与政策</h3>
+          <ul>
+            <li><a href="../../editorial-policy/index.html">编辑政策与核验标准</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式与纠错</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+            <li><a href="../../sitemap-index.xml">站点地图 (Sitemap)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 vpncloud.blog · 资料核验更新：2026-12-02</span>
+        <span>本站仅做公开技术资料整理与网络工具科普，不提供任何代理节点售卖服务。</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="search-modal" class="search-backdrop" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="search-dialog">
+      <div class="search-head">
+        <label id="search-modal-title" for="site-search-input" class="sr-only">搜索本站机场、评测、教程与百科</label>
+        <input id="site-search-input" type="search" placeholder="搜索机场名称、性价比排行、Clash 教程或术语（Esc 关闭）" autocomplete="off">
+        <button type="button" id="site-search-close" class="btn btn-secondary btn-sm">关闭</button>
+      </div>
+      <div id="site-search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="../../js/search-index.js"></script>
+  <script src="../../js/main.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-base="../..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trojan 协议如何通过 HTTPS/TLS 伪装实现抗检测传输 | vpncloud.blog</title>
+  <meta name="description" content="通俗讲解 Trojan 协议如何借助标准 TLS 443 端口将代理流量伪装成普通 HTTPS 网页浏览，以及系统时间对其握手的影响。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://vpncloud.blog/blog/trojan-protocol-tls-principle/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="vpncloud.blog">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="Trojan 协议如何通过 HTTPS/TLS 伪装实现抗检测传输 | vpncloud.blog">
+  <meta property="og:description" content="通俗讲解 Trojan 协议如何借助标准 TLS 443 端口将代理流量伪装成普通 HTTPS 网页浏览，以及系统时间对其握手的影响。">
+  <meta property="og:url" content="https://vpncloud.blog/blog/trojan-protocol-tls-principle/">
+  <meta property="og:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Trojan 协议如何通过 HTTPS/TLS 伪装实现抗检测传输 | vpncloud.blog">
+  <meta name="twitter:description" content="通俗讲解 Trojan 协议如何借助标准 TLS 443 端口将代理流量伪装成普通 HTTPS 网页浏览，以及系统时间对其握手的影响。">
+  <meta name="twitter:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://vpncloud.blog/"},{"@type":"ListItem","position":2,"name":"博客文章","item":"https://vpncloud.blog/blog/"},{"@type":"ListItem","position":3,"name":"Trojan 代理协议核心原理与安全性解析","item":"https://vpncloud.blog/blog/trojan-protocol-tls-principle/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Trojan 代理协议核心原理与安全性解析","description":"通俗讲解 Trojan 协议如何借助标准 TLS 443 端口将代理流量伪装成普通 HTTPS 网页浏览，以及系统时间对其握手的影响。","datePublished":"2026-11-30","dateModified":"2026-12-02","author":{"@type":"Organization","name":"vpncloud.blog"},"publisher":{"@type":"Organization","name":"vpncloud.blog"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">VC</span>
+        <span>vpncloud.blog</span>
+        <span class="brand-tag">中文机场资讯</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html">使用教程</a><a href="../../blog/index.html" aria-current="page">博客文章</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-icon" data-open-search aria-label="站内搜索">
+          <span>搜索</span>
+        </button>
+        <button type="button" id="mobile-menu-toggle" class="btn-icon mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="展开导航菜单">
+          <span>菜单</span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="移动端导航">
+      <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html">使用教程</a><a href="../../blog/index.html" aria-current="page">博客文章</a>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb" aria-label="面包屑导航"><div class="container"><ol><li><a href="../../index.html">首页</a></li><li><a href="../../blog/index.html">博客文章</a></li><li aria-current="page">Trojan 代理协议核心原理与安全性解析</li></ol></div></nav>
+
+  <main>
+    
+      <section class="page-header">
+        <div class="container">
+          <div class="badge-row"><span class="badge badge-blue">协议技术</span></div>
+          <h1>Trojan 代理协议核心原理与安全性解析</h1>
+          <div class="page-meta">
+            <span>发布：2026-11-30</span>
+            <span>更新：2026-12-02</span>
+            <span>预计阅读：5 分钟</span>
+          </div>
+        </div>
+      </section>
+      <div class="container content-layout">
+        <article class="prose">
+          <div class="callout callout-info">
+            <div class="callout-title">核心结论（快速回答）</div>
+            <p style="margin:0;">Trojan 放弃了复杂的自定义加密套壳，直接工作在互联网最通用的 **HTTPS（TLS 443 端口）**之上：合法客户端通过头部密码验证后转发数据，未授权探测请求则被服务器当作普通 Web 网站直接返回正常网页，从而大幅降低协议特征识别风险。</p>
+          </div>
+
+          
+          <h2 id="s1">一、Trojan 的设计哲学</h2>
+          <p>互联网每天有海量正常的加密 HTTPS 网页流量经过 443 端口，封锁 443 端口几乎不可行；Trojan 正是把自己彻底融进常规 HTTPS 握手与 TLS 加密流中。</p>
+          
+          <h2 id="s2">二、校园网与企业内网的高穿透性</h2>
+          <p>因为只使用标准 TCP 443 端口，即便在封禁了非标准端口和 UDP 协议的严格高校/公司 Wi-Fi 环境下，Trojan 依然常能顺利连接。</p>
+          
+          <h2 id="s3">三、使用 Trojan 必须注意系统时间</h2>
+          <p>TLS 证书校验严格依赖本地系统时间准确性，如果电脑主板电池没电导致时间慢了几小时，所有 Trojan 节点都会握手失败。</p>
+          
+
+          <h2>常见问题（FAQ）</h2>
+          <div class="faq-list">
+            
+            <details class="faq-item">
+              <summary>14 家机场里哪些明确支持 Trojan？</summary>
+              <div class="faq-body">飞V、灵动云与全球云公开明确支持 Trojan 协议，其它采用兼容订阅的专线机场亦广泛支持。</div>
+            </details>
+          </div>
+
+          <h2>参考来源与延伸阅读</h2>
+          <ul>
+            <li>vpncloud.blog 网络技术与流媒体公开资料整理（2026-12）</li>
+            <li><a href="../../blog/system-time-sync-tls-error/index.html">系统时间不准导致无法连接排查</a></li><li><a href="../../glossary/trojan-vless-ss/index.html">Trojan / VLESS / Shadowsocks 词条</a></li>
+          </ul>
+        </article>
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>文章目录</h3>
+            <ul class="sidebar-list">
+              <li><a href="#s1">一、Trojan 的设计哲学</a></li><li><a href="#s2">二、校园网与企业内网的高穿透性</a></li><li><a href="#s3">三、使用 Trojan 必须注意系统时间</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>更多相关文章</h3>
+            <ul class="sidebar-list">
+              <li><a href="../../blog/vless-reality-protocol-guide/index.html">VLESS 与 Reality 协议原理解析与客户端要求</a></li><li><a href="../../blog/hysteria2-quic-protocol-guide/index.html">Hysteria 2（QUIC）协议优势与使用局限分析</a></li><li><a href="../../blog/shadowsocks-2022-aead-guide/index.html">Shadowsocks 与 SS-2022 协议特点与应用场景</a></li><li><a href="../../blog/fake-ip-vs-redir-host/index.html">Fake-IP 与 Redir-Host 两种 DNS 运行模式深度对比</a></li><li><a href="../../blog/tls-fingerprint-utls-explained/index.html">科普：TLS 指纹（JA3 / uTLS）对代理稳定性的作用</a></li><li><a href="../../blog/how-to-choose-airport-2026/index.html">2026 新手如何选择靠谱机场与 VPN 节点</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>vpncloud.blog</h3>
+          <p style="font-size:0.86rem;line-height:1.6;margin:0;color:#94a3b8;">专注中文机场推荐、VPN 节点资料整理、透明单价计算与多平台客户端配置教程。坚持客观核验与明确披露未核实信息。</p>
+        </div>
+        <div>
+          <h3>核心栏目</h3>
+          <ul>
+            <li><a href="../../index.html">网站首页</a></li>
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/index.html">多维排行榜</a></li>
+            <li><a href="../../airport/index.html">机场资料库</a></li>
+            <li><a href="../../review/index.html">独立资料评测</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>教程与百科</h3>
+          <ul>
+            <li><a href="../../guides/windows/index.html">Windows 教程</a></li>
+            <li><a href="../../guides/android/index.html">Android 教程</a></li>
+            <li><a href="../../guides/ios/index.html">iOS 教程</a></li>
+            <li><a href="../../guides/macos/index.html">macOS 教程</a></li>
+            <li><a href="../../glossary/index.html">知识百科词条</a></li>
+            <li><a href="../../blog/index.html">选购指南文章</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>站点规范与政策</h3>
+          <ul>
+            <li><a href="../../editorial-policy/index.html">编辑政策与核验标准</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式与纠错</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+            <li><a href="../../sitemap-index.xml">站点地图 (Sitemap)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 vpncloud.blog · 资料核验更新：2026-12-02</span>
+        <span>本站仅做公开技术资料整理与网络工具科普，不提供任何代理节点售卖服务。</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="search-modal" class="search-backdrop" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="search-dialog">
+      <div class="search-head">
+        <label id="search-modal-title" for="site-search-input" class="sr-only">搜索本站机场、评测、教程与百科</label>
+        <input id="site-search-input" type="search" placeholder="搜索机场名称、性价比排行、Clash 教程或术语（Esc 关闭）" autocomplete="off">
+        <button type="button" id="site-search-close" class="btn btn-secondary btn-sm">关闭</button>
+      </div>
+      <div id="site-search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="../../js/search-index.js"></script>
+  <script src="../../js/main.js"></script>
+  
+</body>
+</html>
