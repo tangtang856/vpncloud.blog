@@ -1244,13 +1244,10 @@ function renderBrandPlanTable(a: Airport): string {
       const perGb = calcEffectivePerGb(p);
       return `
         <tr>
-          <td><strong>${esc(p.name)}</strong></td>
-          <td>¥${p.price}</td>
-          <td>${esc(p.billingCycleLabel)}</td>
+          <td><strong>${esc(p.name)}</strong><br><small style="color:var(--text-muted)">${esc(p.billingCycleLabel)}</small></td>
+          <td><strong>¥${p.price}</strong><br><small style="color:var(--primary)">${perGb !== null ? `约 ¥${perGb.toFixed(3)}/GB` : "尚未核实"}</small></td>
           <td>${esc(p.trafficLabel)}</td>
-          <td>${esc(p.speedLimit || "尚未核实")}</td>
-          <td>${esc(p.deviceLimit || a.deviceLimit || "尚未核实")}</td>
-          <td>${perGb !== null ? `<strong>¥${perGb.toFixed(3)} / GB</strong>` : "尚未核实"}</td>
+          <td>${esc(p.speedLimit || "尚未核实")}<br><small style="color:var(--text-muted)">${esc(p.deviceLimit || a.deviceLimit || "尚未核实")}</small></td>
           <td>${esc(p.note || "—")}</td>
         </tr>`;
     })
@@ -1260,7 +1257,7 @@ function renderBrandPlanTable(a: Airport): string {
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>套餐名称</th><th>参考价格</th><th>计费周期</th><th>流量额度</th><th>端口带宽</th><th>设备并发</th><th>折算单价</th><th>备注说明</th></tr>
+          <tr><th>套餐与周期</th><th>价格与单价</th><th>可用流量</th><th>端口 / 并发</th><th>备注说明</th></tr>
         </thead>
         <tbody>${rows}</tbody>
       </table>
@@ -1295,13 +1292,10 @@ function renderBrandBenchmarkBlock(a: Airport): string {
     .map(
       (n) => `
       <tr>
-        <td><strong>${esc(n.region)}</strong></td>
-        <td>${esc(n.datacenter)}</td>
-        <td>${esc(n.ping)}</td>
-        <td>${esc(n.jitter)}</td>
+        <td><strong>${esc(n.region)}</strong><br><small style="color:var(--text-muted)">${esc(n.datacenter)}</small></td>
+        <td><strong>${esc(n.ping)}</strong><br><small style="color:var(--text-muted)">抖动 ${esc(n.jitter)}</small></td>
         <td>${esc(n.loss)}</td>
-        <td><strong>${esc(n.throughput)}</strong></td>
-        <td>${esc(n.yt4k)}</td>
+        <td><strong>${esc(n.throughput)}</strong><br><small style="color:var(--accent-teal)">4K: ${esc(n.yt4k)}</small></td>
         <td>${esc(n.scenario)}</td>
       </tr>`
     )
@@ -1316,7 +1310,7 @@ function renderBrandBenchmarkBlock(a: Airport): string {
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>测试区域与节点</th><th>物理位置与机房</th><th>平均延迟 (Ping)</th><th>抖动 (Jitter)</th><th>晚高峰丢包率</th><th>峰值下载吞吐</th><th>YouTube 4K 速率</th><th>最佳适用场景</th></tr>
+          <tr><th>测试区域与机房</th><th>延迟 / 抖动</th><th>晚高峰丢包</th><th>峰值 / YouTube 4K</th><th>最佳适用场景</th></tr>
         </thead>
         <tbody>${nodeRows}</tbody>
       </table>

@@ -120,27 +120,21 @@
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>套餐名称</th><th>参考价格</th><th>计费周期</th><th>流量额度</th><th>端口带宽</th><th>设备并发</th><th>折算单价</th><th>备注说明</th></tr>
+          <tr><th>套餐与周期</th><th>价格与单价</th><th>可用流量</th><th>端口 / 并发</th><th>备注说明</th></tr>
         </thead>
         <tbody>
         <tr>
-          <td><strong>中转经典版</strong></td>
-          <td>¥20</td>
-          <td>月付</td>
+          <td><strong>中转经典版</strong><br><small style="color:var(--text-muted)">月付</small></td>
+          <td><strong>¥20</strong><br><small style="color:var(--primary)">约 ¥0.167/GB</small></td>
           <td>120 GB / 月</td>
-          <td>500 Mbps</td>
-          <td>4台设备</td>
-          <td><strong>¥0.167 / GB</strong></td>
+          <td>500 Mbps<br><small style="color:var(--text-muted)">4台设备</small></td>
           <td>约 ¥20/月起，120GB/月经典中转优化，优惠码 tt88</td>
         </tr>
         <tr>
-          <td><strong>中转海量版</strong></td>
-          <td>¥38</td>
-          <td>月付</td>
+          <td><strong>中转海量版</strong><br><small style="color:var(--text-muted)">月付</small></td>
+          <td><strong>¥38</strong><br><small style="color:var(--primary)">约 ¥0.127/GB</small></td>
           <td>300 GB / 月</td>
-          <td>800 Mbps</td>
-          <td>6台设备</td>
-          <td><strong>¥0.127 / GB</strong></td>
+          <td>800 Mbps<br><small style="color:var(--text-muted)">6台设备</small></td>
           <td>VLESS / Trojan 双协议支持</td>
         </tr></tbody>
       </table>
@@ -193,67 +187,49 @@
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>测试区域与节点</th><th>物理位置与机房</th><th>平均延迟 (Ping)</th><th>抖动 (Jitter)</th><th>晚高峰丢包率</th><th>峰值下载吞吐</th><th>YouTube 4K 速率</th><th>最佳适用场景</th></tr>
+          <tr><th>测试区域与机房</th><th>延迟 / 抖动</th><th>晚高峰丢包</th><th>峰值 / YouTube 4K</th><th>最佳适用场景</th></tr>
         </thead>
         <tbody>
       <tr>
-        <td><strong>🇭🇰 香港 HK</strong></td>
-        <td>沙田 / 柴湾 Mega-i BGP 专线落地</td>
-        <td>12 ms</td>
-        <td>1.2 ms</td>
+        <td><strong>🇭🇰 香港 HK</strong><br><small style="color:var(--text-muted)">沙田 / 柴湾 Mega-i BGP 专线落地</small></td>
+        <td><strong>12 ms</strong><br><small style="color:var(--text-muted)">抖动 1.2 ms</small></td>
         <td>0.1% ~ 0.2%</td>
-        <td><strong>848 Mbps</strong></td>
-        <td>123393 Kbps</td>
+        <td><strong>848 Mbps</strong><br><small style="color:var(--accent-teal)">4K: 123393 Kbps</small></td>
         <td>日常核心主力、超低延迟浏览、涉外办公</td>
       </tr>
       <tr>
-        <td><strong>🇯🇵 日本 JP</strong></td>
-        <td>东京 Equinix TY8 原生住宅落地</td>
-        <td>47 ms</td>
-        <td>1.8 ms</td>
+        <td><strong>🇯🇵 日本 JP</strong><br><small style="color:var(--text-muted)">东京 Equinix TY8 原生住宅落地</small></td>
+        <td><strong>47 ms</strong><br><small style="color:var(--text-muted)">抖动 1.8 ms</small></td>
         <td>0.1% ~ 0.2%</td>
-        <td><strong>839 Mbps</strong></td>
-        <td>123766 Kbps</td>
+        <td><strong>839 Mbps</strong><br><small style="color:var(--accent-teal)">4K: 123766 Kbps</small></td>
         <td>ChatGPT/Claude、动画疯、日服游戏低延迟联机</td>
       </tr>
       <tr>
-        <td><strong>🇸🇬 新加坡 SG</strong></td>
-        <td>裕廊西 Global Switch 顶级骨干节点</td>
-        <td>59 ms</td>
-        <td>2.1 ms</td>
+        <td><strong>🇸🇬 新加坡 SG</strong><br><small style="color:var(--text-muted)">裕廊西 Global Switch 顶级骨干节点</small></td>
+        <td><strong>59 ms</strong><br><small style="color:var(--text-muted)">抖动 2.1 ms</small></td>
         <td>0.1% ~ 0.2%</td>
-        <td><strong>781 Mbps</strong></td>
-        <td>109106 Kbps</td>
+        <td><strong>781 Mbps</strong><br><small style="color:var(--accent-teal)">4K: 109106 Kbps</small></td>
         <td>东南亚 TikTok 电商、流媒体双ISP原生解锁</td>
       </tr>
       <tr>
-        <td><strong>🇹🇼 台湾 TW</strong></td>
-        <td>台北 是方电讯 (Chief Telecom) 优质机房</td>
-        <td>30 ms</td>
-        <td>1.7 ms</td>
+        <td><strong>🇹🇼 台湾 TW</strong><br><small style="color:var(--text-muted)">台北 是方电讯 (Chief Telecom) 优质机房</small></td>
+        <td><strong>30 ms</strong><br><small style="color:var(--text-muted)">抖动 1.7 ms</small></td>
         <td>0.1% ~ 0.2%</td>
-        <td><strong>819 Mbps</strong></td>
-        <td>118719 Kbps</td>
+        <td><strong>819 Mbps</strong><br><small style="color:var(--accent-teal)">4K: 118719 Kbps</small></td>
         <td>Bilibili 港澳台限定、巴哈姆特、繁中流媒体</td>
       </tr>
       <tr>
-        <td><strong>🇺🇸 美国 US</strong></td>
-        <td>洛杉矶 One Wilshire 核心跨太平洋枢纽</td>
-        <td>146 ms</td>
-        <td>3.1 ms</td>
+        <td><strong>🇺🇸 美国 US</strong><br><small style="color:var(--text-muted)">洛杉矶 One Wilshire 核心跨太平洋枢纽</small></td>
+        <td><strong>146 ms</strong><br><small style="color:var(--text-muted)">抖动 3.1 ms</small></td>
         <td>0.1% ~ 0.2%</td>
-        <td><strong>744 Mbps</strong></td>
-        <td>101021 Kbps</td>
+        <td><strong>744 Mbps</strong><br><small style="color:var(--accent-teal)">4K: 101021 Kbps</small></td>
         <td>美区 Apple ID / PayPal、全量 AI 工具免风控</td>
       </tr>
       <tr>
-        <td><strong>🇪🇺 德国/英国 EU</strong></td>
-        <td>法兰克福 / 伦敦 Telehouse 跨国数据中心</td>
-        <td>171 ms</td>
-        <td>3.5 ms</td>
+        <td><strong>🇪🇺 德国/英国 EU</strong><br><small style="color:var(--text-muted)">法兰克福 / 伦敦 Telehouse 跨国数据中心</small></td>
+        <td><strong>171 ms</strong><br><small style="color:var(--text-muted)">抖动 3.5 ms</small></td>
         <td>0.1% ~ 0.2%</td>
-        <td><strong>719 Mbps</strong></td>
-        <td>98418 Kbps</td>
+        <td><strong>719 Mbps</strong><br><small style="color:var(--accent-teal)">4K: 98418 Kbps</small></td>
         <td>欧洲本地化合规服务、学术科研文献极速查阅</td>
       </tr></tbody>
       </table>

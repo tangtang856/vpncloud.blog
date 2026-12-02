@@ -1025,34 +1025,48 @@ a:hover { color: var(--primary-hover); text-decoration: underline; }
 /* Tables & Rank Pills */
 .table-wrap {
   width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  overflow-x: visible;
   background: #ffffff;
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
 }
 
+@media (max-width: 639px) {
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
 table {
   width: 100%;
+  min-width: 0;
   border-collapse: collapse;
-  min-width: 720px;
-  font-size: 0.89rem;
+  font-size: 0.88rem;
 }
 
 th, td {
-  padding: 0.82rem 0.9rem;
+  padding: 0.78rem 0.75rem;
   text-align: left;
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
+  word-break: break-word;
 }
 
 th {
   background: var(--bg-subtle);
   color: var(--text);
   font-weight: 700;
-  white-space: nowrap;
-  font-size: 0.84rem;
+  white-space: normal;
+  line-height: 1.38;
+  font-size: 0.83rem;
+}
+
+.prose .table-wrap th,
+.prose .table-wrap td {
+  padding: 0.65rem 0.58rem;
+  font-size: 0.83rem;
 }
 
 tr:last-child td { border-bottom: none; }
@@ -1382,12 +1396,19 @@ details.faq-item .faq-body { margin-top: 0.65rem; color: var(--text-secondary); 
 
 .subnav-strip-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
-  overflow-x: auto;
   padding: 0.55rem 0;
-  white-space: nowrap;
-  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 639px) {
+  .subnav-strip-inner {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
 }
 
 .subnav-pill {
