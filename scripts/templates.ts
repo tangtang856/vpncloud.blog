@@ -5,6 +5,7 @@ export interface PageMeta {
   canonicalPath: string; // e.g. "/" or "/recommend/budget/"
   title: string;
   description: string;
+  keywords?: string;
   robots?: string;
   ogType?: "website" | "article";
   navActive?: "home" | "recommend" | "ranking" | "review" | "compare" | "guides" | "blog";
@@ -148,6 +149,7 @@ export function renderPageShell(meta: PageMeta, bodyHtml: string): string {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${esc(meta.title)}</title>
   <meta name="description" content="${esc(meta.description)}">
+  ${meta.keywords ? `<meta name="keywords" content="${esc(meta.keywords)}">` : ""}
   <meta name="robots" content="${esc(robots)}">
   <link rel="canonical" href="${esc(canonicalUrl)}">
   <link rel="icon" type="image/svg+xml" href="${toRel(base, "assets/favicon.svg")}">

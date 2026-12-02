@@ -41,10 +41,16 @@ function main() {
       }
     }
 
-    // 2. Description check
+    // 2. Description & Brand TDK Keywords check
     const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
     if (!descMatch || !descMatch[1].trim()) {
       errors.push(`[Missing Description] ${rel}`);
+    }
+    if ((rel.startsWith("review/") || rel.startsWith("airport/")) && rel !== "review/index.html" && rel !== "airport/index.html") {
+      const kwMatch = html.match(/<meta\s+name="keywords"\s+content="([^"]*)"/i);
+      if (!kwMatch || !kwMatch[1].trim()) {
+        errors.push(`[Missing Brand TDK Keywords] ${rel}`);
+      }
     }
 
     // 3. Single H1 check
