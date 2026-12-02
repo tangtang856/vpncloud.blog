@@ -1,0 +1,34 @@
+Keyword,Intent,Target URL,Page Type,Priority,Title,H1
+机场推荐,Commercial Investigation,https://vpncloud.blog/,Home,P0,2026 中文机场推荐与高性价比 VPN 节点评测导航 | vpncloud.blog,2026 中文机场推荐与 VPN 节点选购指南
+机场节点,Commercial Investigation,https://vpncloud.blog/recommend/,Pillar,P0,2026 机场节点推荐专题：按预算与用途筛选靠谱线路 | vpncloud.blog,机场节点与按需推荐专题中心
+性价比机场,Commercial Investigation,https://vpncloud.blog/ranking/value/,Ranking,P0,2026 性价比机场排行榜：按每 GB 成本客观计算 | vpncloud.blog,2026 性价比机场排行榜（每 GB 单价测算）
+梯子推荐,Commercial Investigation,https://vpncloud.blog/recommend/beginner/,Topic,P0,2026 新手梯子推荐：操作简单与月付试错方案 | vpncloud.blog,2026 新手入门梯子推荐指南
+vpn,Informational / Navigational,https://vpncloud.blog/blog/airport-vs-traditional-vpn/,Article,P1,机场代理与传统 VPN 有什么区别？原理与适用场景解析 | vpncloud.blog,机场代理与传统商业 VPN 的核心区别
+vpn机场,Commercial Investigation,https://vpncloud.blog/ranking/overall/,Ranking,P0,2026 VPN 机场综合排行榜：已核实品牌多维对比 | vpncloud.blog,2026 VPN 机场综合资料排行榜
+vpn节点,Informational / Commercial,https://vpncloud.blog/glossary/iepl-iplc/,Glossary,P1,什么是 VPN 节点中的 IEPL 与 IPLC 专线？线路原理解析 | vpncloud.blog,IEPL / IPLC 专线节点原理解析
+vpn推荐,Commercial Investigation,https://vpncloud.blog/compare/,Tool,P0,VPN 机场横向对比工具：价格、流量、协议与 AI 支持比较 | vpncloud.blog,VPN 机场参数横向比较工具
+低预算机场推荐,Transactional / Commercial,https://vpncloud.blog/recommend/budget/,Topic,P1,低预算机场推荐与按量付费备用方案整理 | vpncloud.blog,低预算与按量计费机场推荐
+高端专线机场推荐,Commercial Investigation,https://vpncloud.blog/recommend/premium/,Topic,P1,高端专线机场推荐：IPLC/IEPL 办公稳定选择 | vpncloud.blog,高端 IEPL/IPLC 专线机场推荐
+稳定优先机场推荐,Commercial Investigation,https://vpncloud.blog/recommend/stable/,Topic,P1,稳定性优先机场推荐：多线冗余与防失联方案 | vpncloud.blog,稳定性优先机场推荐
+ChatGPT AI 专用机场节点,Commercial Investigation,https://vpncloud.blog/recommend/ai/,Topic,P1,ChatGPT 与 Claude AI 服务适用机场节点推荐 | vpncloud.blog,AI 服务（ChatGPT / Claude）适用机场推荐
+流媒体解锁机场推荐,Commercial Investigation,https://vpncloud.blog/recommend/streaming/,Topic,P1,Netflix 与 Disney+ 流媒体解锁机场推荐 | vpncloud.blog,流媒体解锁机场节点推荐
+低预算机场排行榜,Commercial Investigation,https://vpncloud.blog/ranking/budget/,Ranking,P1,2026 低预算机场排行榜：月付入门与按量包对比 | vpncloud.blog,2026 低预算机场资料排行榜
+稳定性机场排行榜,Commercial Investigation,https://vpncloud.blog/ranking/stable/,Ranking,P1,2026 稳定性维度机场参考榜：专线架构与容灾机制 | vpncloud.blog,2026 稳定性维度机场参考排行榜
+WgetCloud 怎么样 评测,Brand Review,https://vpncloud.blog/review/wgetcloud/,Review,P1,WgetCloud（原 GaCloud）深度资料评测：套餐价格与适用人群 | vpncloud.blog,WgetCloud 独立资料评测
+飞鸟机场 FlyingBird 评测,Brand Review,https://vpncloud.blog/review/flyingbird/,Review,P1,飞鸟机场（FlyingBird）资料评测：IPLC 专线与套餐解析 | vpncloud.blog,飞鸟机场（FlyingBird）独立资料评测
+TagSS TAG机场 评测,Brand Review,https://vpncloud.blog/review/tagss/,Review,P1,TagSS（TAG VPN）资料评测：冷门国家节点与价格分析 | vpncloud.blog,TagSS（TAG VPN）独立资料评测
+魔戒机场 按量付费 评测,Brand Review,https://vpncloud.blog/review/mojie/,Review,P1,魔戒机场（MoJie）资料评测：不限时按量计费适合谁 | vpncloud.blog,魔戒机场（MoJie）独立资料评测
+红杏云 评测,Brand Review,https://vpncloud.blog/review/hongxingyun/,Review,P1,红杏云资料评测：公网中转性价比与 Emby 权益整理 | vpncloud.blog,红杏云独立资料评测
+Windows 机场客户端教程,Tutorial,https://vpncloud.blog/guides/windows/,Guide,P1,Windows 机场使用教程：Clash Verge Rev 与 v2rayN 配置指南 | vpncloud.blog,Windows 电脑端代理客户端配置教程
+Android 机场客户端教程,Tutorial,https://vpncloud.blog/guides/android/,Guide,P1,Android 安卓机场教程：Clash Meta 与 v2rayNG 导入步骤 | vpncloud.blog,Android 手机端代理客户端配置教程
+iOS 小火箭 Shadowrocket 教程,Tutorial,https://vpncloud.blog/guides/ios/,Guide,P1,iOS 机场使用教程：Shadowrocket 与 Stash 订阅配置 | vpncloud.blog,iOS iPhone/iPad 代理客户端配置教程
+macOS 苹果电脑梯子教程,Tutorial,https://vpncloud.blog/guides/macos/,Guide,P1,macOS 机场使用教程：Clash Verge Rev 与增强模式设置 | vpncloud.blog,macOS 苹果电脑代理客户端配置教程
+机场订阅链接怎么用,Tutorial,https://vpncloud.blog/guides/subscription-setup/,Guide,P2,机场订阅链接使用教程：一键导入、节点更新与分流设置 | vpncloud.blog,机场订阅链接导入与分流基础教程
+新手怎么选机场,Informational,https://vpncloud.blog/blog/how-to-choose-airport-2026/,Article,P1,2026 新手如何选择靠谱机场与 VPN 节点（避坑指南） | vpncloud.blog,2026 新手如何选择靠谱机场与 VPN 节点
+专线和中转机场区别,Informational,https://vpncloud.blog/blog/iepl-iplc-vs-relay/,Article,P1,IEPL/IPLC 专线与公网中转机场有什么区别？怎么选 | vpncloud.blog,IEPL/IPLC 专线与公网中转线路对比
+ChatGPT VPN 节点要求,Informational,https://vpncloud.blog/blog/ai-chatgpt-claude-nodes-guide/,Article,P1,使用 ChatGPT 与 Claude 对 VPN 节点 IP 有什么要求？ | vpncloud.blog,使用 ChatGPT 与 Claude 对 VPN 节点的要求
+包月和按量机场哪个划算,Informational,https://vpncloud.blog/blog/monthly-vs-payg-plans/,Article,P1,包月套餐与按量不限时流量包怎么选更划算？ | vpncloud.blog,包月套餐与按量不限时流量包对比选择
+什么是机场流量倍率,Informational,https://vpncloud.blog/glossary/traffic-multiplier/,Glossary,P2,什么是机场节点流量倍率？如何计算实际可用流量 | vpncloud.blog,节点流量倍率（Multiplier）详解
+什么是原生IP流媒体解锁,Informational,https://vpncloud.blog/glossary/native-ip-unlock/,Glossary,P2,什么是原生 IP 与流媒体解锁？对 Netflix 与 AI 的影响 | vpncloud.blog,原生 IP 与流媒体解锁原理解析
+Trojan VLESS Shadowsocks 区别,Informational,https://vpncloud.blog/glossary/trojan-vless-ss/,Glossary,P2,Trojan、VLESS 与 Shadowsocks 代理协议区别解析 | vpncloud.blog,常见代理协议：Trojan / VLESS / Shadowsocks 对比
+Clash 分流规则 TUN 模式,Informational,https://vpncloud.blog/glossary/clash-rules-tun/,Glossary,P2,什么是 Clash 分流规则（Rule）与 TUN 虚拟网卡模式？ | vpncloud.blog,Clash 分流规则与 TUN 模式详解

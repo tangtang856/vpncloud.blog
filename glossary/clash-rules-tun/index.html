@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-base="../..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>什么是 Clash 分流规则（Rule）与 TUN 虚拟网卡模式？ | vpncloud.blog</title>
+  <meta name="description" content="说明代理客户端中 Rule、Global、Direct 三种模式的区别，以及何时需要开启 TUN 虚拟网卡模式。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://vpncloud.blog/glossary/clash-rules-tun/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="vpncloud.blog">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="什么是 Clash 分流规则（Rule）与 TUN 虚拟网卡模式？ | vpncloud.blog">
+  <meta property="og:description" content="说明代理客户端中 Rule、Global、Direct 三种模式的区别，以及何时需要开启 TUN 虚拟网卡模式。">
+  <meta property="og:url" content="https://vpncloud.blog/glossary/clash-rules-tun/">
+  <meta property="og:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="什么是 Clash 分流规则（Rule）与 TUN 虚拟网卡模式？ | vpncloud.blog">
+  <meta name="twitter:description" content="说明代理客户端中 Rule、Global、Direct 三种模式的区别，以及何时需要开启 TUN 虚拟网卡模式。">
+  <meta name="twitter:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://vpncloud.blog/"},{"@type":"ListItem","position":2,"name":"知识百科","item":"https://vpncloud.blog/glossary/"},{"@type":"ListItem","position":3,"name":"Clash 分流规则与 TUN 模式","item":"https://vpncloud.blog/glossary/clash-rules-tun/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Clash 分流规则与 TUN 模式详解","description":"说明代理客户端中 Rule、Global、Direct 三种模式的区别，以及何时需要开启 TUN 虚拟网卡模式。","dateModified":"2026-12-02","author":{"@type":"Organization","name":"vpncloud.blog"},"publisher":{"@type":"Organization","name":"vpncloud.blog"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">VC</span>
+        <span>vpncloud.blog</span>
+        <span class="brand-tag">中文机场资讯</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html">使用教程</a><a href="../../blog/index.html" aria-current="page">博客文章</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-icon" data-open-search aria-label="站内搜索">
+          <span>搜索</span>
+        </button>
+        <button type="button" id="mobile-menu-toggle" class="btn-icon mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="展开导航菜单">
+          <span>菜单</span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="移动端导航">
+      <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html">使用教程</a><a href="../../blog/index.html" aria-current="page">博客文章</a>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb" aria-label="面包屑导航"><div class="container"><ol><li><a href="../../index.html">首页</a></li><li><a href="../../glossary/index.html">知识百科</a></li><li aria-current="page">Clash 分流规则与 TUN 模式</li></ol></div></nav>
+
+  <main>
+    
+      <section class="page-header">
+        <div class="container">
+          <div class="badge-row"><span class="badge badge-blue">知识百科</span><span class="badge">更新：2026-12-02</span></div>
+          <h1>Clash 分流规则与 TUN 模式详解</h1>
+          <p class="section-sub">说明代理客户端中 Rule、Global、Direct 三种模式的区别，以及何时需要开启 TUN 虚拟网卡模式。</p>
+        </div>
+      </section>
+      <div class="container content-layout">
+        <article class="prose">
+          <div class="callout callout-info">
+            <div class="callout-title">简明定义</div>
+            <p style="margin:0;">Clash 分流规则（Rule）按域名、IP 和地理库自动决定请求走直连还是代理；TUN 模式则在系统底层建立一张虚拟网卡，接管那些不遵循系统 HTTP 代理设置的应用流量。</p>
+          </div>
+          <h2>Rule、Global、Direct 怎么选</h2><p>95% 的日常场景应固定使用 Rule（规则模式），兼顾国内外访问速度与流量节省；仅在排查某个小众海外站点是否被漏分流时，临时切换 Global（全局）测试。</p><h2>什么时候必须开 TUN 模式？</h2><p>当你在终端命令行运行 Git/npm/curl、使用某些桌面客户端软件（如 Discord、Steam 或海外开发 IDE）且开启系统代理仍无法连通时，打开 TUN 模式即可从系统网络层统一接管。</p>
+          <h2>相关教程与专题</h2>
+          <ul>
+            <li><a href="../../guides/windows/index.html">Windows 客户端配置教程</a></li><li><a href="../../guides/macos/index.html">macOS 客户端配置教程</a></li>
+          </ul>
+        </article>
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>其他百科词条</h3>
+            <ul class="sidebar-list">
+              <li><a href="../../glossary/iepl-iplc/index.html">IEPL / IPLC 专线</a></li><li><a href="../../glossary/trojan-vless-ss/index.html">Trojan / VLESS / Shadowsocks</a></li><li><a href="../../glossary/traffic-multiplier/index.html">节点流量倍率（Multiplier）</a></li><li><a href="../../glossary/native-ip-unlock/index.html">原生 IP 与流媒体解锁</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>vpncloud.blog</h3>
+          <p style="font-size:0.86rem;line-height:1.6;margin:0;color:#94a3b8;">专注中文机场推荐、VPN 节点资料整理、透明单价计算与多平台客户端配置教程。坚持客观核验与明确披露未核实信息。</p>
+        </div>
+        <div>
+          <h3>核心栏目</h3>
+          <ul>
+            <li><a href="../../index.html">网站首页</a></li>
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/index.html">多维排行榜</a></li>
+            <li><a href="../../airport/index.html">机场资料库</a></li>
+            <li><a href="../../review/index.html">独立资料评测</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>教程与百科</h3>
+          <ul>
+            <li><a href="../../guides/windows/index.html">Windows 教程</a></li>
+            <li><a href="../../guides/android/index.html">Android 教程</a></li>
+            <li><a href="../../guides/ios/index.html">iOS 教程</a></li>
+            <li><a href="../../guides/macos/index.html">macOS 教程</a></li>
+            <li><a href="../../glossary/index.html">知识百科词条</a></li>
+            <li><a href="../../blog/index.html">选购指南文章</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>站点规范与政策</h3>
+          <ul>
+            <li><a href="../../editorial-policy/index.html">编辑政策与核验标准</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式与纠错</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+            <li><a href="../../sitemap-index.xml">站点地图 (Sitemap)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 vpncloud.blog · 资料核验更新：2026-12-02</span>
+        <span>本站仅做公开技术资料整理与网络工具科普，不提供任何代理节点售卖服务。</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="search-modal" class="search-backdrop" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="search-dialog">
+      <div class="search-head">
+        <label id="search-modal-title" for="site-search-input" class="sr-only">搜索本站机场、评测、教程与百科</label>
+        <input id="site-search-input" type="search" placeholder="搜索机场名称、性价比排行、Clash 教程或术语（Esc 关闭）" autocomplete="off">
+        <button type="button" id="site-search-close" class="btn btn-secondary btn-sm">关闭</button>
+      </div>
+      <div id="site-search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="../../js/search-index.js"></script>
+  <script src="../../js/main.js"></script>
+  
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-base="../..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>机场订阅链接使用教程：一键导入、节点更新与分流设置 | vpncloud.blog</title>
+  <meta name="description" content="一文讲清什么是机场订阅链接（Subscription URL）、不同客户端格式区别、如何安全重置订阅以及如何排查节点超时。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://vpncloud.blog/guides/subscription-setup/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="vpncloud.blog">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="机场订阅链接使用教程：一键导入、节点更新与分流设置 | vpncloud.blog">
+  <meta property="og:description" content="一文讲清什么是机场订阅链接（Subscription URL）、不同客户端格式区别、如何安全重置订阅以及如何排查节点超时。">
+  <meta property="og:url" content="https://vpncloud.blog/guides/subscription-setup/">
+  <meta property="og:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="机场订阅链接使用教程：一键导入、节点更新与分流设置 | vpncloud.blog">
+  <meta name="twitter:description" content="一文讲清什么是机场订阅链接（Subscription URL）、不同客户端格式区别、如何安全重置订阅以及如何排查节点超时。">
+  <meta name="twitter:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://vpncloud.blog/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://vpncloud.blog/guides/"},{"@type":"ListItem","position":3,"name":"机场订阅链接导入与分流基础教程","item":"https://vpncloud.blog/guides/subscription-setup/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"机场订阅链接导入与分流基础教程","description":"一文讲清什么是机场订阅链接（Subscription URL）、不同客户端格式区别、如何安全重置订阅以及如何排查节点超时。","datePublished":"2026-11-30","dateModified":"2026-12-02","author":{"@type":"Organization","name":"vpncloud.blog"},"publisher":{"@type":"Organization","name":"vpncloud.blog"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">VC</span>
+        <span>vpncloud.blog</span>
+        <span class="brand-tag">中文机场资讯</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html" aria-current="page">使用教程</a><a href="../../blog/index.html">博客文章</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-icon" data-open-search aria-label="站内搜索">
+          <span>搜索</span>
+        </button>
+        <button type="button" id="mobile-menu-toggle" class="btn-icon mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="展开导航菜单">
+          <span>菜单</span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="移动端导航">
+      <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html" aria-current="page">使用教程</a><a href="../../blog/index.html">博客文章</a>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb" aria-label="面包屑导航"><div class="container"><ol><li><a href="../../index.html">首页</a></li><li><a href="../../guides/index.html">使用教程</a></li><li aria-current="page">通用基础 教程</li></ol></div></nav>
+
+  <main>
+    
+      <section class="page-header">
+        <div class="container">
+          <div class="badge-row"><span class="badge badge-blue">通用基础</span><span class="badge">推荐工具：Clash Verge Rev / Shadowrocket / v2rayN / sing-box</span></div>
+          <h1>机场订阅链接导入与分流基础教程</h1>
+          <div class="page-meta">
+            <span>发布日期：2026-11-30</span>
+            <span>最后更新：2026-12-02</span>
+          </div>
+        </div>
+      </section>
+      <div class="container content-layout">
+        <article class="prose">
+          <div class="callout callout-info">
+            <div class="callout-title">快速结论</div>
+            <p style="margin:0;">机场订阅链接是一串包含你专属认证 Token 的 HTTPS URL，客户端通过定期拉取该地址即可自动同步最新节点 IP 与端口，无需手动逐条输入服务器配置。</p>
+          </div>
+
+          <h2>详细配置步骤</h2>
+          
+          <h3>1. 区分订阅格式与通用链接</h3>
+          <p>现代机场面板通常提供通用订阅、Clash 订阅与 sing-box 订阅。使用 Clash 系列客户端请复制 Clash 专属链接；Shadowrocket 可直接导入通用链接。</p>
+          <h3>2. 养成定期更新订阅的习惯</h3>
+          <p>机场节点 IP 或中转入口偶尔会因维护或防火墙波动而调整，遇到全部节点突然超时，首先在客户端手动点击「更新订阅」。</p>
+          <h3>3. 保护订阅链接切勿外泄</h3>
+          <p>订阅地址等价于你的账号密码与流量额度凭证，若怀疑链接泄露，应立即前往机场用户后台点击「重置订阅链接」。</p>
+          <h3>4. 合理使用规则分流与自动选择</h3>
+          <p>保持客户端处于 Rule（规则）模式，避免在 Global（全局）模式下观看国内视频，从而节省大量有效流量。</p>
+
+          <h2>常见问题与排错技巧</h2>
+          <ul>
+            <li>如遇到「无法下载订阅」报错，可能是订阅域名被本地 DNS 污染，可尝试开启「使用代理更新订阅」或在机场官网查看最新备用订阅域名。</li><li>部分机场在订阅链接中内置了分流规则，对 ChatGPT 与流媒体会自动分组，无需手工编写复杂规则。</li>
+          </ul>
+
+          <h2>相关知识百科</h2>
+          <ul>
+            <li><a href="../../glossary/traffic-multiplier/index.html">节点流量倍率（Multiplier）详解</a></li><li><a href="../../glossary/clash-rules-tun/index.html">Clash 分流规则与 TUN 模式详解</a></li>
+          </ul>
+        </article>
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>其他平台教程</h3>
+            <ul class="sidebar-list">
+              <li><a href="../../guides/windows/index.html">Windows 客户端教程</a></li><li><a href="../../guides/android/index.html">Android 客户端教程</a></li><li><a href="../../guides/ios/index.html">iOS 客户端教程</a></li><li><a href="../../guides/macos/index.html">macOS 客户端教程</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>新手相关推荐</h3>
+            <ul class="sidebar-list">
+              <li><a href="../../recommend/beginner/index.html">新手入门梯子推荐</a></li>
+              <li><a href="../../blog/how-to-choose-airport-2026/index.html">新手如何挑选靠谱机场</a></li>
+              <li><a href="../../compare/index.html">机场参数横向对比</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>vpncloud.blog</h3>
+          <p style="font-size:0.86rem;line-height:1.6;margin:0;color:#94a3b8;">专注中文机场推荐、VPN 节点资料整理、透明单价计算与多平台客户端配置教程。坚持客观核验与明确披露未核实信息。</p>
+        </div>
+        <div>
+          <h3>核心栏目</h3>
+          <ul>
+            <li><a href="../../index.html">网站首页</a></li>
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/index.html">多维排行榜</a></li>
+            <li><a href="../../airport/index.html">机场资料库</a></li>
+            <li><a href="../../review/index.html">独立资料评测</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>教程与百科</h3>
+          <ul>
+            <li><a href="../../guides/windows/index.html">Windows 教程</a></li>
+            <li><a href="../../guides/android/index.html">Android 教程</a></li>
+            <li><a href="../../guides/ios/index.html">iOS 教程</a></li>
+            <li><a href="../../guides/macos/index.html">macOS 教程</a></li>
+            <li><a href="../../glossary/index.html">知识百科词条</a></li>
+            <li><a href="../../blog/index.html">选购指南文章</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>站点规范与政策</h3>
+          <ul>
+            <li><a href="../../editorial-policy/index.html">编辑政策与核验标准</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式与纠错</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+            <li><a href="../../sitemap-index.xml">站点地图 (Sitemap)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 vpncloud.blog · 资料核验更新：2026-12-02</span>
+        <span>本站仅做公开技术资料整理与网络工具科普，不提供任何代理节点售卖服务。</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="search-modal" class="search-backdrop" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="search-dialog">
+      <div class="search-head">
+        <label id="search-modal-title" for="site-search-input" class="sr-only">搜索本站机场、评测、教程与百科</label>
+        <input id="site-search-input" type="search" placeholder="搜索机场名称、性价比排行、Clash 教程或术语（Esc 关闭）" autocomplete="off">
+        <button type="button" id="site-search-close" class="btn btn-secondary btn-sm">关闭</button>
+      </div>
+      <div id="site-search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="../../js/search-index.js"></script>
+  <script src="../../js/main.js"></script>
+  
+</body>
+</html>

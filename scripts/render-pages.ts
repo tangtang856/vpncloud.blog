@@ -1,0 +1,2160 @@
+import fs from "node:fs";
+import path from "node:path";
+import { airports, Airport, LAST_UPDATED, Plan, SITE_DOMAIN } from "../src/data/airports.ts";
+import { articles, glossaryItems, guides } from "../src/data/content.ts";
+import {
+  breadcrumbSchema,
+  calcEffectivePerGb,
+  esc,
+  formatStatusBadge,
+  getBasePrefix,
+  PageMeta,
+  renderAirportCard,
+  renderPageShell,
+  toRel
+} from "./templates.ts";
+
+const ROOT = process.cwd();
+export const INDEXNOW_KEY = "a7f3c9d1e4b842f09c6a1d8e3f5b7024";
+
+interface SearchEntry {
+  title: string;
+  url: string;
+  category: string;
+  keywords: string;
+  summary: string;
+}
+
+interface SitemapEntry {
+  loc: string;
+  lastmod: string;
+}
+
+const searchEntries: SearchEntry[] = [];
+const sitemapEntries: SitemapEntry[] = [];
+
+function writeHtmlPage(meta: PageMeta, bodyHtml: string, includeInSitemap = true) {
+  const fullPath = path.join(ROOT, meta.relPath);
+  fs.mkdirSync(path.dirname(fullPath), { recursive: true });
+  fs.writeFileSync(fullPath, renderPageShell(meta, bodyHtml), "utf-8");
+
+  if (includeInSitemap) {
+    sitemapEntries.push({
+      loc: `${SITE_DOMAIN}${meta.canonicalPath}`,
+      lastmod: meta.updatedAt || LAST_UPDATED
+    });
+  }
+}
+
+function addSearch(entry: SearchEntry) {
+  searchEntries.push(entry);
+}
+
+// ==========================================
+// 1. HOME PAGE (Section 5: Exact 13 Sections)
+// ==========================================
+function buildHomePage() {
+  const base = ".";
+  const rankingRows = airports
+    .map((a, idx) => {
+      const p = a.plans[0];
+      const perGb = p ? calcEffectivePerGb(p) : null;
+      return `
+      <tr>
+        <td><strong>#${idx + 1}</strong></td>
+        <td><a href="${toRel(base, `review/${a.slug}/index.html`)}"><strong>${esc(a.name)}</strong></a><br>${formatStatusBadge(a.testStatus)}</td>
+        <td>${a.startingPrice ? `¥${a.startingPrice} (${esc(a.startingCycleLabel)})` : "尚未核实"}</td>
+        <td>${p ? esc(p.trafficLabel) : "尚未核实"}<br><small>${perGb !== null ? `约 ¥${perGb.toFixed(3)}/GB` : "尚未核实"}</small></td>
+        <td>${esc(a.lineType)}</td>
+        <td>${esc(a.suitableFor[0] || "尚未核实")}</td>
+        <td><a class="btn btn-secondary btn-sm" href="${toRel(base, `review/${a.slug}/index.html`)}">查看评测</a></td>
+      </tr>`;
+    })
+    .join("");
+
+  const scenarioCards = [
+    { slug: "budget", title: "低预算与按量备用", desc: "适合每月流量需求不大、希望 ¥15 左右起步或按量不限时试错的用户。", tag: "低预算" },
+    { slug: "premium", title: "高端专线机场", desc: "主打 IPLC / IEPL 专线与 BGP 容灾热备，面向远程办公与高频主力。", tag: "高端专线" },
+    { slug: "beginner", title: "新手入门梯子", desc: "支持主流一键订阅导入与月付小额试水，配合完整四端图文教程。", tag: "新手入门" },
+    { slug: "stable", title: "稳定性优先选择", desc: "重点考察线路冗余、客户端可用性与防失联备份机制。", tag: "稳定优先" },
+    { slug: "ai", title: "AI 服务专用节点", desc: "针对 ChatGPT、Claude 与海外开发工具的地区合规与 IP 纯净度挑选建议。", tag: "AI 服务" },
+    { slug: "streaming", title: "流媒体解锁推荐", desc: "覆盖 Netflix、Disney+ 与 Emby 影视权益的机场资料汇总。", tag: "流媒体" }
+  ]
+    .map(
+      (s) => `
+    <article class="card">
+      <div class="badge-row"><span class="badge badge-blue">${esc(s.tag)}</span></div>
+      <h3><a href="${toRel(base, `recommend/${s.slug}/index.html`)}">${esc(s.title)}</a></h3>
+      <p>${esc(s.desc)}</p>
+      <div class="card-foot">
+        <a class="btn btn-secondary btn-sm" href="${toRel(base, `recommend/${s.slug}/index.html`)}">进入专题</a>
+      </div>
+    </article>`
+    )
+    .join("");
+
+  const reviewCards = airports
+    .slice(0, 3)
+    .map(
+      (a) => `
+    <article class="card">
+      <div class="badge-row">${formatStatusBadge(a.testStatus)}<span class="badge">更新：${esc(a.lastVerified || LAST_UPDATED)}</span></div>
+      <h3><a href="${toRel(base, `review/${a.slug}/index.html`)}">${esc(a.name)} 独立资料评测</a></h3>
+      <p>${esc(a.description)}</p>
+      <div class="card-foot">
+        <a class="btn btn-primary btn-sm" href="${toRel(base, `review/${a.slug}/index.html`)}">阅读 17 项完整评测</a>
+      </div>
+    </article>`
+    )
+    .join("");
+
+  const guideCards = guides
+    .slice(0, 4)
+    .map(
+      (g) => `
+    <article class="card">
+      <div class="badge-row"><span class="badge badge-blue">${esc(g.osName)}</span></div>
+      <h3><a href="${toRel(base, `guides/${g.slug}/index.html`)}">${esc(g.osName)} 客户端教程</a></h3>
+      <p>${esc(g.quickAnswer)}</p>
+      <div class="card-foot">
+        <a class="btn btn-secondary btn-sm" href="${toRel(base, `guides/${g.slug}/index.html`)}">查看步骤</a>
+      </div>
+    </article>`
+    )
+    .join("");
+
+  const glossaryCards = glossaryItems
+    .slice(0, 4)
+    .map(
+      (gl) => `
+    <article class="card">
+      <h3><a href="${toRel(base, `glossary/${gl.slug}/index.html`)}">${esc(gl.term)}</a></h3>
+      <p>${esc(gl.shortDef)}</p>
+      <div class="card-foot">
+        <a href="${toRel(base, `glossary/${gl.slug}/index.html`)}">查看词条解析 →</a>
+      </div>
+    </article>`
+    )
+    .join("");
+
+  const blogCards = articles
+    .slice(0, 4)
+    .map(
+      (ar) => `
+    <article class="card">
+      <div class="badge-row"><span class="badge">${esc(ar.category)}</span><span class="badge">${esc(ar.updatedAt)}</span></div>
+      <h3><a href="${toRel(base, `blog/${ar.slug}/index.html`)}">${esc(ar.title)}</a></h3>
+      <p>${esc(ar.quickAnswer)}</p>
+      <div class="card-foot">
+        <a href="${toRel(base, `blog/${ar.slug}/index.html`)}">阅读全文（${esc(ar.readTime)}） →</a>
+      </div>
+    </article>`
+    )
+    .join("");
+
+  const homeFaqs = [
+    {
+      q: "2026 年选择机场推荐与 VPN 节点最该看重什么？",
+      a: "优先看付费周期灵活性（首次强烈建议月付或小额按量试水）、线路类型（IEPL/IPLC 专线还是公网中转）、真实流量倍率以及客户端兼容性。不要轻信低价包年或无依据的满格测速宣传。"
+    },
+    {
+      q: "为什么本站将机场数据明确标注为「公开参考资料」与「尚未核实」？",
+      a: "机场服务的可用域名、节点速率与套餐价格会随时间动态变化。本站坚持不编造任何虚假测速分数或虚构用户评价，已核对公开套餐信息的标注为公开参考资料，未经本地长测的延迟与实时限制统一标注为「尚未核实」。"
+    },
+    {
+      q: "性价比机场怎么计算才不被倍率坑？",
+      a: "正确公式为：每 GB 实际单价 = 套餐价格 ÷（标称流量 ÷ 常用节点倍率）。同时必须将月付清零套餐、年付套餐与不限时按量流量包分开比较。"
+    },
+    {
+      q: "新手用电脑或手机，选择哪款梯子客户端最省心？",
+      a: "Windows 与 macOS 优先推荐 Clash Verge Rev；Android 推荐 Clash Meta for Android 或 v2rayNG；iOS 推荐通过合规非国区 Apple ID 安装 Shadowrocket 或 Stash。"
+    }
+  ];
+
+  const faqHtml = homeFaqs
+    .map(
+      (f) => `
+    <details class="faq-item">
+      <summary>${esc(f.q)}</summary>
+      <div class="faq-body">${esc(f.a)}</div>
+    </details>`
+    )
+    .join("");
+
+  const body = `
+    <!-- Section 2: Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">2026 中文机场资料库 · 客观核验与透明计算</div>
+        <h1>2026 中文机场推荐与 VPN 节点选购指南</h1>
+        <p class="hero-lead">面向中文用户的专业机场资讯门户。汇集真实可查的套餐档案、每 GB 成本测算排行榜、多维横向比较工具与全平台客户端教程，帮助你避开虚假测速与盲目年付陷阱，找到稳定高性价比的 VPN 节点与梯子方案。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="${toRel(base, "ranking/value/index.html")}">查看性价比排行榜</a>
+          <a class="btn btn-secondary" href="${toRel(base, "compare/index.html")}">横向对比机场参数</a>
+          <a class="btn btn-secondary" href="${toRel(base, "recommend/beginner/index.html")}">新手入门梯子推荐</a>
+        </div>
+        <div class="hero-meta">
+          <span>资料统一核验：${LAST_UPDATED}</span>
+          <span>收录参考品牌：${airports.length} 家</span>
+          <span>原则：绝不虚构测速结果</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 快速答案 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>快速答案：选机场与 VPN 节点前先看这 4 点</h2>
+            <p class="section-sub">先建立正确筛选框架，再查看具体榜单与独立评测</p>
+          </div>
+        </div>
+        <div class="grid grid-4">
+          <article class="card">
+            <h3>新手应该如何选择？</h3>
+            <p>首次购买坚持<strong>只选月付或小额按量包</strong>（¥15 左右试错），优先选支持 Clash / Shadowrocket 的标准订阅服务，稳定使用 1–2 个月后再考虑季付。</p>
+          </article>
+          <article class="card">
+            <h3>哪些因素最值得关注？</h3>
+            <p>重点看<strong>线路类型</strong>（IPLC/IEPL 专线 vs 公网中转）、<strong>流量倍率</strong>、是否有 AI/流媒体节点分组，以及域名失联后的备用通知渠道。</p>
+          </article>
+          <article class="card">
+            <h3>如何判断套餐是否划算？</h3>
+            <p>按<strong>每 GB 真实单价 = 价格 ÷ (标称流量 ÷ 倍率)</strong>核算，并将月付清零与不限时按量流量包分开比较，低频用户买按量包往往更省钱。</p>
+          </article>
+          <article class="card">
+            <h3>购买前应该检查什么？</h3>
+            <p>核对当前客户端协议支持（Trojan / SS / Hysteria 2）、同时在线设备数说明，以及官网是否为最新防钓鱼正版入口。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: 精选推荐 -->
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>精选机场推荐（基于统一资料库）</h2>
+            <p class="section-sub">所有价格、流量与注意事项均来自公开核对档案，未实测项已如实标明</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="${toRel(base, "recommend/index.html")}">全部推荐专题</a>
+        </div>
+        <div class="grid grid-3">
+          ${airports.map((a) => renderAirportCard(a, base)).join("\n")}
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: 综合排行榜 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>2026 VPN 机场综合资料排行榜</h2>
+            <p class="section-sub">注：因本站尚未执行本地实测跑分，本表仅按公开套餐透明度、线路架构定位与适用覆盖度综合整理，不使用虚构测速分</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="${toRel(base, "ranking/overall/index.html")}">查看完整榜单与评分规则</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>参考位次</th>
+                <th>品牌与资料状态</th>
+                <th>起步参考价</th>
+                <th>基础流量与单价</th>
+                <th>线路类型</th>
+                <th>核心适用人群</th>
+                <th>评测详情</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rankingRows}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: 按需求选择 -->
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>按使用需求选择合适专题</h2>
+            <p class="section-sub">六个核心使用场景入口，避免单一榜单掩盖不同人群差异</p>
+          </div>
+        </div>
+        <div class="grid grid-3">
+          ${scenarioCards}
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: 机场比较 -->
+    <section class="section">
+      <div class="container">
+        <div class="callout callout-info" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
+          <div>
+            <div class="callout-title" style="font-size:1.15rem;">多机场横向参数对比工具</div>
+            <p style="margin:0;color:var(--text-secondary);">支持同时勾选 2–4 家机场，在同一张表内直观对比套餐价格、每 GB 单价、节点地区、协议、设备限制、AI 与流媒体支持。</p>
+          </div>
+          <a class="btn btn-primary" href="${toRel(base, "compare/index.html")}">打开横向对比工具</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: 最新深度评测 -->
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>最新独立资料评测</h2>
+            <p class="section-sub">严格区分官方公开资料、编辑整理信息与尚未核实项</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="${toRel(base, "review/index.html")}">全部独立评测</a>
+        </div>
+        <div class="grid grid-3">
+          ${reviewCards}
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 9: 教程中心 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>全平台客户端教程中心</h2>
+            <p class="section-sub">覆盖 Windows、Android、iOS 与 macOS 主流代理软件配置</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="${toRel(base, "guides/index.html")}">教程中心首页</a>
+        </div>
+        <div class="grid grid-4">
+          ${guideCards}
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 10: 知识百科 -->
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>机场与代理知识百科</h2>
+            <p class="section-sub">搞懂专业术语，不再被商家宣传话术误导</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="${toRel(base, "glossary/index.html")}">全部百科词条</a>
+        </div>
+        <div class="grid grid-4">
+          ${glossaryCards}
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 11: 最新文章 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>最新选购指南与深度文章</h2>
+            <p class="section-sub">围绕真实检索需求撰写的原创科普与对比解析</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="${toRel(base, "blog/index.html")}">全部文章</a>
+        </div>
+        <div class="grid grid-2">
+          ${blogCards}
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 12: FAQ -->
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>常见问题解答（FAQ）</h2>
+            <p class="section-sub">关于机场推荐、性价比测算与使用安全的常见疑问</p>
+          </div>
+        </div>
+        <div class="faq-list">
+          ${faqHtml}
+        </div>
+      </div>
+    </section>
+  `;
+
+  writeHtmlPage(
+    {
+      relPath: "index.html",
+      canonicalPath: "/",
+      title: "2026 中文机场推荐与高性价比 VPN 节点评测导航 | vpncloud.blog",
+      description:
+        "vpncloud.blog 提供 2026 中文机场推荐、高性价比 VPN 机场排行榜、真实套餐单价计算、独立资料评测与 Windows/iOS/Android/macOS 客户端使用教程。",
+      navActive: "home",
+      schemas: [
+        {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "vpncloud.blog",
+          url: SITE_DOMAIN,
+          logo: `${SITE_DOMAIN}/assets/favicon.svg`,
+          sameAs: ["https://github.com/tangtang856/vpncloud.blog"]
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "vpncloud.blog",
+          url: SITE_DOMAIN,
+          inLanguage: "zh-CN"
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "2026 中文机场资料参考列表",
+          itemListElement: airports.map((a, idx) => ({
+            "@type": "ListItem",
+            position: idx + 1,
+            name: a.name,
+            url: `${SITE_DOMAIN}/review/${a.slug}/`
+          }))
+        }
+      ]
+    },
+    body
+  );
+
+  addSearch({
+    title: "2026 中文机场推荐与 VPN 节点选购指南（首页）",
+    url: "index.html",
+    category: "首页",
+    keywords: "机场推荐 机场节点 性价比机场 梯子推荐 vpn vpn机场 vpn节点 vpn推荐",
+    summary: "精选推荐、综合资料排行、按需专题、教程中心与常见问题汇总"
+  });
+}
+
+// ==========================================
+// 2. RECOMMEND PAGES (/recommend/ + 6 topics)
+// ==========================================
+function buildRecommendPages() {
+  const topics: {
+    slug: string;
+    title: string;
+    h1: string;
+    desc: string;
+    filter: (a: Airport) => boolean;
+    advice: string;
+    rankingLink: string;
+    rankingLabel: string;
+  }[] = [
+    {
+      slug: "budget",
+      title: "低预算机场推荐与按量付费备用方案整理 | vpncloud.blog",
+      h1: "低预算与按量计费机场推荐",
+      desc: "整理 ¥15 左右起步的低预算月付及不限时按量计费机场参考方案，适合轻度查资料与防失联备用。",
+      filter: (a) => a.categories.includes("budget"),
+      advice: "低预算用户选节点时，不要盲目追求“无限流量”或超低价包年。建议优先选择魔戒等按量不限时流量包，或红杏云等支持低门槛月付的中转服务，先小额试错。",
+      rankingLink: "ranking/budget/index.html",
+      rankingLabel: "查看低预算机场排行榜"
+    },
+    {
+      slug: "premium",
+      title: "高端专线机场推荐：IPLC/IEPL 办公稳定选择 | vpncloud.blog",
+      h1: "高端 IEPL/IPLC 专线机场推荐",
+      desc: "汇总主打 IPLC / IEPL 专线及运营商动态热备的高端机场资料，适合远程办公、外贸与高频连接需求。",
+      filter: (a) => a.categories.includes("premium"),
+      advice: "专线带宽采购成本远高于普通公网中转，适合把稳定性与晚高峰可用性放在第一位的工作人群。下单前请留意月付/季付门槛与设备限制。",
+      rankingLink: "ranking/stable/index.html",
+      rankingLabel: "查看稳定性维度排行榜"
+    },
+    {
+      slug: "beginner",
+      title: "2026 新手梯子推荐：操作简单与月付试错方案 | vpncloud.blog",
+      h1: "2026 新手入门梯子推荐指南",
+      desc: "面向第一次接触代理订阅的新手，精选支持月付试错与主流客户端一键导入的梯子推荐清单。",
+      filter: (a) => a.categories.includes("beginner"),
+      advice: "新手最重要的是「先月付试水 + 用主流开源客户端」。不要一次性购买半年或一年套餐，先配合本站 Windows / iOS / Android 教程完成基础配置。",
+      rankingLink: "ranking/overall/index.html",
+      rankingLabel: "查看综合资料排行榜"
+    },
+    {
+      slug: "stable",
+      title: "稳定性优先机场推荐：多线冗余与防失联方案 | vpncloud.blog",
+      h1: "稳定性优先机场推荐",
+      desc: "聚焦动态热备、专线传输与长期运营记录较好的稳定型机场资料，同时建议搭配按量备用节点。",
+      filter: (a) => a.categories.includes("stable"),
+      advice: "真正的稳定不仅来自单家机场的专线架构，也来自「主力专线 + 备用按量点卡」的双保险组合。",
+      rankingLink: "ranking/stable/index.html",
+      rankingLabel: "查看稳定性排行榜"
+    },
+    {
+      slug: "ai",
+      title: "ChatGPT 与 Claude AI 服务适用机场节点推荐 | vpncloud.blog",
+      h1: "AI 服务（ChatGPT / Claude）适用机场推荐",
+      desc: "整理公开资料提及支持 ChatGPT 与 Claude 解锁的机场节点，并附带香港节点避坑与 Clash 分流设置要点。",
+      filter: (a) => a.categories.includes("ai"),
+      advice: "使用 ChatGPT、Claude 或 Gemini 时应避开香港节点，并尽量在 Clash 中为 AI 服务单独锁定固定美/日/新节点，降低频繁跳 IP 触发风控的概率。",
+      rankingLink: "blog/ai-chatgpt-claude-nodes-guide/index.html",
+      rankingLabel: "阅读 AI 节点风控避坑文章"
+    },
+    {
+      slug: "streaming",
+      title: "Netflix 与 Disney+ 流媒体解锁机场推荐 | vpncloud.blog",
+      h1: "流媒体解锁机场节点推荐",
+      desc: "汇总支持 Netflix、Disney+ 及附带 Emby 影视库的机场档案，帮助你兼顾画质带宽与跨区解锁。",
+      filter: (a) => a.categories.includes("streaming"),
+      advice: "高码率 4K 流媒体消耗流量较快，建议核对清楚套餐总流量与节点是否存在高倍率扣除，避免月底提前耗尽。",
+      rankingLink: "glossary/native-ip-unlock/index.html",
+      rankingLabel: "了解原生 IP 与流媒体解锁原理"
+    }
+  ];
+
+  // /recommend/ Pillar Page
+  const hubBase = getBasePrefix("recommend/index.html");
+  const hubBody = `
+    <section class="page-header">
+      <div class="container">
+        <h1>机场节点与按需推荐专题中心</h1>
+        <p class="section-sub">根据预算、专线需求、AI 访问、流媒体解锁与新手友好度六个维度快速定位适合你的 VPN 机场方案。</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="grid grid-3">
+          ${topics
+            .map(
+              (t) => `
+          <article class="card">
+            <h3><a href="${toRel(hubBase, `recommend/${t.slug}/index.html`)}">${esc(t.h1)}</a></h3>
+            <p>${esc(t.desc)}</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="${toRel(hubBase, `recommend/${t.slug}/index.html`)}">查看专题</a>
+              <a href="${toRel(hubBase, t.rankingLink)}">${esc(t.rankingLabel)}</a>
+            </div>
+          </article>`
+            )
+            .join("")}
+        </div>
+      </div>
+    </section>
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>全部已收录机场一览（支持标签筛选）</h2>
+            <p class="section-sub">点击下方需求标签即时筛选当前档案库中的机场</p>
+          </div>
+        </div>
+        <div class="filter-bar" data-filter-group="recommend-all-grid">
+          <button type="button" class="filter-btn is-active" data-filter="all">全部 (${airports.length})</button>
+          <button type="button" class="filter-btn" data-filter="budget">低预算</button>
+          <button type="button" class="filter-btn" data-filter="premium">高端专线</button>
+          <button type="button" class="filter-btn" data-filter="beginner">新手入门</button>
+          <button type="button" class="filter-btn" data-filter="stable">稳定优先</button>
+          <button type="button" class="filter-btn" data-filter="ai">AI 服务</button>
+          <button type="button" class="filter-btn" data-filter="streaming">流媒体</button>
+        </div>
+        <div id="recommend-all-grid" class="grid grid-3">
+          ${airports.map((a) => renderAirportCard(a, hubBase)).join("")}
+        </div>
+      </div>
+    </section>
+  `;
+
+  writeHtmlPage(
+    {
+      relPath: "recommend/index.html",
+      canonicalPath: "/recommend/",
+      title: "2026 机场节点推荐专题：按预算与用途筛选靠谱线路 | vpncloud.blog",
+      description: "按低预算、高端专线、新手入门、稳定性、AI 服务与流媒体解锁六大场景筛选靠谱机场节点与 VPN 方案。",
+      navActive: "recommend",
+      breadcrumbs: [
+        { label: "首页", target: "index.html" },
+        { label: "机场推荐专题" }
+      ],
+      schemas: [
+        breadcrumbSchema([
+          { name: "首页", url: `${SITE_DOMAIN}/` },
+          { name: "机场推荐专题", url: `${SITE_DOMAIN}/recommend/` }
+        ])
+      ]
+    },
+    hubBody
+  );
+
+  addSearch({
+    title: "机场节点推荐专题中心",
+    url: "recommend/index.html",
+    category: "推荐专题",
+    keywords: "机场节点 机场推荐 专题",
+    summary: "按低预算、专线、新手、稳定、AI 与流媒体六类场景筛选"
+  });
+
+  // Individual topic pages
+  for (const t of topics) {
+    const relPath = `recommend/${t.slug}/index.html`;
+    const base = getBasePrefix(relPath);
+    const matched = airports.filter(t.filter);
+
+    const body = `
+      <section class="page-header">
+        <div class="container">
+          <h1>${esc(t.h1)}</h1>
+          <p class="section-sub">${esc(t.desc)}</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="callout callout-info">
+            <div class="callout-title">编辑选购提示</div>
+            <p style="margin:0;">${esc(t.advice)}</p>
+          </div>
+          <div class="grid grid-3" style="margin-top:1.35rem;">
+            ${matched.map((a) => renderAirportCard(a, base)).join("")}
+          </div>
+          <div style="margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
+            <a class="btn btn-primary" href="${toRel(base, t.rankingLink)}">${esc(t.rankingLabel)}</a>
+            <a class="btn btn-secondary" href="${toRel(base, "compare/index.html")}">前往对比工具横向比较</a>
+            <a class="btn btn-secondary" href="${toRel(base, "recommend/index.html")}">返回全部推荐专题</a>
+          </div>
+        </div>
+      </section>
+    `;
+
+    writeHtmlPage(
+      {
+        relPath,
+        canonicalPath: `/recommend/${t.slug}/`,
+        title: t.title,
+        description: t.desc,
+        navActive: "recommend",
+        breadcrumbs: [
+          { label: "首页", target: "index.html" },
+          { label: "机场推荐", target: "recommend/index.html" },
+          { label: t.h1 }
+        ],
+        schemas: [
+          breadcrumbSchema([
+            { name: "首页", url: `${SITE_DOMAIN}/` },
+            { name: "机场推荐", url: `${SITE_DOMAIN}/recommend/` },
+            { name: t.h1, url: `${SITE_DOMAIN}/recommend/${t.slug}/` }
+          ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: t.h1,
+            itemListElement: matched.map((a, idx) => ({
+              "@type": "ListItem",
+              position: idx + 1,
+              name: a.name,
+              url: `${SITE_DOMAIN}/review/${a.slug}/`
+            }))
+          }
+        ]
+      },
+      body
+    );
+
+    addSearch({
+      title: t.h1,
+      url: relPath,
+      category: "推荐专题",
+      keywords: t.title + " " + t.h1,
+      summary: t.desc
+    });
+  }
+}
+
+// ==========================================
+// 3. RANKING PAGES (/ranking/ + 4 boards)
+// ==========================================
+function buildRankingPages() {
+  const boards = [
+    { slug: "overall", name: "综合排行榜", desc: "按公开资料透明度、线路架构定位、客户端兼容与周期灵活性综合整理（无虚构测速）。" },
+    { slug: "value", name: "性价比排行榜", desc: "严格区分月付、年付、季付与不限时按量包，按 每 GB 单价 = 价格 ÷ (流量 ÷ 倍率) 自动计算。" },
+    { slug: "budget", name: "低预算排行榜", desc: "按入门最低支付门槛由低到高排序，适合学生党、轻度用户与备用节点需求。" },
+    { slug: "stable", name: "稳定性参考榜", desc: "重点对比专线架构（IPLC/IEPL/BGP 热备）、运维机制与多设备容灾定位。" }
+  ];
+
+  // /ranking/ index
+  const hubBase = getBasePrefix("ranking/index.html");
+  const hubBody = `
+    <section class="page-header">
+      <div class="container">
+        <h1>2026 中文机场多维度排行榜中心</h1>
+        <p class="section-sub">所有榜单均基于统一数据源 <code>airports.ts</code> 生成，公开计算公式与资料核验状态，杜绝主观黑箱排名。</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="grid grid-2">
+          ${boards
+            .map(
+              (b) => `
+          <article class="card">
+            <h3><a href="${toRel(hubBase, `ranking/${b.slug}/index.html`)}">${esc(b.name)}</a></h3>
+            <p>${esc(b.desc)}</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="${toRel(hubBase, `ranking/${b.slug}/index.html`)}">查看完整榜单</a>
+            </div>
+          </article>`
+            )
+            .join("")}
+        </div>
+      </div>
+    </section>
+  `;
+  writeHtmlPage(
+    {
+      relPath: "ranking/index.html",
+      canonicalPath: "/ranking/",
+      title: "2026 机场排行榜中心：综合、性价比、低预算与稳定性榜 | vpncloud.blog",
+      description: "查看 vpncloud.blog 公开透明的四大机场排行榜：综合资料榜、每 GB 成本性价比榜、低预算门槛榜与稳定性参考榜。",
+      navActive: "ranking",
+      breadcrumbs: [
+        { label: "首页", target: "index.html" },
+        { label: "机场排行" }
+      ],
+      schemas: [
+        breadcrumbSchema([
+          { name: "首页", url: `${SITE_DOMAIN}/` },
+          { name: "机场排行", url: `${SITE_DOMAIN}/ranking/` }
+        ])
+      ]
+    },
+    hubBody
+  );
+
+  // Helper to render standard ranking page structure (Section 8 requirements)
+  function renderRankingTemplate(opts: {
+    slug: string;
+    title: string;
+    h1: string;
+    description: string;
+    quickConclusion: string;
+    methodology: string[];
+    tableHtml: string;
+    listAirports: Airport[];
+  }) {
+    const relPath = `ranking/${opts.slug}/index.html`;
+    const base = getBasePrefix(relPath);
+    const body = `
+      <section class="page-header">
+        <div class="container">
+          <div class="badge-row"><span class="badge badge-blue">资料核验更新：${LAST_UPDATED}</span><span class="badge badge-warn">不含虚构测速分</span></div>
+          <h1>${esc(opts.h1)}</h1>
+          <p class="section-sub">${esc(opts.description)}</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="callout callout-info">
+            <div class="callout-title">快速结论</div>
+            <p style="margin:0;">${esc(opts.quickConclusion)}</p>
+          </div>
+
+          <h2 style="margin-top:1.75rem;">排名依据与公开规则</h2>
+          <ul>
+            ${opts.methodology.map((m) => `<li>${esc(m)}</li>`).join("")}
+          </ul>
+
+          <h2 style="margin-top:1.75rem;">详细对比表格</h2>
+          ${opts.tableHtml}
+
+          <h2 style="margin-top:2rem;">各上榜品牌简介与适合人群</h2>
+          <div class="grid grid-3" style="margin-top:1rem;">
+            ${opts.listAirports.map((a) => renderAirportCard(a, base)).join("")}
+          </div>
+
+          <div class="callout" style="margin-top:1.75rem;">
+            <div class="callout-title">数据来源与更新时间</div>
+            <p style="margin:0;">统一读取自本站机场档案库（最后核验：${LAST_UPDATED}）。所有未实测项目已标注「尚未核实」。<a href="${toRel(base, "editorial-policy/index.html")}">查看编辑政策与核验标准 →</a></p>
+          </div>
+        </div>
+      </section>
+    `;
+
+    writeHtmlPage(
+      {
+        relPath,
+        canonicalPath: `/ranking/${opts.slug}/`,
+        title: opts.title,
+        description: opts.description,
+        navActive: "ranking",
+        breadcrumbs: [
+          { label: "首页", target: "index.html" },
+          { label: "机场排行", target: "ranking/index.html" },
+          { label: opts.h1 }
+        ],
+        schemas: [
+          breadcrumbSchema([
+            { name: "首页", url: `${SITE_DOMAIN}/` },
+            { name: "机场排行", url: `${SITE_DOMAIN}/ranking/` },
+            { name: opts.h1, url: `${SITE_DOMAIN}/ranking/${opts.slug}/` }
+          ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: opts.h1,
+            itemListElement: opts.listAirports.map((a, idx) => ({
+              "@type": "ListItem",
+              position: idx + 1,
+              name: a.name,
+              url: `${SITE_DOMAIN}/review/${a.slug}/`
+            }))
+          }
+        ]
+      },
+      body
+    );
+
+    addSearch({
+      title: opts.h1,
+      url: relPath,
+      category: "排行榜",
+      keywords: opts.title + " " + opts.h1,
+      summary: opts.quickConclusion
+    });
+  }
+
+  // 1) Overall Ranking
+  {
+    const base = getBasePrefix("ranking/overall/index.html");
+    const tableHtml = `
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>参考位次</th><th>品牌名称</th><th>线路架构</th><th>起步价格</th><th>周期灵活性</th><th>适用场景</th><th>评测</th></tr>
+          </thead>
+          <tbody>
+            ${airports
+              .map(
+                (a, idx) => `
+            <tr>
+              <td><strong>#${idx + 1}</strong></td>
+              <td><a href="${toRel(base, `review/${a.slug}/index.html`)}"><strong>${esc(a.name)}</strong></a><br>${formatStatusBadge(a.testStatus)}</td>
+              <td>${esc(a.lineType)}</td>
+              <td>${a.startingPrice ? `¥${a.startingPrice}` : "尚未核实"}</td>
+              <td>${esc(a.startingCycleLabel)}</td>
+              <td>${esc(a.suitableFor[0] || "尚未核实")}</td>
+              <td><a href="${toRel(base, `review/${a.slug}/index.html`)}">独立评测</a></td>
+            </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+      </div>`;
+
+    renderRankingTemplate({
+      slug: "overall",
+      title: "2026 VPN 机场综合排行榜：已核实品牌多维对比 | vpncloud.blog",
+      h1: "2026 VPN 机场综合资料排行榜",
+      description: "基于公开资料透明度、线路架构定位、协议兼容性与付费周期灵活性综合整理的 2026 VPN 机场参考榜单。",
+      quickConclusion: "目前暂无单一适合所有人的“第一名”：新手与均衡需求可优先考察飞鸟机场的 ¥15 月付专线入门；重视办公极稳可选 WgetCloud；低频或备用首选魔戒按量不限时；大流量公网中转看重性价比可看红杏云；需冷门国家原生节点可参考 TagSS。",
+      methodology: [
+        "因本站尚未在本机网络环境下对全部商家进行连续 30 天实测，本榜单严格禁止使用虚构测速跑分参与评分。",
+        "排序参考四个可核验维度：1）套餐与周期透明度；2）支持月付/按量试错的低风险度；3）主流开源客户端协议支持；4）明确公开的适用场景定位。",
+        "所有品牌均可在横向比较工具中进行任意 2–4 家同屏对比。"
+      ],
+      tableHtml,
+      listAirports: airports
+    });
+  }
+
+  // 2) Value Ranking (Strict separation: Monthly vs Payg vs Annual/Quarterly + multiplier calc)
+  {
+    const base = getBasePrefix("ranking/value/index.html");
+    interface PlanRow {
+      airport: Airport;
+      plan: Plan;
+      perGb: number;
+    }
+
+    const monthlyRows: PlanRow[] = [];
+    const paygRows: PlanRow[] = [];
+    const multiCycleRows: PlanRow[] = [];
+
+    for (const a of airports) {
+      for (const p of a.plans) {
+        if (!p.verified) continue; // Unverified plans excluded from auto-sort
+        const perGb = calcEffectivePerGb(p);
+        if (perGb === null) continue;
+        if (p.billingCycle === "monthly") monthlyRows.push({ airport: a, plan: p, perGb });
+        else if (p.billingCycle === "payg") paygRows.push({ airport: a, plan: p, perGb });
+        else multiCycleRows.push({ airport: a, plan: p, perGb });
+      }
+    }
+
+    monthlyRows.sort((x, y) => x.perGb - y.perGb);
+    paygRows.sort((x, y) => x.perGb - y.perGb);
+    multiCycleRows.sort((x, y) => x.perGb - y.perGb);
+
+    const renderPlanRows = (rows: PlanRow[]) =>
+      rows
+        .map(
+          (r, idx) => `
+        <tr>
+          <td><strong>#${idx + 1}</strong></td>
+          <td><a href="${toRel(base, `review/${r.airport.slug}/index.html`)}"><strong>${esc(r.airport.name)}</strong></a></td>
+          <td>${esc(r.plan.name)}</td>
+          <td>¥${r.plan.price} / ${esc(r.plan.billingCycleLabel)}</td>
+          <td>${esc(r.plan.trafficLabel)}（倍率 ${r.plan.multiplier}x）</td>
+          <td><strong>¥${r.perGb.toFixed(3)} / GB</strong></td>
+          <td>${esc(r.airport.lineType)}</td>
+        </tr>`
+        )
+        .join("");
+
+    const tableHtml = `
+      <h3>A. 月付套餐每 GB 成本排行（按月清零）</h3>
+      <div class="table-wrap" style="margin-bottom:1.5rem;">
+        <table>
+          <thead><tr><th>位次</th><th>品牌</th><th>套餐名称</th><th>参考价格</th><th>标称流量与倍率</th><th>每 GB 单价</th><th>线路类型</th></tr></thead>
+          <tbody>${renderPlanRows(monthlyRows)}</tbody>
+        </table>
+      </div>
+      <h3>B. 不限时按量流量包每 GB 成本排行（用完即止，不与月付混排）</h3>
+      <div class="table-wrap" style="margin-bottom:1.5rem;">
+        <table>
+          <thead><tr><th>位次</th><th>品牌</th><th>套餐名称</th><th>参考价格</th><th>标称流量与倍率</th><th>每 GB 单价</th><th>线路类型</th></tr></thead>
+          <tbody>${renderPlanRows(paygRows)}</tbody>
+        </table>
+      </div>
+      <h3>C. 季付 / 年付套餐每 GB 参考（注：预付周期更长，风险高于月付）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>位次</th><th>品牌</th><th>套餐名称</th><th>参考价格</th><th>周期总流量折算</th><th>每 GB 单价</th><th>线路类型</th></tr></thead>
+          <tbody>${renderPlanRows(multiCycleRows)}</tbody>
+        </table>
+      </div>`;
+
+    renderRankingTemplate({
+      slug: "value",
+      title: "2026 性价比机场排行榜：按每 GB 成本客观计算 | vpncloud.blog",
+      h1: "2026 性价比机场排行榜（每 GB 单价测算）",
+      description: "自动按「每 GB 单价 = 套餐价格 ÷ (流量 ÷ 倍率)」计算，严格分离月付套餐、不限时按量包与季/年付套餐。",
+      quickConclusion: "在月付公网中转档位中，红杏云大流量月付每 GB 成本较低（低至约 ¥0.060/GB）；在不限时按量方案中，魔戒大容量按量包折合单价低至约 ¥0.083/GB；IPLC 专线中飞鸟机场月付保持约 ¥0.150/GB 的透明阶梯定价。",
+      methodology: [
+        "计算公式：每 GB 单价 = 套餐价格 ÷（标称流量 ÷ 节点基准倍率）。",
+        "严格区分计费模型：月付套餐、按量不限时流量包、季付/年付套餐分表独立排序，绝不把按量包直接伪装为月付单价。",
+        "仅纳入 verified = true 的已核对参考套餐，未核实套餐与虚构价格不参与自动计算。"
+      ],
+      tableHtml,
+      listAirports: airports
+    });
+  }
+
+  // 3) Budget Ranking
+  {
+    const base = getBasePrefix("ranking/budget/index.html");
+    const sorted = [...airports].sort((a, b) => (a.startingPrice || 9999) - (b.startingPrice || 9999));
+    const tableHtml = `
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>位次</th><th>品牌</th><th>最低起步门槛</th><th>计费周期</th><th>基础流量</th><th>线路类型</th><th>详情</th></tr></thead>
+          <tbody>
+            ${sorted
+              .map(
+                (a, idx) => `
+            <tr>
+              <td><strong>#${idx + 1}</strong></td>
+              <td><a href="${toRel(base, `review/${a.slug}/index.html`)}"><strong>${esc(a.name)}</strong></a></td>
+              <td><strong>¥${a.startingPrice ?? "尚未核实"}</strong></td>
+              <td>${esc(a.startingCycleLabel)}</td>
+              <td>${a.plans[0] ? esc(a.plans[0].trafficLabel) : "尚未核实"}</td>
+              <td>${esc(a.lineType)}</td>
+              <td><a href="${toRel(base, `review/${a.slug}/index.html`)}">评测</a></td>
+            </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+      </div>`;
+
+    renderRankingTemplate({
+      slug: "budget",
+      title: "2026 低预算机场排行榜：月付入门与按量包对比 | vpncloud.blog",
+      h1: "2026 低预算机场资料排行榜",
+      description: "按首次购买最低门槛从低到高排序，对比 ¥15 起步的按量流量包与入门月付机场方案。",
+      quickConclusion: "首次试错成本最低的是魔戒按量包（约 ¥14.9 / 130GB 不限时）、红杏云轻量月付（约 ¥14.9 / 200GB）与飞鸟机场青铜月付（¥15 / 100GB IPLC 专线）。",
+      methodology: [
+        "排序核心指标为「首次购买最低实际支出口径（元）」。",
+        "将月付 30 天有效与不限时按量点卡同时清晰标注周期类型，避免低门槛错觉。"
+      ],
+      tableHtml,
+      listAirports: sorted
+    });
+  }
+
+  // 4) Stability Ranking
+  {
+    const base = getBasePrefix("ranking/stable/index.html");
+    const stableOrder = ["wgetcloud", "flyingbird", "tagss", "hongxingyun", "mojie"]
+      .map((slug) => airports.find((a) => a.slug === slug)!)
+      .filter(Boolean);
+    const tableHtml = `
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>参考序位</th><th>品牌</th><th>线路与冗余特征</th><th>起步价</th><th>实测状态</th><th>评测</th></tr></thead>
+          <tbody>
+            ${stableOrder
+              .map(
+                (a, idx) => `
+            <tr>
+              <td><strong>#${idx + 1}</strong></td>
+              <td><a href="${toRel(base, `review/${a.slug}/index.html`)}"><strong>${esc(a.name)}</strong></a></td>
+              <td>${esc(a.lineType)}</td>
+              <td>${a.startingPrice ? `¥${a.startingPrice} (${esc(a.startingCycleLabel)})` : "尚未核实"}</td>
+              <td><span class="badge badge-warn">实测延迟尚未核实</span></td>
+              <td><a href="${toRel(base, `review/${a.slug}/index.html`)}">查看详情</a></td>
+            </tr>`
+              )
+              .join("")}
+          </tbody>
+        </table>
+      </div>`;
+
+    renderRankingTemplate({
+      slug: "stable",
+      title: "2026 稳定性维度机场参考榜：专线架构与容灾机制 | vpncloud.blog",
+      h1: "2026 稳定性维度机场参考排行榜",
+      description: "按专线架构（BGP 动态热备、IPLC/IEPL 专线 vs 公网中转）与运维定位整理，诚实披露未实测状态。",
+      quickConclusion: "从底层传输架构与产品定位看，WgetCloud（BGP+专线动态热备）、飞鸟机场（全 IPLC 专线）与 TagSS（IEPL 专线多国落地）更侧重长期稳定性；公网中转与低价按量机场在极端时期更建议互为备用。",
+      methodology: [
+        "本表依据各品牌公开披露的传输架构（专线/热备 vs 公网中转）进行排序参考。",
+        "郑重声明：当前本站尚未完成三网晚高峰连续 30 天 Ping/丢包率实测，实际本地表现因运营商与城市差异较大，请先月付验证。"
+      ],
+      tableHtml,
+      listAirports: stableOrder
+    });
+  }
+}
+
+// ==========================================
+// 4. AIRPORT PROFILE PAGES (/airport/ + 5 brands)
+// ==========================================
+function buildAirportPages() {
+  const hubBase = getBasePrefix("airport/index.html");
+  const hubBody = `
+    <section class="page-header">
+      <div class="container">
+        <h1>机场结构化资料档案库</h1>
+        <p class="section-sub">统一数据源驱动的品牌资料卡，集中展示套餐明细、协议支持、地区覆盖与未核实字段清单。</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="grid grid-3">
+          ${airports.map((a) => renderAirportCard(a, hubBase)).join("")}
+        </div>
+      </div>
+    </section>
+  `;
+  writeHtmlPage(
+    {
+      relPath: "airport/index.html",
+      canonicalPath: "/airport/",
+      title: "中文机场资料档案库：套餐价格、协议与未核实声明 | vpncloud.blog",
+      description: "查阅各主流机场的结构化公开参数档案，包含套餐流量、每 GB 成本、支持协议与未核实字段透明声明。",
+      navActive: "review",
+      breadcrumbs: [
+        { label: "首页", target: "index.html" },
+        { label: "机场资料库" }
+      ],
+      schemas: [
+        breadcrumbSchema([
+          { name: "首页", url: `${SITE_DOMAIN}/` },
+          { name: "机场资料库", url: `${SITE_DOMAIN}/airport/` }
+        ])
+      ]
+    },
+    hubBody
+  );
+
+  for (const a of airports) {
+    const relPath = `airport/${a.slug}/index.html`;
+    const base = getBasePrefix(relPath);
+    const planRows = a.plans
+      .map((p) => {
+        const perGb = calcEffectivePerGb(p);
+        return `
+        <tr>
+          <td><strong>${esc(p.name)}</strong></td>
+          <td>¥${p.price}</td>
+          <td>${esc(p.billingCycleLabel)}</td>
+          <td>${esc(p.trafficLabel)}</td>
+          <td>${p.multiplier}x</td>
+          <td>${perGb !== null ? `¥${perGb.toFixed(3)} / GB` : "尚未核实"}</td>
+          <td>${esc(p.note || p.speedLimit || "—")}</td>
+        </tr>`;
+      })
+      .join("");
+
+    const body = `
+      <section class="page-header">
+        <div class="container">
+          <div class="badge-row">${formatStatusBadge(a.testStatus)}<span class="badge">最后核验：${esc(a.lastVerified || LAST_UPDATED)}</span></div>
+          <h1>${esc(a.name)} 基础资料档案</h1>
+          <p class="section-sub">${esc(a.description)}</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="grid grid-2">
+            <div class="card">
+              <h3>基础参数表</h3>
+              <ul class="spec-list">
+                <li><span>官网状态</span><span>${esc(a.officialUrl || "尚未核实")}</span></li>
+                <li><span>线路类型</span><span>${esc(a.lineType)}</span></li>
+                <li><span>支持协议</span><span>${esc(a.protocols.join("、"))}</span></li>
+                <li><span>节点地区</span><span>${esc(a.regions.join("、"))}</span></li>
+                <li><span>设备限制</span><span>${esc(a.deviceLimit || "尚未核实")}</span></li>
+                <li><span>AI 支持参考</span><span>${esc((a.aiSupport || []).join("、") || "尚未核实")}</span></li>
+                <li><span>流媒体参考</span><span>${esc((a.streamingSupport || []).join("、") || "尚未核实")}</span></li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>尚未核实事项声明</h3>
+              <ul>
+                ${a.unverifiedNotes.map((n) => `<li>${esc(n)}</li>`).join("")}
+              </ul>
+              <h3 style="margin-top:0.5rem;">资料来源</h3>
+              <ul>
+                ${a.sources.map((s) => `<li>${esc(s)}</li>`).join("")}
+              </ul>
+              <div class="card-foot">
+                <a class="btn btn-primary btn-sm" href="${toRel(base, `review/${a.slug}/index.html`)}">查看完整 17 项深度评测</a>
+                <a class="btn btn-secondary btn-sm" href="${toRel(base, "compare/index.html")}">加入横向比较</a>
+              </div>
+            </div>
+          </div>
+
+          <h2 style="margin-top:2rem;">公开参考套餐明细</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>套餐名称</th><th>参考价格</th><th>计费周期</th><th>流量额度</th><th>基准倍率</th><th>参考单价</th><th>补充说明</th></tr></thead>
+              <tbody>${planRows}</tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    `;
+
+    writeHtmlPage(
+      {
+        relPath,
+        canonicalPath: `/airport/${a.slug}/`,
+        title: `${a.name} 资料档案：套餐价格、协议与节点地区 | vpncloud.blog`,
+        description: `${a.name} 结构化资料档案：${a.lineType}，起步参考价 ¥${a.startingPrice ?? "尚未核实"}，查看协议支持、地区覆盖与尚未核实声明。`,
+        navActive: "review",
+        breadcrumbs: [
+          { label: "首页", target: "index.html" },
+          { label: "机场资料库", target: "airport/index.html" },
+          { label: a.name }
+        ],
+        schemas: [
+          breadcrumbSchema([
+            { name: "首页", url: `${SITE_DOMAIN}/` },
+            { name: "机场资料库", url: `${SITE_DOMAIN}/airport/` },
+            { name: a.name, url: `${SITE_DOMAIN}/airport/${a.slug}/` }
+          ])
+        ]
+      },
+      body
+    );
+  }
+}
+
+// ==========================================
+// 5. INDEPENDENT REVIEW PAGES (/review/ + 5 brands, 17-item template)
+// ==========================================
+function buildReviewPages() {
+  const hubBase = getBasePrefix("review/index.html");
+  const hubBody = `
+    <section class="page-header">
+      <div class="container">
+        <h1>独立机场资料评测中心</h1>
+        <p class="section-sub">每篇评测严格遵循 17 项标准化模板，明确区分「公开参考资料」与「尚未核实项」，不把商家宣传当作实测数据。</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="grid grid-3">
+          ${airports
+            .map(
+              (a) => `
+          <article class="card">
+            <div class="badge-row">${formatStatusBadge(a.testStatus)}<span class="badge">${esc(a.lineType)}</span></div>
+            <h3><a href="${toRel(hubBase, `review/${a.slug}/index.html`)}">${esc(a.name)} 独立评测</a></h3>
+            <p>${esc(a.description)}</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="${toRel(hubBase, `review/${a.slug}/index.html`)}">阅读 17 项评测</a>
+              <a class="btn btn-secondary btn-sm" href="${toRel(hubBase, `airport/${a.slug}/index.html`)}">资料卡</a>
+            </div>
+          </article>`
+            )
+            .join("")}
+        </div>
+      </div>
+    </section>
+  `;
+  writeHtmlPage(
+    {
+      relPath: "review/index.html",
+      canonicalPath: "/review/",
+      title: "2026 独立机场评测中心：客观资料核验与优缺点分析 | vpncloud.blog",
+      description: "浏览 WgetCloud、飞鸟机场、TagSS、魔戒机场与红杏云的独立标准化资料评测，包含套餐计算、优缺点与避坑提示。",
+      navActive: "review",
+      breadcrumbs: [
+        { label: "首页", target: "index.html" },
+        { label: "机场评测" }
+      ],
+      schemas: [
+        breadcrumbSchema([
+          { name: "首页", url: `${SITE_DOMAIN}/` },
+          { name: "机场评测", url: `${SITE_DOMAIN}/review/` }
+        ])
+      ]
+    },
+    hubBody
+  );
+
+  for (const a of airports) {
+    const relPath = `review/${a.slug}/index.html`;
+    const base = getBasePrefix(relPath);
+    const others = airports.filter((x) => x.slug !== a.slug).slice(0, 3);
+    const planRows = a.plans
+      .map((p) => {
+        const perGb = calcEffectivePerGb(p);
+        return `<tr><td>${esc(p.name)}</td><td>¥${p.price}</td><td>${esc(p.billingCycleLabel)}</td><td>${esc(p.trafficLabel)}</td><td>${perGb !== null ? `¥${perGb.toFixed(3)}/GB` : "尚未核实"}</td><td>${esc(p.note || p.speedLimit || "—")}</td></tr>`;
+      })
+      .join("");
+
+    const body = `
+      <section class="page-header">
+        <div class="container">
+          <div class="badge-row">
+            ${formatStatusBadge(a.testStatus)}
+            <span class="badge badge-warn">实测跑分：尚未核实</span>
+            <span class="badge">最后核验：${esc(a.lastVerified || LAST_UPDATED)}</span>
+          </div>
+          <h1>${esc(a.name)} 独立资料评测</h1>
+          <p class="section-sub">资料属性区分：本页套餐与功能特性属于「公开参考资料 / 编辑整理」，本地晚高峰实际速度与可用率属于「尚未核实资料」。</p>
+        </div>
+      </section>
+
+      <div class="container content-layout">
+        <article class="prose">
+          <div class="callout callout-info">
+            <div class="callout-title">一句话结论</div>
+            <p style="margin:0;">${esc(a.description)} 起步参考价 ¥${a.startingPrice ?? "尚未核实"}（${esc(a.startingCycleLabel)}），适合：${esc(a.suitableFor[0] || "尚未核实")}。</p>
+          </div>
+
+          <h2 id="intro">1. 机场基本介绍</h2>
+          <p>${esc(a.name)} 在中文代理服务圈中主打「${esc(a.lineType)}」定位。需要特别说明的是，本站当前仅针对其公开可查的产品架构与参考套餐进行了整理核对，<strong>尚未对其进行本地多运营商长周期测速，因此本评测不附带任何主观测速图表或虚构评分</strong>。</p>
+
+          <h2 id="plans">2. 套餐价格表（公开参考数据）</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>套餐</th><th>参考价格</th><th>周期</th><th>流量</th><th>折算单价</th><th>备注</th></tr></thead>
+              <tbody>${planRows}</tbody>
+            </table>
+          </div>
+
+          <h2 id="network">3. 节点与线路资料</h2>
+          <ul>
+            <li><strong>线路架构（公开资料）：</strong>${esc(a.lineType)}</li>
+            <li><strong>覆盖地区（参考）：</strong>${esc(a.regions.join("、"))}</li>
+            <li><strong>协议支持：</strong>${esc(a.protocols.join("、"))}</li>
+            <li><strong>本地实测状态：</strong><span class="badge badge-warn">尚未核实</span>（建议用户先买短周期自测本地电信/联通/移动三网体验）</li>
+          </ul>
+
+          <h2 id="clients">4. 客户端支持与设备限制</h2>
+          <p>根据支持协议（${esc(a.protocols.join("、"))}），通常兼容 Windows / macOS 的 Clash Verge Rev、Android 的 Clash Meta / v2rayNG 以及 iOS 的 Shadowrocket / Stash。</p>
+          <p><strong>同时在线设备限制：</strong>${esc(a.deviceLimit || "尚未核实")}。</p>
+
+          <h2 id="ai-streaming">5. AI 与流媒体支持情况</h2>
+          <ul>
+            <li><strong>AI 服务支持（公开参考）：</strong>${esc((a.aiSupport || []).join("、") || "尚未核实")}</li>
+            <li><strong>流媒体支持（公开参考）：</strong>${esc((a.streamingSupport || []).join("、") || "尚未核实")}</li>
+          </ul>
+          <p><em>提醒：流媒体与 AI 解锁属于动态状态，官方宣传或公开资料仅作参考，重要账号仍需月付小额实测验证。</em></p>
+
+          <h2 id="pros">6. 优点分析（编辑整理）</h2>
+          <ul>${a.advantages.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+
+          <h2 id="cons">7. 缺点与尚未核实项分析</h2>
+          <ul>${a.disadvantages.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+          <div class="callout callout-warn">
+            <div class="callout-title">尚未核实清单</div>
+            <ul style="margin:0;">${a.unverifiedNotes.map((u) => `<li>${esc(u)}</li>`).join("")}</ul>
+          </div>
+
+          <h2 id="audience">8. 适合人群</h2>
+          <ul>${a.suitableFor.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+
+          <h2 id="notice">9. 购买前注意事项</h2>
+          <ol>
+            <li>首次下单尽量选择最短计费周期（如月付或小额按量包），避免直接年付。</li>
+            <li>由于行业存在域名变更现象，注册下单前务必核对官网发布渠道与订阅链接域名，防止进入仿冒钓鱼站。</li>
+            <li>若用于核心办公或高优先级任务，建议同时准备一家不同线路架构的按量机场作为备用。</li>
+          </ol>
+
+          <h2 id="faq">10. 常见问题（FAQ）</h2>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>${esc(a.name)} 目前有本站实测跑分吗？</summary>
+              <div class="faq-body">尚未核实。本站坚持真实性原则，在未完成本机三网连续实测前不会编造测速结果或延迟截图。</div>
+            </details>
+            <details class="faq-item">
+              <summary>${esc(a.name)} 支持哪些设备使用？</summary>
+              <div class="faq-body">可通过通用订阅支持 Windows、Android、iOS 与 macOS 主流代理客户端。具体使用步骤可参考本站 <a href="${toRel(base, "guides/index.html")}">客户端教程中心</a>。</div>
+            </details>
+          </div>
+
+          <h2 id="compare">11. 相关机场横向比较</h2>
+          <p>你可以直接在 <a href="${toRel(base, "compare/index.html")}">机场横向对比工具</a> 中把 ${esc(a.name)} 与其他品牌放进同一张表格对比，或直接查看以下相关评测：</p>
+          <ul>
+            ${others.map((o) => `<li><a href="${toRel(base, `review/${o.slug}/index.html`)}">${esc(o.name)} 独立资料评测</a>（起步 ¥${o.startingPrice ?? "尚未核实"}）</li>`).join("")}
+          </ul>
+
+          <h2 id="sources">12. 数据来源与核验日期</h2>
+          <ul>
+            ${a.sources.map((s) => `<li>${esc(s)}</li>`).join("")}
+            <li><strong>最后核验日期：</strong>${esc(a.lastVerified || LAST_UPDATED)}</li>
+          </ul>
+        </article>
+
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>评测目录</h3>
+            <ul class="sidebar-list">
+              <li><a href="#intro">1. 机场基本介绍</a></li>
+              <li><a href="#plans">2. 套餐价格表</a></li>
+              <li><a href="#network">3. 节点与线路资料</a></li>
+              <li><a href="#clients">4. 客户端支持</a></li>
+              <li><a href="#ai-streaming">5. AI 与流媒体</a></li>
+              <li><a href="#pros">6. 优点分析</a></li>
+              <li><a href="#cons">7. 缺点与未核实项</a></li>
+              <li><a href="#audience">8. 适合人群</a></li>
+              <li><a href="#notice">9. 购买前注意</a></li>
+              <li><a href="#faq">10. 常见问题</a></li>
+              <li><a href="#compare">11. 相关对比</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>快捷工具与榜单</h3>
+            <ul class="sidebar-list">
+              <li><a href="${toRel(base, `airport/${a.slug}/index.html`)}">${esc(a.name)} 结构化档案</a></li>
+              <li><a href="${toRel(base, "compare/index.html")}">2–4 家机场横向比较工具</a></li>
+              <li><a href="${toRel(base, "ranking/value/index.html")}">性价比排行榜（每 GB 计算）</a></li>
+              <li><a href="${toRel(base, "guides/windows/index.html")}">Windows 配置教程</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    `;
+
+    writeHtmlPage(
+      {
+        relPath,
+        canonicalPath: `/review/${a.slug}/`,
+        title: `${a.name} 独立评测：套餐价格、优缺点与未核实披露 | vpncloud.blog`,
+        description: `${a.name} 深度资料评测：${a.lineType}，起步参考价 ¥${a.startingPrice ?? "尚未核实"}，明确区分官方公开参考资料与未核实信息。`,
+        ogType: "article",
+        navActive: "review",
+        updatedAt: a.lastVerified || LAST_UPDATED,
+        breadcrumbs: [
+          { label: "首页", target: "index.html" },
+          { label: "机场评测", target: "review/index.html" },
+          { label: a.name }
+        ],
+        schemas: [
+          breadcrumbSchema([
+            { name: "首页", url: `${SITE_DOMAIN}/` },
+            { name: "机场评测", url: `${SITE_DOMAIN}/review/` },
+            { name: a.name, url: `${SITE_DOMAIN}/review/${a.slug}/` }
+          ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: `${a.name} 独立资料评测`,
+            description: a.description,
+            datePublished: a.lastVerified || LAST_UPDATED,
+            dateModified: a.lastVerified || LAST_UPDATED,
+            author: { "@type": "Organization", name: "vpncloud.blog" },
+            publisher: { "@type": "Organization", name: "vpncloud.blog" }
+          }
+        ]
+      },
+      body
+    );
+
+    addSearch({
+      title: `${a.name} 独立资料评测`,
+      url: relPath,
+      category: "独立评测",
+      keywords: `${a.name} ${a.slug} 评测 套餐 价格 ${a.lineType}`,
+      summary: a.description
+    });
+  }
+}
+
+// ==========================================
+// 6. COMPARE TOOL (/compare/)
+// ==========================================
+function buildComparePage() {
+  const relPath = "compare/index.html";
+  const body = `
+    <section class="page-header">
+      <div class="container">
+        <h1>VPN 机场参数横向比较工具</h1>
+        <p class="section-sub">从统一资料库实时读取数据，支持挑选 2–4 家机场并排比较价格、每 GB 单价、节点地区、协议、设备限制、AI 与流媒体支持。</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div id="compare-app">
+          <noscript>
+            <div class="callout callout-warn">
+              <div class="callout-title">交互对比功能需要启用 JavaScript</div>
+              <p style="margin:0;">当前未启用浏览器脚本，你仍可直接访问静态排行榜查看各品牌对比数据。</p>
+            </div>
+          </noscript>
+        </div>
+      </div>
+    </section>
+  `;
+  writeHtmlPage(
+    {
+      relPath,
+      canonicalPath: "/compare/",
+      title: "VPN 机场横向对比工具：价格、流量、协议与 AI 支持比较 | vpncloud.blog",
+      description: "在线选择 2–4 家中文机场，横向对比起步价格、基础流量、每 GB 成本、线路类型、设备限制、AI 解锁与优缺点。",
+      navActive: "compare",
+      extraScripts: ["js/airports-data.js", "js/compare.js"],
+      breadcrumbs: [
+        { label: "首页", target: "index.html" },
+        { label: "机场横向对比" }
+      ],
+      schemas: [
+        breadcrumbSchema([
+          { name: "首页", url: `${SITE_DOMAIN}/` },
+          { name: "机场横向对比", url: `${SITE_DOMAIN}/compare/` }
+        ])
+      ]
+    },
+    body
+  );
+
+  addSearch({
+    title: "VPN 机场横向比较工具",
+    url: relPath,
+    category: "比较工具",
+    keywords: "vpn推荐 机场对比 横向比较 价格 流量",
+    summary: "支持选择 2–4 家机场同屏比较价格、单价、地区、协议与 AI 支持"
+  });
+}
+
+// ==========================================
+// 7. GUIDES (/guides/ + 5 guides)
+// ==========================================
+function buildGuidesPages() {
+  const hubBase = getBasePrefix("guides/index.html");
+  const hubBody = `
+    <section class="page-header">
+      <div class="container">
+        <h1>多平台代理客户端使用教程中心</h1>
+        <p class="section-sub">覆盖 Windows、Android、iOS、macOS 四大操作系统与订阅链接导入基础教程，图文步骤清晰，安全避免来历不明软件。</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="grid grid-3">
+          ${guides
+            .map(
+              (g) => `
+          <article class="card">
+            <div class="badge-row"><span class="badge badge-blue">${esc(g.osName)}</span><span class="badge">${esc(g.clients.join(" / "))}</span></div>
+            <h3><a href="${toRel(hubBase, `guides/${g.slug}/index.html`)}">${esc(g.h1)}</a></h3>
+            <p>${esc(g.description)}</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="${toRel(hubBase, `guides/${g.slug}/index.html`)}">阅读教程</a>
+            </div>
+          </article>`
+            )
+            .join("")}
+        </div>
+      </div>
+    </section>
+  `;
+
+  writeHtmlPage(
+    {
+      relPath: "guides/index.html",
+      canonicalPath: "/guides/",
+      title: "机场客户端使用教程中心：Windows / Android / iOS / macOS | vpncloud.blog",
+      description: "完整的中文机场与 VPN 客户端配置教程，涵盖 Clash Verge Rev、v2rayN、Shadowrocket 与订阅导入分流方法。",
+      navActive: "guides",
+      breadcrumbs: [
+        { label: "首页", target: "index.html" },
+        { label: "使用教程" }
+      ],
+      schemas: [
+        breadcrumbSchema([
+          { name: "首页", url: `${SITE_DOMAIN}/` },
+          { name: "使用教程", url: `${SITE_DOMAIN}/guides/` }
+        ])
+      ]
+    },
+    hubBody
+  );
+
+  for (const g of guides) {
+    const relPath = `guides/${g.slug}/index.html`;
+    const base = getBasePrefix(relPath);
+    const otherGuides = guides.filter((x) => x.slug !== g.slug);
+
+    const body = `
+      <section class="page-header">
+        <div class="container">
+          <div class="badge-row"><span class="badge badge-blue">${esc(g.osName)}</span><span class="badge">推荐工具：${esc(g.clients.join(" / "))}</span></div>
+          <h1>${esc(g.h1)}</h1>
+          <div class="page-meta">
+            <span>发布日期：${esc(g.publishedAt)}</span>
+            <span>最后更新：${esc(g.updatedAt)}</span>
+          </div>
+        </div>
+      </section>
+      <div class="container content-layout">
+        <article class="prose">
+          <div class="callout callout-info">
+            <div class="callout-title">快速结论</div>
+            <p style="margin:0;">${esc(g.quickAnswer)}</p>
+          </div>
+
+          <h2>详细配置步骤</h2>
+          ${g.steps
+            .map(
+              (s) => `
+          <h3>${esc(s.title)}</h3>
+          <p>${esc(s.detail)}</p>`
+            )
+            .join("")}
+
+          <h2>常见问题与排错技巧</h2>
+          <ul>
+            ${g.tips.map((t) => `<li>${esc(t)}</li>`).join("")}
+          </ul>
+
+          <h2>相关知识百科</h2>
+          <ul>
+            ${g.relatedGlossary.map((r) => `<li><a href="${toRel(base, r.path)}">${esc(r.label)}</a></li>`).join("")}
+          </ul>
+        </article>
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>其他平台教程</h3>
+            <ul class="sidebar-list">
+              ${otherGuides.map((og) => `<li><a href="${toRel(base, `guides/${og.slug}/index.html`)}">${esc(og.osName)} 客户端教程</a></li>`).join("")}
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>新手相关推荐</h3>
+            <ul class="sidebar-list">
+              <li><a href="${toRel(base, "recommend/beginner/index.html")}">新手入门梯子推荐</a></li>
+              <li><a href="${toRel(base, "blog/how-to-choose-airport-2026/index.html")}">新手如何挑选靠谱机场</a></li>
+              <li><a href="${toRel(base, "compare/index.html")}">机场参数横向对比</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    `;
+
+    writeHtmlPage(
+      {
+        relPath,
+        canonicalPath: `/guides/${g.slug}/`,
+        title: `${g.title} | vpncloud.blog`,
+        description: g.description,
+        ogType: "article",
+        navActive: "guides",
+        updatedAt: g.updatedAt,
+        breadcrumbs: [
+          { label: "首页", target: "index.html" },
+          { label: "使用教程", target: "guides/index.html" },
+          { label: g.osName + " 教程" }
+        ],
+        schemas: [
+          breadcrumbSchema([
+            { name: "首页", url: `${SITE_DOMAIN}/` },
+            { name: "使用教程", url: `${SITE_DOMAIN}/guides/` },
+            { name: g.h1, url: `${SITE_DOMAIN}/guides/${g.slug}/` }
+          ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: g.h1,
+            description: g.description,
+            datePublished: g.publishedAt,
+            dateModified: g.updatedAt,
+            author: { "@type": "Organization", name: "vpncloud.blog" },
+            publisher: { "@type": "Organization", name: "vpncloud.blog" }
+          }
+        ]
+      },
+      body
+    );
+
+    addSearch({
+      title: g.title,
+      url: relPath,
+      category: "使用教程",
+      keywords: `${g.osName} ${g.clients.join(" ")} 教程 客户端 订阅`,
+      summary: g.quickAnswer
+    });
+  }
+}
+
+// ==========================================
+// 8. BLOG ARTICLES (/blog/ + 5 articles)
+// ==========================================
+function buildBlogPages() {
+  const hubBase = getBasePrefix("blog/index.html");
+  const hubBody = `
+    <section class="page-header">
+      <div class="container">
+        <h1>机场选购指南与网络科普文章</h1>
+        <p class="section-sub">围绕常见搜索需求撰写的深度解析：如何选机场、专线与中转区别、AI 节点风控要求与省钱计费分析。</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="grid grid-2">
+          ${articles
+            .map(
+              (ar) => `
+          <article class="card">
+            <div class="badge-row"><span class="badge badge-blue">${esc(ar.category)}</span><span class="badge">更新：${esc(ar.updatedAt)}</span></div>
+            <h3><a href="${toRel(hubBase, `blog/${ar.slug}/index.html`)}">${esc(ar.title)}</a></h3>
+            <p>${esc(ar.description)}</p>
+            <div class="card-foot">
+              <a class="btn btn-primary btn-sm" href="${toRel(hubBase, `blog/${ar.slug}/index.html`)}">阅读全文（${esc(ar.readTime)}）</a>
+            </div>
+          </article>`
+            )
+            .join("")}
+        </div>
+      </div>
+    </section>
+  `;
+
+  writeHtmlPage(
+    {
+      relPath: "blog/index.html",
+      canonicalPath: "/blog/",
+      title: "博客文章：机场选购指南、线路对比与 AI 节点科普 | vpncloud.blog",
+      description: "阅读 vpncloud.blog 原创发布的中文机场选购攻略、IEPL 专线对比、ChatGPT 节点风控避坑与计费测算文章。",
+      navActive: "blog",
+      breadcrumbs: [
+        { label: "首页", target: "index.html" },
+        { label: "博客文章" }
+      ],
+      schemas: [
+        breadcrumbSchema([
+          { name: "首页", url: `${SITE_DOMAIN}/` },
+          { name: "博客文章", url: `${SITE_DOMAIN}/blog/` }
+        ])
+      ]
+    },
+    hubBody
+  );
+
+  for (const ar of articles) {
+    const relPath = `blog/${ar.slug}/index.html`;
+    const base = getBasePrefix(relPath);
+    const otherArticles = articles.filter((x) => x.slug !== ar.slug);
+
+    const body = `
+      <section class="page-header">
+        <div class="container">
+          <div class="badge-row"><span class="badge badge-blue">${esc(ar.category)}</span></div>
+          <h1>${esc(ar.h1)}</h1>
+          <div class="page-meta">
+            <span>发布：${esc(ar.publishedAt)}</span>
+            <span>更新：${esc(ar.updatedAt)}</span>
+            <span>预计阅读：${esc(ar.readTime)}</span>
+          </div>
+        </div>
+      </section>
+      <div class="container content-layout">
+        <article class="prose">
+          <div class="callout callout-info">
+            <div class="callout-title">核心结论（快速回答）</div>
+            <p style="margin:0;">${esc(ar.quickAnswer)}</p>
+          </div>
+
+          ${ar.sections
+            .map(
+              (s) => `
+          <h2 id="${esc(s.id)}">${esc(s.heading)}</h2>
+          ${s.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}
+          ${s.bullets ? `<ul>${s.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}`
+            )
+            .join("")}
+
+          ${
+            ar.faqs.length
+              ? `<h2>常见问题（FAQ）</h2>
+          <div class="faq-list">
+            ${ar.faqs
+              .map(
+                (f) => `
+            <details class="faq-item">
+              <summary>${esc(f.q)}</summary>
+              <div class="faq-body">${esc(f.a)}</div>
+            </details>`
+              )
+              .join("")}
+          </div>`
+              : ""
+          }
+
+          <h2>参考来源与延伸阅读</h2>
+          <ul>
+            ${ar.sources.map((s) => `<li>${esc(s)}</li>`).join("")}
+            ${ar.relatedLinks.map((rl) => `<li><a href="${toRel(base, rl.path)}">${esc(rl.label)}</a></li>`).join("")}
+          </ul>
+        </article>
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>文章目录</h3>
+            <ul class="sidebar-list">
+              ${ar.toc.map((t) => `<li><a href="#${esc(t.id)}">${esc(t.label)}</a></li>`).join("")}
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>更多相关文章</h3>
+            <ul class="sidebar-list">
+              ${otherArticles.map((oa) => `<li><a href="${toRel(base, `blog/${oa.slug}/index.html`)}">${esc(oa.h1)}</a></li>`).join("")}
+            </ul>
+          </div>
+        </aside>
+      </div>
+    `;
+
+    writeHtmlPage(
+      {
+        relPath,
+        canonicalPath: `/blog/${ar.slug}/`,
+        title: `${ar.title} | vpncloud.blog`,
+        description: ar.description,
+        ogType: "article",
+        navActive: "blog",
+        updatedAt: ar.updatedAt,
+        breadcrumbs: [
+          { label: "首页", target: "index.html" },
+          { label: "博客文章", target: "blog/index.html" },
+          { label: ar.h1 }
+        ],
+        schemas: [
+          breadcrumbSchema([
+            { name: "首页", url: `${SITE_DOMAIN}/` },
+            { name: "博客文章", url: `${SITE_DOMAIN}/blog/` },
+            { name: ar.h1, url: `${SITE_DOMAIN}/blog/${ar.slug}/` }
+          ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            headline: ar.h1,
+            description: ar.description,
+            datePublished: ar.publishedAt,
+            dateModified: ar.updatedAt,
+            author: { "@type": "Organization", name: "vpncloud.blog" },
+            publisher: { "@type": "Organization", name: "vpncloud.blog" }
+          }
+        ]
+      },
+      body
+    );
+
+    addSearch({
+      title: ar.title,
+      url: relPath,
+      category: "博客文章",
+      keywords: ar.title + " " + ar.category,
+      summary: ar.quickAnswer
+    });
+  }
+}
+
+// ==========================================
+// 9. GLOSSARY (/glossary/ + 5 terms)
+// ==========================================
+function buildGlossaryPages() {
+  const hubBase = getBasePrefix("glossary/index.html");
+  const hubBody = `
+    <section class="page-header">
+      <div class="container">
+        <h1>机场与 VPN 知识百科</h1>
+        <p class="section-sub">系统解释 IEPL/IPLC 专线、Trojan/VLESS 协议、流量倍率、原生 IP 与 Clash 分流规则等基础概念。</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="grid grid-3">
+          ${glossaryItems
+            .map(
+              (gl) => `
+          <article class="card">
+            <h3><a href="${toRel(hubBase, `glossary/${gl.slug}/index.html`)}">${esc(gl.term)}</a></h3>
+            <p>${esc(gl.shortDef)}</p>
+            <div class="card-foot">
+              <a class="btn btn-secondary btn-sm" href="${toRel(hubBase, `glossary/${gl.slug}/index.html`)}">查看完整词条</a>
+            </div>
+          </article>`
+            )
+            .join("")}
+        </div>
+      </div>
+    </section>
+  `;
+
+  writeHtmlPage(
+    {
+      relPath: "glossary/index.html",
+      canonicalPath: "/glossary/",
+      title: "机场与代理技术知识百科词典 | vpncloud.blog",
+      description: "了解机场和 VPN 常见术语：IEPL 专线、流量倍率、原生 IP 解锁、Trojan/VLESS 协议与 Clash TUN 模式。",
+      navActive: "blog",
+      breadcrumbs: [
+        { label: "首页", target: "index.html" },
+        { label: "知识百科" }
+      ],
+      schemas: [
+        breadcrumbSchema([
+          { name: "首页", url: `${SITE_DOMAIN}/` },
+          { name: "知识百科", url: `${SITE_DOMAIN}/glossary/` }
+        ])
+      ]
+    },
+    hubBody
+  );
+
+  for (const gl of glossaryItems) {
+    const relPath = `glossary/${gl.slug}/index.html`;
+    const base = getBasePrefix(relPath);
+    const others = glossaryItems.filter((x) => x.slug !== gl.slug);
+
+    const body = `
+      <section class="page-header">
+        <div class="container">
+          <div class="badge-row"><span class="badge badge-blue">知识百科</span><span class="badge">更新：${esc(gl.updatedAt)}</span></div>
+          <h1>${esc(gl.h1)}</h1>
+          <p class="section-sub">${esc(gl.description)}</p>
+        </div>
+      </section>
+      <div class="container content-layout">
+        <article class="prose">
+          <div class="callout callout-info">
+            <div class="callout-title">简明定义</div>
+            <p style="margin:0;">${esc(gl.shortDef)}</p>
+          </div>
+          ${gl.sections.map((s) => `<h2>${esc(s.heading)}</h2><p>${esc(s.body)}</p>`).join("")}
+          <h2>相关教程与专题</h2>
+          <ul>
+            ${gl.relatedGuides.map((r) => `<li><a href="${toRel(base, r.path)}">${esc(r.label)}</a></li>`).join("")}
+          </ul>
+        </article>
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>其他百科词条</h3>
+            <ul class="sidebar-list">
+              ${others.map((o) => `<li><a href="${toRel(base, `glossary/${o.slug}/index.html`)}">${esc(o.term)}</a></li>`).join("")}
+            </ul>
+          </div>
+        </aside>
+      </div>
+    `;
+
+    writeHtmlPage(
+      {
+        relPath,
+        canonicalPath: `/glossary/${gl.slug}/`,
+        title: `${gl.title} | vpncloud.blog`,
+        description: gl.description,
+        ogType: "article",
+        navActive: "blog",
+        updatedAt: gl.updatedAt,
+        breadcrumbs: [
+          { label: "首页", target: "index.html" },
+          { label: "知识百科", target: "glossary/index.html" },
+          { label: gl.term }
+        ],
+        schemas: [
+          breadcrumbSchema([
+            { name: "首页", url: `${SITE_DOMAIN}/` },
+            { name: "知识百科", url: `${SITE_DOMAIN}/glossary/` },
+            { name: gl.term, url: `${SITE_DOMAIN}/glossary/${gl.slug}/` }
+          ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: gl.h1,
+            description: gl.description,
+            dateModified: gl.updatedAt,
+            author: { "@type": "Organization", name: "vpncloud.blog" },
+            publisher: { "@type": "Organization", name: "vpncloud.blog" }
+          }
+        ]
+      },
+      body
+    );
+
+    addSearch({
+      title: gl.h1,
+      url: relPath,
+      category: "知识百科",
+      keywords: gl.term + " " + gl.title,
+      summary: gl.shortDef
+    });
+  }
+}
+
+// ==========================================
+// 10. TRUST & COMPLIANCE PAGES (5 pages + 404)
+// ==========================================
+function buildTrustAndUtilityPages() {
+  const trustPages = [
+    {
+      slug: "about",
+      title: "关于 vpncloud.blog：站点定位与信息原则 | vpncloud.blog",
+      h1: "关于我们（vpncloud.blog）",
+      desc: "介绍 vpncloud.blog 的创建初衷、内容覆盖范围与公开客观的数据核验标准。",
+      sections: [
+        {
+          h: "我们的定位",
+          p: "vpncloud.blog 是一个专注于中文机场资讯整理、VPN 节点科普、透明性价比计算以及全平台客户端配置教程的技术资讯网站。我们致力于帮读者在信息繁杂的市场中快速获得客观、可核验的参考依据。"
+        },
+        {
+          h: "不虚构团队与测试经历",
+          p: "本站由独立技术内容维护，当前数据库中的套餐与线路描述均来自于公开可查的官方或行业档案汇总。在未部署自动化多地区探针完成连续测速之前，所有测速性能与在线率指标一律如实标明「尚未核实」，绝不编造虚假测速榜单或虚拟评测员人设。"
+        }
+      ]
+    },
+    {
+      slug: "editorial-policy",
+      title: "编辑政策与核验标准：内容来源、排行依据与推广披露 | vpncloud.blog",
+      h1: "编辑政策与资料核验标准",
+      desc: "详细说明 vpncloud.blog 的内容来源分类、推荐标准、性价比计算公式、更新机制与商业联盟推广披露政策。",
+      sections: [
+        {
+          h: "1. 四级资料真实性标注",
+          p: "本站严格区分「官方公开资料」「编辑整理资料」「实际测试结果」与「尚未核实资料」。在机场数据表与独立评测中，缺少实测验证的参数会统一标明为尚未核实，不把商家营销文案当作真实性能数据。"
+        },
+        {
+          h: "2. 推荐与排行依据",
+          p: "性价比排行统一按「套餐价格 ÷ (标称流量 ÷ 节点基准倍率)」自动计算，并将月付、季/年付以及按量不限时流量包分开展示。未核实套餐不参与自动排序。"
+        },
+        {
+          h: "3. 更新机制",
+          p: "机场套餐价格、可用域名与流媒体解锁策略存在动态变化，本站定期结合公开资料核对更新，并在每页顶部和底部标注最新核验日期。"
+        },
+        {
+          h: "4. 商业合作与联盟推广披露",
+          p: "本站当前部分页面保留标准数据结构以支持后续可能的合规联盟推荐链接，但所有推荐位、排行顺序与优缺点描述均独立基于公开资料核验，绝不因商业推广关系隐瞒风险或虚构跑分。"
+        }
+      ]
+    },
+    {
+      slug: "contact",
+      title: "联系我们与资料纠错反馈 | vpncloud.blog",
+      h1: "联系方式与资料纠错",
+      desc: "如发现机场套餐价格变动、链接失效或需要更正公开资料，欢迎通过 GitHub Issues 提交反馈。",
+      sections: [
+        {
+          h: "资料纠错与更新提交",
+          p: "由于代理服务商的套餐定价和入口域名可能随时调整，如果你发现本站某项公开参考价格与官方最新面板不一致，欢迎前往本站代码仓库提交 Issue 或 Pull Request：https://github.com/tangtang856/vpncloud.blog/issues"
+        },
+        {
+          h: "合作与合规声明",
+          p: "本站不接受任何以篡改评测客观性、隐藏缺点或虚构测速数据为条件的付费软文投放。"
+        }
+      ]
+    },
+    {
+      slug: "privacy-policy",
+      title: "隐私政策 | vpncloud.blog",
+      h1: "隐私政策",
+      desc: "说明 vpncloud.blog 作为纯静态资讯站的隐私保护实践与零账号追踪政策。",
+      sections: [
+        {
+          h: "纯静态站点与零账号收集",
+          p: "vpncloud.blog 采用纯静态 HTML 构建，不提供用户注册、登录或在线支付功能，也不会收集、存储用户的个人身份信息、订阅链接或浏览历史。"
+        },
+        {
+          h: "站内搜索与比较工具",
+          p: "本站的搜索框与机场横向对比工具均在你的本地浏览器内存运行，不会将搜索词或勾选记录上传至任何后端数据库。若未来启用静态访问统计或 CDN（如 Cloudflare），仅涉及服务器层面的基础防攻击匿名日志。"
+        }
+      ]
+    },
+    {
+      slug: "disclaimer",
+      title: "免责声明 | vpncloud.blog",
+      h1: "免责声明",
+      desc: "vpncloud.blog 仅提供技术资料整理与网络客户端科普教程，不直接销售任何代理服务，亦不对其第三方服务可用性作担保。",
+      sections: [
+        {
+          h: "信息参考性质",
+          p: "本站展示的各类机场品牌简介、参考价格与功能特性均整理自互联网公开资料，仅供技术研究与网络工具选型参考。代理服务的稳定性、域名可用性与退款政策完全由第三方服务商独立负责，本站不提供任何形式的背书或收益/可用性担保。"
+        },
+        {
+          h: "合规使用提醒",
+          p: "请用户在使用任何跨境网络工具与客户端软件时，自觉遵守所在地法律法规，仅用于合法合规的学术检索、跨境开发文档访问与技术研究用途。"
+        }
+      ]
+    }
+  ];
+
+  for (const tp of trustPages) {
+    const relPath = `${tp.slug}/index.html`;
+    const body = `
+      <section class="page-header">
+        <div class="container">
+          <h1>${esc(tp.h1)}</h1>
+          <p class="section-sub">${esc(tp.desc)}</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <article class="prose" style="max-width:860px;">
+            ${tp.sections.map((s) => `<h2>${esc(s.h)}</h2><p>${esc(s.p)}</p>`).join("")}
+            <p style="margin-top:1.5rem;font-size:0.88rem;color:var(--text-muted);">最近更新日期：${LAST_UPDATED}</p>
+          </article>
+        </div>
+      </section>
+    `;
+    writeHtmlPage(
+      {
+        relPath,
+        canonicalPath: `/${tp.slug}/`,
+        title: tp.title,
+        description: tp.desc,
+        breadcrumbs: [
+          { label: "首页", target: "index.html" },
+          { label: tp.h1 }
+        ],
+        schemas: [
+          breadcrumbSchema([
+            { name: "首页", url: `${SITE_DOMAIN}/` },
+            { name: tp.h1, url: `${SITE_DOMAIN}/${tp.slug}/` }
+          ])
+        ]
+      },
+      body
+    );
+  }
+
+  // 404 page (noindex, excluded from sitemap, strictly relative paths)
+  const body404 = `
+    <section class="section">
+      <div class="container" style="text-align:center;padding:3rem 1rem;">
+        <h1>404 · 页面未找到</h1>
+        <p style="max-width:560px;margin:0.8rem auto 1.5rem;color:var(--text-secondary);">你访问的页面可能已移动或地址拼写有误。你可以返回首页，或直接前往排行榜与客户端教程中心查找所需内容。</p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem;">
+          <a class="btn btn-primary" href="index.html">返回网站首页</a>
+          <a class="btn btn-secondary" href="recommend/index.html">机场推荐专题</a>
+          <a class="btn btn-secondary" href="ranking/value/index.html">性价比排行榜</a>
+          <a class="btn btn-secondary" href="guides/index.html">客户端教程</a>
+        </div>
+      </div>
+    </section>
+  `;
+  writeHtmlPage(
+    {
+      relPath: "404.html",
+      canonicalPath: "/404.html",
+      title: "404 页面未找到 | vpncloud.blog",
+      description: "请求的页面不存在，请返回 vpncloud.blog 首页或使用站内搜索。",
+      robots: "noindex, follow"
+    },
+    body404,
+    false
+  );
+}
+
+// ==========================================
+// 11. CLIENT DATA, SITEMAP, ROBOTS, INDEXNOW KEY
+// ==========================================
+function writeAssetsAndSeoFiles() {
+  // js/airports-data.js (directly synced from src/data/airports.ts)
+  fs.writeFileSync(
+    path.join(ROOT, "js/airports-data.js"),
+    `window.VPNCLOUD_AIRPORTS = ${JSON.stringify(airports, null, 2)};\n`,
+    "utf-8"
+  );
+
+  // js/search-index.js
+  fs.writeFileSync(
+    path.join(ROOT, "js/search-index.js"),
+    `window.VPNCLOUD_SEARCH_INDEX = ${JSON.stringify(searchEntries, null, 2)};\n`,
+    "utf-8"
+  );
+
+  // sitemap.xml
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapEntries
+  .map(
+    (u) => `  <url>
+    <loc>${esc(u.loc)}</loc>
+    <lastmod>${esc(u.lastmod)}</lastmod>
+  </url>`
+  )
+  .join("\n")}
+</urlset>
+`;
+  fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemapXml, "utf-8");
+
+  // sitemap-index.xml
+  const sitemapIndexXml = `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>${SITE_DOMAIN}/sitemap.xml</loc>
+    <lastmod>${LAST_UPDATED}</lastmod>
+  </sitemap>
+</sitemapindex>
+`;
+  fs.writeFileSync(path.join(ROOT, "sitemap-index.xml"), sitemapIndexXml, "utf-8");
+
+  // robots.txt
+  const robotsTxt = `User-agent: *
+Allow: /
+
+Sitemap: ${SITE_DOMAIN}/sitemap-index.xml
+`;
+  fs.writeFileSync(path.join(ROOT, "robots.txt"), robotsTxt, "utf-8");
+
+  // IndexNow key file
+  fs.writeFileSync(path.join(ROOT, `${INDEXNOW_KEY}.txt`), `${INDEXNOW_KEY}\n`, "utf-8");
+}
+
+function main() {
+  buildHomePage();
+  buildRecommendPages();
+  buildRankingPages();
+  buildAirportPages();
+  buildReviewPages();
+  buildComparePage();
+  buildGuidesPages();
+  buildBlogPages();
+  buildGlossaryPages();
+  buildTrustAndUtilityPages();
+  writeAssetsAndSeoFiles();
+
+  console.log(`Generated ${sitemapEntries.length} indexable HTML pages + 404.html, sitemaps, robots.txt, and IndexNow key.`);
+}
+
+main();

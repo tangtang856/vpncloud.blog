@@ -1,0 +1,20 @@
+{
+  "name": "vpncloud-blog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "vpncloud.blog — 中文机场推荐、节点评测与网络教程静态资讯站",
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "audit:seo": "tsx scripts/audit-seo.ts",
+    "check:links": "tsx scripts/check-links.ts",
+    "validate:content": "tsx scripts/validate-content.ts",
+    "qa": "npm run validate:content && npm run check:links && npm run audit:seo",
+    "indexnow": "tsx scripts/indexnow.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

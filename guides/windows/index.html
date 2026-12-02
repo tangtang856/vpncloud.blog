@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-base="../..">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows 机场使用教程：Clash Verge Rev 与 v2rayN 配置指南 | vpncloud.blog</title>
+  <meta name="description" content="手把手演示 Windows 系统如何使用 Clash Verge Rev 与 v2rayN 导入机场订阅链接、开启系统代理与规则分流。">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://vpncloud.blog/guides/windows/">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="vpncloud.blog">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="Windows 机场使用教程：Clash Verge Rev 与 v2rayN 配置指南 | vpncloud.blog">
+  <meta property="og:description" content="手把手演示 Windows 系统如何使用 Clash Verge Rev 与 v2rayN 导入机场订阅链接、开启系统代理与规则分流。">
+  <meta property="og:url" content="https://vpncloud.blog/guides/windows/">
+  <meta property="og:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Windows 机场使用教程：Clash Verge Rev 与 v2rayN 配置指南 | vpncloud.blog">
+  <meta name="twitter:description" content="手把手演示 Windows 系统如何使用 Clash Verge Rev 与 v2rayN 导入机场订阅链接、开启系统代理与规则分流。">
+  <meta name="twitter:image" content="https://vpncloud.blog/assets/og-cover.svg">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://vpncloud.blog/"},{"@type":"ListItem","position":2,"name":"使用教程","item":"https://vpncloud.blog/guides/"},{"@type":"ListItem","position":3,"name":"Windows 电脑端代理客户端配置教程","item":"https://vpncloud.blog/guides/windows/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Windows 电脑端代理客户端配置教程","description":"手把手演示 Windows 系统如何使用 Clash Verge Rev 与 v2rayN 导入机场订阅链接、开启系统代理与规则分流。","datePublished":"2026-11-28","dateModified":"2026-12-02","author":{"@type":"Organization","name":"vpncloud.blog"},"publisher":{"@type":"Organization","name":"vpncloud.blog"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">VC</span>
+        <span>vpncloud.blog</span>
+        <span class="brand-tag">中文机场资讯</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html" aria-current="page">使用教程</a><a href="../../blog/index.html">博客文章</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-icon" data-open-search aria-label="站内搜索">
+          <span>搜索</span>
+        </button>
+        <button type="button" id="mobile-menu-toggle" class="btn-icon mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="展开导航菜单">
+          <span>菜单</span>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="移动端导航">
+      <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html" aria-current="page">使用教程</a><a href="../../blog/index.html">博客文章</a>
+    </nav>
+  </header>
+
+  <nav class="breadcrumb" aria-label="面包屑导航"><div class="container"><ol><li><a href="../../index.html">首页</a></li><li><a href="../../guides/index.html">使用教程</a></li><li aria-current="page">Windows 教程</li></ol></div></nav>
+
+  <main>
+    
+      <section class="page-header">
+        <div class="container">
+          <div class="badge-row"><span class="badge badge-blue">Windows</span><span class="badge">推荐工具：Clash Verge Rev / v2rayN</span></div>
+          <h1>Windows 电脑端代理客户端配置教程</h1>
+          <div class="page-meta">
+            <span>发布日期：2026-11-28</span>
+            <span>最后更新：2026-12-02</span>
+          </div>
+        </div>
+      </section>
+      <div class="container content-layout">
+        <article class="prose">
+          <div class="callout callout-info">
+            <div class="callout-title">快速结论</div>
+            <p style="margin:0;">Windows 用户优先推荐 Clash Verge Rev（内核支持 Mihomo/Clash.Meta，兼容 Trojan、VLESS 与 Hysteria 2）；只需复制机场面板的订阅链接，在「订阅」页导入并开启「系统代理」即可上网。</p>
+          </div>
+
+          <h2>详细配置步骤</h2>
+          
+          <h3>1. 获取官方客户端安装包</h3>
+          <p>前往 Clash Verge Rev 或 v2rayN 的 GitHub Releases 官方仓库下载 Windows x64 安装包（.exe），切勿从不明第三方下载站获取改包软件。</p>
+          <h3>2. 复制机场订阅链接</h3>
+          <p>登录已购买的机场用户面板，找到「一键导入 Clash」或「复制 Clash 订阅地址」，将完整的 https:// 订阅 URL 复制到剪贴板。</p>
+          <h3>3. 导入配置并更新节点</h3>
+          <p>打开 Clash Verge Rev，切换到左侧「订阅（Profiles）」页面，在输入框粘贴订阅链接并点击「导入」。导入成功后点击刷新图标，确认节点列表正常加载。</p>
+          <h3>4. 测速并选择合适节点</h3>
+          <p>进入「代理（Proxies）」页面，保持分流模式为「规则（Rule）」，点击测速按钮查看延迟，优先选择延迟较低的香港、日本或新加坡节点。</p>
+          <h3>5. 开启系统代理或 TUN 模式</h3>
+          <p>在「设置」中开启「系统代理（System Proxy）」。若游戏、终端 CLI 或部分桌面应用不走系统代理，可安装服务模式并开启「TUN 虚拟网卡模式」。</p>
+
+          <h2>常见问题与排错技巧</h2>
+          <ul>
+            <li>日常网页浏览建议使用「规则（Rule）」模式，这样国内网站直连不消耗机场流量，海外网站自动走代理。</li><li>若开启系统代理后网页仍打不开，请检查系统时间是否准确（时差超过 3 分钟会导致 Trojan/TLS 握手失败）。</li><li>退出软件前请确保关闭系统代理，或使用软件正常退出按钮，避免残留系统代理端口导致无法直连上网。</li>
+          </ul>
+
+          <h2>相关知识百科</h2>
+          <ul>
+            <li><a href="../../glossary/clash-rules-tun/index.html">Clash 分流规则与 TUN 模式详解</a></li><li><a href="../../guides/subscription-setup/index.html">订阅链接导入与分流基础教程</a></li>
+          </ul>
+        </article>
+        <aside class="sidebar">
+          <div class="sidebar-box">
+            <h3>其他平台教程</h3>
+            <ul class="sidebar-list">
+              <li><a href="../../guides/android/index.html">Android 客户端教程</a></li><li><a href="../../guides/ios/index.html">iOS 客户端教程</a></li><li><a href="../../guides/macos/index.html">macOS 客户端教程</a></li><li><a href="../../guides/subscription-setup/index.html">通用基础 客户端教程</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>新手相关推荐</h3>
+            <ul class="sidebar-list">
+              <li><a href="../../recommend/beginner/index.html">新手入门梯子推荐</a></li>
+              <li><a href="../../blog/how-to-choose-airport-2026/index.html">新手如何挑选靠谱机场</a></li>
+              <li><a href="../../compare/index.html">机场参数横向对比</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>vpncloud.blog</h3>
+          <p style="font-size:0.86rem;line-height:1.6;margin:0;color:#94a3b8;">专注中文机场推荐、VPN 节点资料整理、透明单价计算与多平台客户端配置教程。坚持客观核验与明确披露未核实信息。</p>
+        </div>
+        <div>
+          <h3>核心栏目</h3>
+          <ul>
+            <li><a href="../../index.html">网站首页</a></li>
+            <li><a href="../../recommend/index.html">机场推荐专题</a></li>
+            <li><a href="../../ranking/index.html">多维排行榜</a></li>
+            <li><a href="../../airport/index.html">机场资料库</a></li>
+            <li><a href="../../review/index.html">独立资料评测</a></li>
+            <li><a href="../../compare/index.html">机场横向对比</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>教程与百科</h3>
+          <ul>
+            <li><a href="../../guides/windows/index.html">Windows 教程</a></li>
+            <li><a href="../../guides/android/index.html">Android 教程</a></li>
+            <li><a href="../../guides/ios/index.html">iOS 教程</a></li>
+            <li><a href="../../guides/macos/index.html">macOS 教程</a></li>
+            <li><a href="../../glossary/index.html">知识百科词条</a></li>
+            <li><a href="../../blog/index.html">选购指南文章</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>站点规范与政策</h3>
+          <ul>
+            <li><a href="../../editorial-policy/index.html">编辑政策与核验标准</a></li>
+            <li><a href="../../about/index.html">关于我们</a></li>
+            <li><a href="../../contact/index.html">联系方式与纠错</a></li>
+            <li><a href="../../privacy-policy/index.html">隐私政策</a></li>
+            <li><a href="../../disclaimer/index.html">免责声明</a></li>
+            <li><a href="../../sitemap-index.xml">站点地图 (Sitemap)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 vpncloud.blog · 资料核验更新：2026-12-02</span>
+        <span>本站仅做公开技术资料整理与网络工具科普，不提供任何代理节点售卖服务。</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="search-modal" class="search-backdrop" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="search-dialog">
+      <div class="search-head">
+        <label id="search-modal-title" for="site-search-input" class="sr-only">搜索本站机场、评测、教程与百科</label>
+        <input id="site-search-input" type="search" placeholder="搜索机场名称、性价比排行、Clash 教程或术语（Esc 关闭）" autocomplete="off">
+        <button type="button" id="site-search-close" class="btn btn-secondary btn-sm">关闭</button>
+      </div>
+      <div id="site-search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="../../js/search-index.js"></script>
+  <script src="../../js/main.js"></script>
+  
+</body>
+</html>
