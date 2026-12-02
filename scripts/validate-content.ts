@@ -69,7 +69,7 @@ function main() {
     }
   }
 
-  if (airports.length < 5) errors.push(`[Insufficient Airport Profiles] ${airports.length} < 5`);
+  if (airports.length < 14) errors.push(`[Insufficient Airport Profiles] ${airports.length} < 14`);
   if (guides.length < 5) errors.push(`[Insufficient Guides] ${guides.length} < 5`);
   if (articles.length < 5) errors.push(`[Insufficient Articles] ${articles.length} < 5`);
   if (glossaryItems.length < 5) errors.push(`[Insufficient Glossary Items] ${glossaryItems.length} < 5`);

@@ -62,12 +62,12 @@ function buildHomePage() {
       return `
       <tr>
         <td><strong>#${idx + 1}</strong></td>
-        <td><a href="${toRel(base, `review/${a.slug}/index.html`)}"><strong>${esc(a.name)}</strong></a><br>${formatStatusBadge(a.testStatus)}</td>
+        <td><a href="${toRel(base, `review/${a.slug}/index.html`)}"><strong>${esc(a.name)}</strong></a><br>${formatStatusBadge(a.testStatus)}${a.couponCode ? ` <span class="badge badge-green">码:${esc(a.couponCode)}</span>` : ""}</td>
         <td>${a.startingPrice ? `¥${a.startingPrice} (${esc(a.startingCycleLabel)})` : "尚未核实"}</td>
         <td>${p ? esc(p.trafficLabel) : "尚未核实"}<br><small>${perGb !== null ? `约 ¥${perGb.toFixed(3)}/GB` : "尚未核实"}</small></td>
         <td>${esc(a.lineType)}</td>
         <td>${esc(a.suitableFor[0] || "尚未核实")}</td>
-        <td><a class="btn btn-secondary btn-sm" href="${toRel(base, `review/${a.slug}/index.html`)}">查看评测</a></td>
+        <td><a class="btn btn-primary btn-sm" href="${esc(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">直达</a> <a class="btn btn-secondary btn-sm" href="${toRel(base, `review/${a.slug}/index.html`)}">评测</a></td>
       </tr>`;
     })
     .join("");
@@ -237,12 +237,12 @@ function buildHomePage() {
         <div class="section-head">
           <div>
             <h2>精选机场推荐（基于统一资料库）</h2>
-            <p class="section-sub">所有价格、流量与注意事项均来自公开核对档案，未实测项已如实标明</p>
+            <p class="section-sub">展示代表性热门梯子（全部 14 家品牌见下方综合排行榜与机场资料库），未实测项已如实标明</p>
           </div>
-          <a class="btn btn-secondary btn-sm" href="${toRel(base, "recommend/index.html")}">全部推荐专题</a>
+          <a class="btn btn-secondary btn-sm" href="${toRel(base, "recommend/index.html")}">查看全部 14 家推荐与筛选</a>
         </div>
         <div class="grid grid-3">
-          ${airports.map((a) => renderAirportCard(a, base)).join("\n")}
+          ${airports.slice(0, 6).map((a) => renderAirportCard(a, base)).join("\n")}
         </div>
       </div>
     </section>
@@ -455,7 +455,7 @@ function buildRecommendPages() {
       h1: "低预算与按量计费机场推荐",
       desc: "整理 ¥15 左右起步的低预算月付及不限时按量计费机场参考方案，适合轻度查资料与防失联备用。",
       filter: (a) => a.categories.includes("budget"),
-      advice: "低预算用户选节点时，不要盲目追求“无限流量”或超低价包年。建议优先选择魔戒等按量不限时流量包，或红杏云等支持低门槛月付的中转服务，先小额试错。",
+      advice: "低预算用户选节点时，不要盲目追求“无限流量”或超低价包年。建议优先选择飞V（¥4.9 起月付或 ¥29/200GB 不限时）、微风网络 Breezenet（¥8 起 200GB）或飞猫云、萤火虫（Firefly）等低门槛入门方案，先小额试错。",
       rankingLink: "ranking/budget/index.html",
       rankingLabel: "查看低预算机场排行榜"
     },
@@ -852,7 +852,7 @@ function buildRankingPages() {
       title: "2026 VPN 机场综合排行榜：已核实品牌多维对比 | vpncloud.blog",
       h1: "2026 VPN 机场综合资料排行榜",
       description: "基于公开资料透明度、线路架构定位、协议兼容性与付费周期灵活性综合整理的 2026 VPN 机场参考榜单。",
-      quickConclusion: "目前暂无单一适合所有人的“第一名”：新手与均衡需求可优先考察飞鸟机场的 ¥15 月付专线入门；重视办公极稳可选 WgetCloud；低频或备用首选魔戒按量不限时；大流量公网中转看重性价比可看红杏云；需冷门国家原生节点可参考 TagSS。",
+      quickConclusion: "目前暂无单一适合所有人的“第一名”：超低门槛与不限时备用可看飞V（¥4.9 起）；追求月付大流量性价比可重点看微风网络 Breezenet（¥8/200GB）与飞猫云（¥16/350GB）；追求 IPLC/IEPL 专线稳定可考察无忧、隐形人、闪跃 FlashLeap、灵猫、暮光网络、跨界与浪网 WaveNet。",
       methodology: [
         "因本站尚未在本机网络环境下对全部商家进行连续 30 天实测，本榜单严格禁止使用虚构测速跑分参与评分。",
         "排序参考四个可核验维度：1）套餐与周期透明度；2）支持月付/按量试错的低风险度；3）主流开源客户端协议支持；4）明确公开的适用场景定位。",
@@ -935,7 +935,7 @@ function buildRankingPages() {
       title: "2026 性价比机场排行榜：按每 GB 成本客观计算 | vpncloud.blog",
       h1: "2026 性价比机场排行榜（每 GB 单价测算）",
       description: "自动按「每 GB 单价 = 套餐价格 ÷ (流量 ÷ 倍率)」计算，严格分离月付套餐、不限时按量包与季/年付套餐。",
-      quickConclusion: "在月付公网中转档位中，红杏云大流量月付每 GB 成本较低（低至约 ¥0.060/GB）；在不限时按量方案中，魔戒大容量按量包折合单价低至约 ¥0.083/GB；IPLC 专线中飞鸟机场月付保持约 ¥0.150/GB 的透明阶梯定价。",
+      quickConclusion: "在月付套餐中，微风网络 Breezenet 入门版（¥8/200GB，约 ¥0.040/GB）、进阶版（¥18/500GB，约 ¥0.036/GB）与飞猫云畅享月付（¥16/350GB，约 ¥0.046/GB）以及飞V轻量入门版（¥4.9/100GB，约 ¥0.049/GB）每 GB 成本较低；在不限时流量包中，飞V不限时海量版（¥29/200GB，¥0.145/GB）适合低频备用。",
       methodology: [
         "计算公式：每 GB 单价 = 套餐价格 ÷（标称流量 ÷ 节点基准倍率）。",
         "严格区分计费模型：月付套餐、按量不限时流量包、季付/年付套餐分表独立排序，绝不把按量包直接伪装为月付单价。",
@@ -978,7 +978,7 @@ function buildRankingPages() {
       title: "2026 低预算机场排行榜：月付入门与按量包对比 | vpncloud.blog",
       h1: "2026 低预算机场资料排行榜",
       description: "按首次购买最低门槛从低到高排序，对比 ¥15 起步的按量流量包与入门月付机场方案。",
-      quickConclusion: "首次试错成本最低的是魔戒按量包（约 ¥14.9 / 130GB 不限时）、红杏云轻量月付（约 ¥14.9 / 200GB）与飞鸟机场青铜月付（¥15 / 100GB IPLC 专线）。",
+      quickConclusion: "首次试错成本最低的是飞V轻量入门版（¥4.9 / 100GB 月付）、微风网络 Breezenet（¥8 / 200GB 月付），其次为飞猫云、萤火虫（Firefly）的 ¥16 月付标准档（及各自折算约 ¥7–¥8/月的年付方案）以及无忧的 ¥19 IPLC 专线入门。",
       methodology: [
         "排序核心指标为「首次购买最低实际支出口径（元）」。",
         "将月付 30 天有效与不限时按量点卡同时清晰标注周期类型，避免低门槛错觉。"
@@ -991,13 +991,28 @@ function buildRankingPages() {
   // 4) Stability Ranking
   {
     const base = getBasePrefix("ranking/stable/index.html");
-    const stableOrder = ["wgetcloud", "flyingbird", "tagss", "hongxingyun", "mojie"]
+    const stableOrder = [
+      "yinxingren",
+      "flashleap",
+      "lingmao",
+      "wavenet",
+      "kuajiecloud",
+      "muguang",
+      "wuyou",
+      "breezenet",
+      "laddercloud",
+      "feimaoyun",
+      "quanqiuyun",
+      "lingdongcloud",
+      "firefly",
+      "feiv"
+    ]
       .map((slug) => airports.find((a) => a.slug === slug)!)
       .filter(Boolean);
     const tableHtml = `
       <div class="table-wrap">
         <table>
-          <thead><tr><th>参考序位</th><th>品牌</th><th>线路与冗余特征</th><th>起步价</th><th>实测状态</th><th>评测</th></tr></thead>
+          <thead><tr><th>参考序位</th><th>品牌</th><th>线路与冗余特征</th><th>起步价</th><th>实测状态</th><th>操作</th></tr></thead>
           <tbody>
             ${stableOrder
               .map(
@@ -1008,7 +1023,7 @@ function buildRankingPages() {
               <td>${esc(a.lineType)}</td>
               <td>${a.startingPrice ? `¥${a.startingPrice} (${esc(a.startingCycleLabel)})` : "尚未核实"}</td>
               <td><span class="badge badge-warn">实测延迟尚未核实</span></td>
-              <td><a href="${toRel(base, `review/${a.slug}/index.html`)}">查看详情</a></td>
+              <td><a href="${esc(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">直达</a> · <a href="${toRel(base, `review/${a.slug}/index.html`)}">评测</a></td>
             </tr>`
               )
               .join("")}
@@ -1020,8 +1035,8 @@ function buildRankingPages() {
       slug: "stable",
       title: "2026 稳定性维度机场参考榜：专线架构与容灾机制 | vpncloud.blog",
       h1: "2026 稳定性维度机场参考排行榜",
-      description: "按专线架构（BGP 动态热备、IPLC/IEPL 专线 vs 公网中转）与运维定位整理，诚实披露未实测状态。",
-      quickConclusion: "从底层传输架构与产品定位看，WgetCloud（BGP+专线动态热备）、飞鸟机场（全 IPLC 专线）与 TagSS（IEPL 专线多国落地）更侧重长期稳定性；公网中转与低价按量机场在极端时期更建议互为备用。",
+      description: "按专线架构（IPLC/IEPL 纯专线、自研优化 vs 优化中转）与设备并发能力整理，诚实披露未实测状态。",
+      quickConclusion: "从底层传输架构与产品定位看，隐形人（IEPL 纯专线）、闪跃 FlashLeap（IPLC 纯专线）、灵猫（真实 IPLC）、浪网 WaveNet（自研优化）、跨界与暮光网络侧重纯专线或高稳线路；经济中转与飞V不限时方案适合互为备用。",
       methodology: [
         "本表依据各品牌公开披露的传输架构（专线/热备 vs 公网中转）进行排序参考。",
         "郑重声明：当前本站尚未完成三网晚高峰连续 30 天 Ping/丢包率实测，实际本地表现因运营商与城市差异较大，请先月付验证。"
@@ -1106,7 +1121,8 @@ function buildAirportPages() {
             <div class="card">
               <h3>基础参数表</h3>
               <ul class="spec-list">
-                <li><span>官网状态</span><span>${esc(a.officialUrl || "尚未核实")}</span></li>
+                <li><span>官网入口</span><span><a href="${esc(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">点击前往 ${esc(a.name)} 官网</a></span></li>
+                ${a.couponCode ? `<li><span>专属优惠码</span><span><code>${esc(a.couponCode)}</code></span></li>` : ""}
                 <li><span>线路类型</span><span>${esc(a.lineType)}</span></li>
                 <li><span>支持协议</span><span>${esc(a.protocols.join("、"))}</span></li>
                 <li><span>节点地区</span><span>${esc(a.regions.join("、"))}</span></li>
@@ -1125,7 +1141,8 @@ function buildAirportPages() {
                 ${a.sources.map((s) => `<li>${esc(s)}</li>`).join("")}
               </ul>
               <div class="card-foot">
-                <a class="btn btn-primary btn-sm" href="${toRel(base, `review/${a.slug}/index.html`)}">查看完整 17 项深度评测</a>
+                <a class="btn btn-primary btn-sm" href="${esc(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">直达官网注册</a>
+                <a class="btn btn-secondary btn-sm" href="${toRel(base, `review/${a.slug}/index.html`)}">完整 17 项深度评测</a>
                 <a class="btn btn-secondary btn-sm" href="${toRel(base, "compare/index.html")}">加入横向比较</a>
               </div>
             </div>
@@ -1204,8 +1221,8 @@ function buildReviewPages() {
     {
       relPath: "review/index.html",
       canonicalPath: "/review/",
-      title: "2026 独立机场评测中心：客观资料核验与优缺点分析 | vpncloud.blog",
-      description: "浏览 WgetCloud、飞鸟机场、TagSS、魔戒机场与红杏云的独立标准化资料评测，包含套餐计算、优缺点与避坑提示。",
+      title: "2026 独立机场评测中心：14 家机场客观资料与优缺点分析 | vpncloud.blog",
+      description: "浏览微风网络、暮光网络、飞猫云、无忧、灵猫、闪跃、萤火虫、跨界、隐形人、飞V、梯子云、浪网、灵动云与全球云的独立资料评测。",
       navActive: "review",
       breadcrumbs: [
         { label: "首页", target: "index.html" },
@@ -1248,8 +1265,12 @@ function buildReviewPages() {
       <div class="container content-layout">
         <article class="prose">
           <div class="callout callout-info">
-            <div class="callout-title">一句话结论</div>
-            <p style="margin:0;">${esc(a.description)} 起步参考价 ¥${a.startingPrice ?? "尚未核实"}（${esc(a.startingCycleLabel)}），适合：${esc(a.suitableFor[0] || "尚未核实")}。</p>
+            <div class="callout-title">一句话结论与直达入口</div>
+            <p style="margin:0 0 0.75rem;">${esc(a.description)} 起步参考价 ¥${a.startingPrice ?? "尚未核实"}（${esc(a.startingCycleLabel)}），适合：${esc(a.suitableFor[0] || "尚未核实")}。</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;">
+              <a class="btn btn-primary btn-sm" href="${esc(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">前往 ${esc(a.name)} 官网</a>
+              ${a.couponCode ? `<span class="badge badge-green">专属优惠码：${esc(a.couponCode)}</span>` : ""}
+            </div>
           </div>
 
           <h2 id="intro">1. 机场基本介绍</h2>
@@ -2141,7 +2162,17 @@ Sitemap: ${SITE_DOMAIN}/sitemap-index.xml
   fs.writeFileSync(path.join(ROOT, `${INDEXNOW_KEY}.txt`), `${INDEXNOW_KEY}\n`, "utf-8");
 }
 
+function cleanOldBrandFolders() {
+  for (const dir of ["airport", "review"]) {
+    const target = path.join(ROOT, dir);
+    if (fs.existsSync(target)) {
+      fs.rmSync(target, { recursive: true, force: true });
+    }
+  }
+}
+
 function main() {
+  cleanOldBrandFolders();
   buildHomePage();
   buildRecommendPages();
   buildRankingPages();

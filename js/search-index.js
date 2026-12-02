@@ -60,63 +60,126 @@ window.VPNCLOUD_SEARCH_INDEX = [
     "url": "ranking/overall/index.html",
     "category": "排行榜",
     "keywords": "2026 VPN 机场综合排行榜：已核实品牌多维对比 | vpncloud.blog 2026 VPN 机场综合资料排行榜",
-    "summary": "目前暂无单一适合所有人的“第一名”：新手与均衡需求可优先考察飞鸟机场的 ¥15 月付专线入门；重视办公极稳可选 WgetCloud；低频或备用首选魔戒按量不限时；大流量公网中转看重性价比可看红杏云；需冷门国家原生节点可参考 TagSS。"
+    "summary": "目前暂无单一适合所有人的“第一名”：超低门槛与不限时备用可看飞V（¥4.9 起）；追求月付大流量性价比可重点看微风网络 Breezenet（¥8/200GB）与飞猫云（¥16/350GB）；追求 IPLC/IEPL 专线稳定可考察无忧、隐形人、闪跃 FlashLeap、灵猫、暮光网络、跨界与浪网 WaveNet。"
   },
   {
     "title": "2026 性价比机场排行榜（每 GB 单价测算）",
     "url": "ranking/value/index.html",
     "category": "排行榜",
     "keywords": "2026 性价比机场排行榜：按每 GB 成本客观计算 | vpncloud.blog 2026 性价比机场排行榜（每 GB 单价测算）",
-    "summary": "在月付公网中转档位中，红杏云大流量月付每 GB 成本较低（低至约 ¥0.060/GB）；在不限时按量方案中，魔戒大容量按量包折合单价低至约 ¥0.083/GB；IPLC 专线中飞鸟机场月付保持约 ¥0.150/GB 的透明阶梯定价。"
+    "summary": "在月付套餐中，微风网络 Breezenet 入门版（¥8/200GB，约 ¥0.040/GB）、进阶版（¥18/500GB，约 ¥0.036/GB）与飞猫云畅享月付（¥16/350GB，约 ¥0.046/GB）以及飞V轻量入门版（¥4.9/100GB，约 ¥0.049/GB）每 GB 成本较低；在不限时流量包中，飞V不限时海量版（¥29/200GB，¥0.145/GB）适合低频备用。"
   },
   {
     "title": "2026 低预算机场资料排行榜",
     "url": "ranking/budget/index.html",
     "category": "排行榜",
     "keywords": "2026 低预算机场排行榜：月付入门与按量包对比 | vpncloud.blog 2026 低预算机场资料排行榜",
-    "summary": "首次试错成本最低的是魔戒按量包（约 ¥14.9 / 130GB 不限时）、红杏云轻量月付（约 ¥14.9 / 200GB）与飞鸟机场青铜月付（¥15 / 100GB IPLC 专线）。"
+    "summary": "首次试错成本最低的是飞V轻量入门版（¥4.9 / 100GB 月付）、微风网络 Breezenet（¥8 / 200GB 月付），其次为飞猫云、萤火虫（Firefly）的 ¥16 月付标准档（及各自折算约 ¥7–¥8/月的年付方案）以及无忧的 ¥19 IPLC 专线入门。"
   },
   {
     "title": "2026 稳定性维度机场参考排行榜",
     "url": "ranking/stable/index.html",
     "category": "排行榜",
     "keywords": "2026 稳定性维度机场参考榜：专线架构与容灾机制 | vpncloud.blog 2026 稳定性维度机场参考排行榜",
-    "summary": "从底层传输架构与产品定位看，WgetCloud（BGP+专线动态热备）、飞鸟机场（全 IPLC 专线）与 TagSS（IEPL 专线多国落地）更侧重长期稳定性；公网中转与低价按量机场在极端时期更建议互为备用。"
+    "summary": "从底层传输架构与产品定位看，隐形人（IEPL 纯专线）、闪跃 FlashLeap（IPLC 纯专线）、灵猫（真实 IPLC）、浪网 WaveNet（自研优化）、跨界与暮光网络侧重纯专线或高稳线路；经济中转与飞V不限时方案适合互为备用。"
   },
   {
-    "title": "飞鸟机场（FlyingBird） 独立资料评测",
-    "url": "review/flyingbird/index.html",
+    "title": "飞V 独立资料评测",
+    "url": "review/feiv/index.html",
     "category": "独立评测",
-    "keywords": "飞鸟机场（FlyingBird） flyingbird 评测 套餐 价格 IPLC 专线为主",
-    "summary": "主打全 IPLC 专线接入的中高端稳定型机场，提供月付至年付多周期套餐，适合兼顾日常通勤、流媒体与低延迟需求的用户。"
+    "keywords": "飞V feiv 评测 套餐 价格 优化中转线路 + 不限时流量包",
+    "summary": "主打 ¥4.9 超低起步门槛与罕见 200GB 不限时流量包的轻量级机场，支持 Trojan 协议，适合预算极低或需要长期备用节点的用户。"
   },
   {
-    "title": "WgetCloud（原 GaCloud） 独立资料评测",
-    "url": "review/wgetcloud/index.html",
+    "title": "微风网络 Breezenet 独立资料评测",
+    "url": "review/breezenet/index.html",
     "category": "独立评测",
-    "keywords": "WgetCloud（原 GaCloud） wgetcloud 评测 套餐 价格 BGP + 专线动态热备",
-    "summary": "定位高端稳定性与办公体验的 BGP / 专线机场，支持按运营商动态匹配最优入口，提供自主客户端与多档专线服务。"
+    "keywords": "微风网络 Breezenet breezenet 评测 套餐 价格 IEPL / IPLC 专线网络",
+    "summary": "提供 ¥8/月起 200GB 大流量与 IEPL/IPLC 专线架构的高性价比机场，全面支持 VLESS 协议与专属优惠码，兼顾入门价格与专线配置。"
   },
   {
-    "title": "魔戒机场（MoJie） 独立资料评测",
-    "url": "review/mojie/index.html",
+    "title": "飞猫云 独立资料评测",
+    "url": "review/feimaoyun/index.html",
     "category": "独立评测",
-    "keywords": "魔戒机场（MoJie） mojie 评测 套餐 价格 公网中转（无倍率参考）",
-    "summary": "知名按量付费（不限时）点卡式机场，买完后无到期时间限制、用完为止，是低频用户与主力机场之外的常见备用选择。"
+    "keywords": "飞猫云 feimaoyun 评测 套餐 价格 IEPL / IPLC + 优质中转",
+    "summary": "结合 IEPL/IPLC 专线与优质中转线路的高性价比机场，提供年付折算约 ¥7/月（150GB/月）与畅享月付 ¥16/月（350GB）双路线选择。"
   },
   {
-    "title": "红杏云 独立资料评测",
-    "url": "review/hongxingyun/index.html",
+    "title": "萤火虫（Firefly） 独立资料评测",
+    "url": "review/firefly/index.html",
     "category": "独立评测",
-    "keywords": "红杏云 hongxingyun 评测 套餐 价格 公网隧道 / 中转",
-    "summary": "主打高性价比公网隧道中转路线的包月与按量机场，主要采用 Trojan 与 Hysteria 2 协议，部分套餐附带 Emby 影视权益。"
+    "keywords": "萤火虫（Firefly） firefly 评测 套餐 价格 优质优化线路",
+    "summary": "定位轻中度经济实用的 VLESS 线路机场，标准月付 ¥16 起步（160GB/月），另有年付折算约 ¥8/月（60GB/月）轻量套餐。"
   },
   {
-    "title": "TagSS（TAG VPN） 独立资料评测",
-    "url": "review/tagss/index.html",
+    "title": "无忧 独立资料评测",
+    "url": "review/wuyou/index.html",
     "category": "独立评测",
-    "keywords": "TagSS（TAG VPN） tagss 评测 套餐 价格 IEPL 专线 + 多国落地节点",
-    "summary": "以覆盖 90–100+ 冷门国家与原生/家宽节点著称的老牌 IEPL 专线机场，面向跨境业务、流媒体及多地区 IP 需求用户。"
+    "keywords": "无忧 wuyou 评测 套餐 价格 IPLC 专线链路",
+    "summary": "主打真实 IPLC 专线链路的均衡型机场，¥19/月起步提供 100GB 流量，支持 Shadowsocks 与 V2Ray 多协议及优惠码 wuyou666。"
+  },
+  {
+    "title": "暮光网络 独立资料评测",
+    "url": "review/muguang/index.html",
+    "category": "独立评测",
+    "keywords": "暮光网络 muguang 评测 套餐 价格 专线节点网络架构",
+    "summary": "采用专线节点网络架构与 VLESS 协议的中高端机场，基础月付 ¥20 提供 120GB 流量，进阶月付 ¥38 提供 300GB 大配额。"
+  },
+  {
+    "title": "跨界 独立资料评测",
+    "url": "review/kuajiecloud/index.html",
+    "category": "独立评测",
+    "keywords": "跨界 kuajiecloud 评测 套餐 价格 全专线网络架构",
+    "summary": "采用全专线网络架构与轻量 Shadowsocks 协议的稳定向机场，基础版 ¥20/月起（120GB），旗舰版 ¥42/月享千兆端口与 320GB 流量。"
+  },
+  {
+    "title": "灵动云 独立资料评测",
+    "url": "review/lingdongcloud/index.html",
+    "category": "独立评测",
+    "keywords": "灵动云 lingdongcloud 评测 套餐 价格 优化节点加速",
+    "summary": "配置清晰透明的 Trojan 协议优化加速机场，提供 ¥20/月（100GB）均衡基础版与 ¥36/月（260GB）畅享月付版。"
+  },
+  {
+    "title": "全球云 独立资料评测",
+    "url": "review/quanqiuyun/index.html",
+    "category": "独立评测",
+    "keywords": "全球云 quanqiuyun 评测 套餐 价格 深度优化中转架构",
+    "summary": "采用深度优化中转架构与 VLESS/Trojan 双协议的均衡型机场，¥20/月起享 120GB 流量并支持专属优惠码 tt88。"
+  },
+  {
+    "title": "隐形人 独立资料评测",
+    "url": "review/yinxingren/index.html",
+    "category": "独立评测",
+    "keywords": "隐形人 yinxingren 评测 套餐 价格 IEPL 纯专线架构",
+    "summary": "高端 IEPL 纯专线架构机场，¥24/月起提供 144GB 流量并支持高达 8 台设备并发，主打无视晚高峰波动与 AI/流媒体原生双 ISP 落地。"
+  },
+  {
+    "title": "闪跃 FlashLeap 独立资料评测",
+    "url": "review/flashleap/index.html",
+    "category": "独立评测",
+    "keywords": "闪跃 FlashLeap flashleap 评测 套餐 价格 IPLC 纯专线骨干",
+    "summary": "定位电竞级低延迟的 IPLC 纯专线机场，¥24/月起提供 150GB 流量，支持专属优惠码 shanyue 与千兆级进阶方案。"
+  },
+  {
+    "title": "灵猫 独立资料评测",
+    "url": "review/lingmao/index.html",
+    "category": "独立评测",
+    "keywords": "灵猫 lingmao 评测 套餐 价格 真实 IPLC 专线网络",
+    "summary": "聚焦真实 IPLC 专线与原生 IP 解锁的中高端机场，基础 IPLC 专线版 ¥25/月（150GB），旗舰大流量版 ¥48/月（350GB/千兆带宽）。"
+  },
+  {
+    "title": "梯子云 LadderCloud 独立资料评测",
+    "url": "review/laddercloud/index.html",
+    "category": "独立评测",
+    "keywords": "梯子云 LadderCloud laddercloud 评测 套餐 价格 优化中转与专线结合",
+    "summary": "兼顾优化中转与高带宽专线的大流量机场，¥25/月起提供 125GB 流量，高阶方案最高支持 350GB–500GB 弹性重度配额。"
+  },
+  {
+    "title": "浪网 WaveNet 独立资料评测",
+    "url": "review/wavenet/index.html",
+    "category": "独立评测",
+    "keywords": "浪网 WaveNet wavenet 评测 套餐 价格 自研客户端优化线路",
+    "summary": "主打自研客户端优化线路与 VLESS 先进加密协议的进阶机场，起步 ¥30/月（150GB），旗舰版 ¥58/月支持 360GB 与 8 台设备。"
   },
   {
     "title": "VPN 机场横向比较工具",
@@ -193,7 +256,7 @@ window.VPNCLOUD_SEARCH_INDEX = [
     "url": "blog/monthly-vs-payg-plans/index.html",
     "category": "博客文章",
     "keywords": "包月套餐与按量不限时流量包怎么选更划算？ 省钱指南",
-    "summary": "如果你每月稳定消耗超过 80–100GB（常看 YouTube/Netflix 或下载大文件），选择月付/季付包月套餐每 GB 成本更低；如果每月仅浏览网页、查资料或用 AI 消耗 10–30GB，按量不限时流量包能避免“月底清零浪费”，实际花费反而更省。"
+    "summary": "如果你每月稳定消耗超过 80–100GB（常看 YouTube/Netflix 或下载大文件），选择月付/季付包月套餐每 GB 成本更低；如果每月仅浏览网页、查资料或用 AI 消耗 10–30GB，选择如飞V不限时海量版等按量不限时流量包能避免“月底清零浪费”，实际花费反而更省。"
   },
   {
     "title": "IEPL / IPLC 专线节点原理解析",

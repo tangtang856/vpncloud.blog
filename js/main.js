@@ -38,7 +38,7 @@
     }).slice(0, 12);
 
     if (!items.length) {
-      searchResults.innerHTML = '<p style="padding:1rem;color:#64748b;margin:0;">未找到匹配内容，可尝试搜索：机场推荐、性价比、Clash、WgetCloud、魔戒。</p>';
+      searchResults.innerHTML = '<p style="padding:1rem;color:#64748b;margin:0;">未找到匹配内容，可尝试搜索：机场推荐、性价比、Clash、微风网络、飞V、隐形人。</p>';
       return;
     }
 

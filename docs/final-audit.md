@@ -3,7 +3,7 @@
 - **站点域名**：`https://vpncloud.blog`
 - **GitHub 仓库**：`https://github.com/tangtang856/vpncloud.blog`
 - **核验日期**：`2026-12-02`
-- **页面总量**：`50` 个纯静态 HTML 页面（`49` 个可索引页面 + `1` 个 `404.html`）
+- **页面总量**：`68` 个纯静态 HTML 页面（`67` 个可索引页面 + `1` 个 `404.html`）
 
 ---
 
@@ -12,9 +12,9 @@
 | 检查项目 | 执行命令 / 脚本 | 结果 | 实测说明 |
 | :--- | :--- | :--- | :--- |
 | TypeScript 类型检查 | `npx tsc --noEmit` | **PASS** | 0 编译或类型错误 |
-| 机场与内容数据校验 | `npm run validate:content` (`scripts/validate-content.ts`) | **PASS** | 5 家机场档案、5 篇教程、5 篇指南、5 篇百科全部通过；`js/airports-data.js` 与 `src/data/airports.ts` 完全同步；无空白页 |
-| 相对路径与全站断链检查 | `npm run check:links` (`scripts/check-links.ts`) | **PASS** | 50 个 HTML 页面全部检查通过，0 个以 `/` 开头的根绝对路径，0 个失效内链/锚点，0 个孤岛页面（`file://` 双击可用） |
-| Bing SEO 与结构化数据审计 | `npm run audit:seo` (`scripts/audit-seo.ts`) | **PASS** | 50 个 HTML 页面无缺失/重复 Title、无缺失 Description、每页唯一 H1、Canonical 全部指向 `https://vpncloud.blog/`、`404.html` 为 `noindex` 且已从 Sitemap 排除、JSON-LD 全部合法 |
+| 机场与内容数据校验 | `npm run validate:content` (`scripts/validate-content.ts`) | **PASS** | 14 家机场档案、5 篇教程、5 篇指南、5 篇百科全部通过；`js/airports-data.js` 与 `src/data/airports.ts` 完全同步；无空白页 |
+| 相对路径与全站断链检查 | `npm run check:links` (`scripts/check-links.ts`) | **PASS** | 68 个 HTML 页面全部检查通过，0 个以 `/` 开头的根绝对路径，0 个失效内链/锚点，0 个孤岛页面（`file://` 双击可用） |
+| Bing SEO 与结构化数据审计 | `npm run audit:seo` (`scripts/audit-seo.ts`) | **PASS** | 68 个 HTML 页面无缺失/重复 Title、无缺失 Description、每页唯一 H1、Canonical 全部指向 `https://vpncloud.blog/`、`404.html` 为 `noindex` 且已从 Sitemap 排除、JSON-LD 全部合法 |
 | 生产构建（输出 `dist/`） | `npm run build` (`scripts/build.ts`) | **PASS** | 成功生成纯净静态产物至 `dist/` 并自动对 `dist/` 复测通过 |
 | IndexNow 本地密钥核验 | `npm run indexnow -- --check-key` | **PASS** | `a7f3c9d1e4b842f09c6a1d8e3f5b7024.txt` 本地校验通过 |
 

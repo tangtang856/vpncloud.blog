@@ -7,7 +7,7 @@
 
   var base = document.documentElement.getAttribute("data-base") || ".";
   var airports = window.VPNCLOUD_AIRPORTS;
-  var selected = ["wgetcloud", "flyingbird", "mojie"];
+  var selected = ["breezenet", "feiv", "yinxingren"];
 
   function rel(path) {
     return base === "." ? path : base + "/" + path;
@@ -32,7 +32,8 @@
     return String(str || "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
   function toggleSlug(slug) {
@@ -81,7 +82,7 @@
           return (
             "<th>" +
             '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">' +
-            '<span>' + esc(a.name) + "</span>" +
+            "<span>" + esc(a.name) + "</span>" +
             '<button type="button" class="btn btn-secondary btn-sm" data-remove="' + esc(a.slug) + '" aria-label="移除 ' + esc(a.name) + '">移除</button>' +
             "</div>" +
             "</th>"
@@ -99,7 +100,8 @@
         {
           label: "起步参考价",
           fn: function (a) {
-            return a.startingPrice ? "约 ¥" + a.startingPrice + " (" + esc(a.startingCycleLabel) + ")" : "尚未核实";
+            var coupon = a.couponCode ? "<br><span class=\"badge badge-green\">优惠码：" + esc(a.couponCode) + "</span>" : "";
+            return (a.startingPrice ? "约 ¥" + a.startingPrice + " (" + esc(a.startingCycleLabel) + ")" : "尚未核实") + coupon;
           }
         },
         {
@@ -163,11 +165,11 @@
           }
         },
         {
-          label: "详情与评测",
+          label: "直达官网 / 评测",
           fn: function (a) {
             return (
-              '<a class="btn btn-primary btn-sm" href="' + rel("review/" + a.slug + "/index.html") + '">阅读评测</a> ' +
-              '<a class="btn btn-secondary btn-sm" href="' + rel("airport/" + a.slug + "/index.html") + '">资料档案</a>'
+              '<a class="btn btn-primary btn-sm" href="' + esc(a.affiliateUrl) + '" target="_blank" rel="noopener noreferrer nofollow">直达官网</a> ' +
+              '<a class="btn btn-secondary btn-sm" href="' + rel("review/" + a.slug + "/index.html") + '">阅读评测</a>'
             );
           }
         }
@@ -223,7 +225,7 @@
     var resetBtn = document.getElementById("compare-reset");
     if (resetBtn) {
       resetBtn.addEventListener("click", function () {
-        selected = ["wgetcloud", "flyingbird", "mojie"];
+        selected = ["breezenet", "feiv", "yinxingren"];
         render();
       });
     }

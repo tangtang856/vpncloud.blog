@@ -327,7 +327,7 @@ export const articles: ArticleItem[] = [
         id: "dedicated",
         heading: "三、IPLC / IEPL 专线：稳定优先之选",
         paragraphs: [
-          "IPLC（国际私有租用线路）和 IEPL（国际以太网专线）属于运营商级别的跨境点对点传输通道，无需经过公网国际出口防火墙拥塞点，延迟更稳、抗高峰期抖动能力更强。代表品牌如 FlyingBird、TagSS、WgetCloud 的高阶专线套餐均侧重这一路线。"
+          "IPLC（国际私有租用线路）和 IEPL（国际以太网专线）属于运营商级别的跨境点对点传输通道，无需经过公网国际出口防火墙拥塞点，延迟更稳、抗高峰期抖动能力更强。代表品牌如隐形人、闪跃 FlashLeap、灵猫、微风网络 Breezenet 等专线方案均侧重这一路线。"
         ]
       }
     ],
@@ -392,12 +392,12 @@ export const articles: ArticleItem[] = [
     slug: "monthly-vs-payg-plans",
     title: "包月套餐与按量不限时流量包怎么选更划算？",
     h1: "包月套餐与按量不限时流量包对比选择",
-    description: "通过真实用量测算模型，帮你判断应该买月付清零套餐，还是购买魔戒等按量计费不限时流量包。",
+    description: "通过真实用量测算模型，帮你判断应该买月付清零套餐，还是购买飞V等按量计费不限时流量包。",
     category: "省钱指南",
     publishedAt: "2026-12-01",
     updatedAt: "2026-12-02",
     readTime: "4 分钟",
-    quickAnswer: "如果你每月稳定消耗超过 80–100GB（常看 YouTube/Netflix 或下载大文件），选择月付/季付包月套餐每 GB 成本更低；如果每月仅浏览网页、查资料或用 AI 消耗 10–30GB，按量不限时流量包能避免“月底清零浪费”，实际花费反而更省。",
+    quickAnswer: "如果你每月稳定消耗超过 80–100GB（常看 YouTube/Netflix 或下载大文件），选择月付/季付包月套餐每 GB 成本更低；如果每月仅浏览网页、查资料或用 AI 消耗 10–30GB，选择如飞V不限时海量版等按量不限时流量包能避免“月底清零浪费”，实际花费反而更省。",
     toc: [
       { id: "calc", label: "一、月付清零 vs 按量不限时的成本账" },
       { id: "scene", label: "二、两类套餐的典型适用人群" },
@@ -408,8 +408,8 @@ export const articles: ArticleItem[] = [
         id: "calc",
         heading: "一、月付清零 vs 按量不限时的成本账",
         paragraphs: [
-          "假设某按量包 ¥14.9 提供 130GB 永不过期流量（折合约 ¥0.115/GB）。若你每月只用 15GB 查阅文档与 ChatGPT，这笔 ¥14.9 可以持续使用约 8 个月，月均成本不到 ¥2。",
-          "反之，如果你每天观看 4K 视频每月消耗 300GB，月付 ¥29.9/500GB（折合约 ¥0.06/GB）明显比按量更划算，且包月大机场往往拥有更充裕的专线带宽冗余。"
+          "假设选择飞V不限时海量版（¥29 提供 200GB 永不过期流量，折合约 ¥0.145/GB）。若你每月只用 15GB 查阅文档与 ChatGPT，这笔 ¥29 可以持续使用约 13 个月，月均成本仅 ¥2 出头。",
+          "反之，如果你每天观看 4K 视频每月消耗 200GB 以上，微风网络 Breezenet 入门月付（¥8/200GB，折合约 ¥0.040/GB）或飞猫云畅享月付（¥16/350GB，折合约 ¥0.046/GB）明显比按量更划算。"
         ]
       },
       {
@@ -433,7 +433,7 @@ export const articles: ArticleItem[] = [
     sources: ["vpncloud.blog 价格测算模型"],
     relatedLinks: [
       { label: "2026 性价比机场排行榜", path: "ranking/value/index.html" },
-      { label: "魔戒机场（MoJie）独立资料评测", path: "review/mojie/index.html" }
+      { label: "飞V 独立资料评测", path: "review/feiv/index.html" }
     ]
   }
 ];

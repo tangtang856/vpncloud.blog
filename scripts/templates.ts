@@ -61,12 +61,16 @@ export function renderAirportCard(airport: Airport, base: string): string {
   const trafficText = firstPlan ? esc(firstPlan.trafficLabel) : "尚未核实";
   const perGb = firstPlan ? calcEffectivePerGb(firstPlan) : null;
   const perGbText = perGb !== null ? `约 ¥${perGb.toFixed(3)} / GB` : "尚未核实";
+  const couponBadge = airport.couponCode
+    ? `<span class="badge badge-green">优惠码：${esc(airport.couponCode)}</span>`
+    : "";
 
   return `
 <article class="card" data-tags="${esc(airport.categories.join(","))}">
   <div class="badge-row">
     ${formatStatusBadge(airport.testStatus)}
     <span class="badge">${esc(airport.lineType)}</span>
+    ${couponBadge}
   </div>
   <h3><a href="${toRel(base, `review/${airport.slug}/index.html`)}">${esc(airport.name)}</a></h3>
   <p>${esc(airport.description)}</p>
@@ -88,8 +92,9 @@ export function renderAirportCard(airport: Airport, base: string): string {
     </div>
   </div>
   <div class="card-foot">
-    <a class="btn btn-primary btn-sm" href="${toRel(base, `review/${airport.slug}/index.html`)}">查看深度评测</a>
-    <a class="btn btn-secondary btn-sm" href="${toRel(base, `airport/${airport.slug}/index.html`)}">资料档案</a>
+    <a class="btn btn-primary btn-sm" href="${esc(airport.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>
+    <a class="btn btn-secondary btn-sm" href="${toRel(base, `review/${airport.slug}/index.html`)}">深度评测</a>
+    <a class="btn btn-secondary btn-sm" href="${toRel(base, `airport/${airport.slug}/index.html`)}">资料卡</a>
   </div>
 </article>`.trim();
 }
