@@ -1249,6 +1249,137 @@ details.faq-item .faq-body { margin-top: 0.65rem; color: var(--text-secondary); 
 
 .copy-toast.is-visible { opacity: 1; }
 
+/* Sub-navigation Strip & Quick Pager (Prev / Next Article) */
+.subnav-strip {
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.83rem;
+}
+
+.subnav-strip-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  overflow-x: auto;
+  padding: 0.55rem 0;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+}
+
+.subnav-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.subnav-pill:hover,
+.subnav-pill.is-active {
+  background: var(--primary-soft);
+  border-color: #93c5fd;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.pager-nav {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+@media (min-width: 640px) {
+  .pager-nav { grid-template-columns: repeat(2, 1fr); }
+}
+
+.pager-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.95rem 1.1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.pager-card:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  text-decoration: none;
+}
+
+.pager-card--next { text-align: right; }
+.pager-label { font-size: 0.78rem; font-weight: 700; color: var(--primary); }
+.pager-title { font-size: 0.94rem; font-weight: 700; color: var(--text); line-height: 1.4; }
+.pager-meta { font-size: 0.76rem; color: var(--text-muted); }
+
+.pager-hub-link {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding-top: 0.25rem;
+}
+
+.prose a {
+  text-decoration: underline;
+  text-decoration-color: rgba(37, 99, 235, 0.35);
+  text-underline-offset: 3px;
+}
+
+.prose a:hover {
+  text-decoration-color: var(--primary);
+}
+
+.prose .btn,
+.prose .pager-card {
+  text-decoration: none;
+}
+
+.back-to-top {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 0.95rem;
+  border-radius: 999px;
+  background: var(--bg-ink);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-lg);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  background: var(--primary);
+  transform: translateY(-2px);
+}
+
+.copy-toast { bottom: 4.5rem; }
+
 /* Footer */
 .site-footer {
   background: var(--bg-ink);

@@ -12,8 +12,120 @@ import {
   PageMeta,
   renderAirportCard,
   renderPageShell,
+  renderPagerNav,
   toRel
 } from "./templates.ts";
+
+const CONTEXT_LINK_RULES: { pattern: RegExp; target: string }[] = [
+  { pattern: /微风网络\s*Breezenet|微风网络/g, target: "review/breezenet/index.html" },
+  { pattern: /暮光网络/g, target: "review/muguang/index.html" },
+  { pattern: /飞猫云/g, target: "review/feimaoyun/index.html" },
+  { pattern: /闪跃\s*FlashLeap|闪跃/g, target: "review/flashleap/index.html" },
+  { pattern: /萤火虫（Firefly）|萤火虫/g, target: "review/firefly/index.html" },
+  { pattern: /隐形人/g, target: "review/yinxingren/index.html" },
+  { pattern: /梯子云\s*LadderCloud|梯子云/g, target: "review/laddercloud/index.html" },
+  { pattern: /浪网\s*WaveNet|浪网/g, target: "review/wavenet/index.html" },
+  { pattern: /灵动云/g, target: "review/lingdongcloud/index.html" },
+  { pattern: /全球云/g, target: "review/quanqiuyun/index.html" },
+  { pattern: /飞V/g, target: "review/feiv/index.html" },
+  { pattern: /灵猫/g, target: "review/lingmao/index.html" },
+  { pattern: /跨界/g, target: "review/kuajiecloud/index.html" },
+  { pattern: /无忧/g, target: "review/wuyou/index.html" },
+  { pattern: /IEPL\/IPLC|IPLC\/IEPL/g, target: "glossary/iepl-iplc/index.html" },
+  { pattern: /流量倍率/g, target: "glossary/traffic-multiplier/index.html" },
+  { pattern: /原生\s*IP/g, target: "glossary/native-ip-unlock/index.html" },
+  { pattern: /TUN\s*模式|TUN\s*虚拟网卡/g, target: "glossary/clash-rules-tun/index.html" },
+  { pattern: /横向对比工具|横向比较工具/g, target: "compare/index.html" },
+  { pattern: /性价比排行榜/g, target: "ranking/value/index.html" }
+];
+
+function linkifyProseText(text: string, base: string, currentRelPath: string, usedTargets: Set<string>): string {
+  // Single-pass scan for first-mention contextual links (max 4 inline links per page, max 1 per target)
+  if (usedTargets.size >= 4) return esc(text);
+
+  interface MatchSpan { start: number; end: number; text: string; target: string }
+  const candidates: MatchSpan[] = [];
+  for (const rule of CONTEXT_LINK_RULES) {
+    if (rule.target === currentRelPath || usedTargets.has(rule.target)) continue;
+    rule.pattern.lastIndex = 0;
+    const m = rule.pattern.exec(text);
+    if (m) {
+      candidates.push({ start: m.index, end: m.index + m[0].length, text: m[0], target: rule.target });
+    }
+  }
+  if (!candidates.length) return esc(text);
+
+  candidates.sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
+  const chosen: MatchSpan[] = [];
+  let cursor = 0;
+  for (const c of candidates) {
+    if (usedTargets.size + chosen.length >= 4) break;
+    if (c.start < cursor || usedTargets.has(c.target)) continue;
+    chosen.push(c);
+    usedTargets.add(c.target);
+    cursor = c.end;
+  }
+
+  let out = "";
+  let pos = 0;
+  for (const c of chosen) {
+    out += esc(text.slice(pos, c.start));
+    out += `<a href="${toRel(base, c.target)}">${esc(c.text)}</a>`;
+    pos = c.end;
+  }
+  out += esc(text.slice(pos));
+  return out;
+}
+
+function getCategoryHubLinks(category: string): { label: string; path: string }[] {
+  if (category.includes("AI") || category.includes("生产力")) {
+    return [
+      { label: "AI 服务机场推荐专题", path: "recommend/ai/index.html" },
+      { label: "Clash 覆写固定 AI 节点教程", path: "guides/clash-custom-rules-override/index.html" },
+      { label: "原生 IP 与解锁词条", path: "glossary/native-ip-unlock/index.html" }
+    ];
+  }
+  if (category.includes("流媒体") || category.includes("电商") || category.includes("游戏")) {
+    return [
+      { label: "流媒体解锁机场推荐", path: "recommend/streaming/index.html" },
+      { label: "Apple TV 4K 流媒体教程", path: "guides/apple-tv-proxy-setup/index.html" },
+      { label: "原生 IP 与流媒体解锁", path: "glossary/native-ip-unlock/index.html" }
+    ];
+  }
+  if (category.includes("品牌对比")) {
+    return [
+      { label: "2–4 家机场横向比较工具", path: "compare/index.html" },
+      { label: "2026 综合资料排行榜", path: "ranking/overall/index.html" },
+      { label: "性价比排行榜（每 GB 计算）", path: "ranking/value/index.html" }
+    ];
+  }
+  if (category.includes("线路") || category.includes("地区") || category.includes("专线")) {
+    return [
+      { label: "高端 IEPL/IPLC 专线推荐", path: "recommend/premium/index.html" },
+      { label: "稳定性维度机场参考榜", path: "ranking/stable/index.html" },
+      { label: "IEPL / IPLC 专线原理解析", path: "glossary/iepl-iplc/index.html" }
+    ];
+  }
+  if (category.includes("协议") || category.includes("客户端") || category.includes("规则")) {
+    return [
+      { label: "Trojan / VLESS / SS 协议对比", path: "glossary/trojan-vless-ss/index.html" },
+      { label: "Clash 分流规则与 TUN 模式", path: "glossary/clash-rules-tun/index.html" },
+      { label: "全平台 30 篇教程中心", path: "guides/index.html" }
+    ];
+  }
+  if (category.includes("故障") || category.includes("性能") || category.includes("安全") || category.includes("技巧")) {
+    return [
+      { label: "订阅链接导入与排查教程", path: "guides/subscription-setup/index.html" },
+      { label: "DNS 泄露检测与修复教程", path: "guides/dns-leak-check-fix/index.html" },
+      { label: "编辑政策与核验标准", path: "editorial-policy/index.html" }
+    ];
+  }
+  return [
+    { label: "新手入门梯子推荐", path: "recommend/beginner/index.html" },
+    { label: "2026 性价比机场排行榜", path: "ranking/value/index.html" },
+    { label: "2026 低预算机场排行榜", path: "ranking/budget/index.html" }
+  ];
+}
 
 const ROOT = process.cwd();
 export const INDEXNOW_KEY = "a7f3c9d1e4b842f09c6a1d8e3f5b7024";
@@ -667,6 +779,14 @@ function buildRecommendPages() {
       </section>
       <section class="section">
         <div class="container">
+          <div class="filter-bar" style="margin-bottom:1rem;">
+            ${topics
+              .map(
+                (x) =>
+                  `<a class="filter-btn${x.slug === t.slug ? " is-active" : ""}" href="${toRel(base, `recommend/${x.slug}/index.html`)}">${esc(x.h1.replace(/推荐|指南/g, ""))}</a>`
+              )
+              .join("")}
+          </div>
           <div class="callout callout-info">
             <div class="callout-title">编辑选购提示</div>
             <p style="margin:0;">${esc(t.advice)}</p>
@@ -810,6 +930,14 @@ function buildRankingPages() {
       </section>
       <section class="section">
         <div class="container">
+          <div class="filter-bar" style="margin-bottom:1rem;">
+            ${boards
+              .map(
+                (b) =>
+                  `<a class="filter-btn${b.slug === opts.slug ? " is-active" : ""}" href="${toRel(base, `ranking/${b.slug}/index.html`)}">${esc(b.name)}</a>`
+              )
+              .join("")}
+          </div>
           <div class="callout callout-info">
             <div class="callout-title">快速结论</div>
             <p style="margin:0;">${esc(opts.quickConclusion)}</p>
@@ -1274,7 +1402,10 @@ function buildAirportPages() {
     hubBody
   );
 
-  for (const a of airports) {
+  for (let i = 0; i < airports.length; i++) {
+    const a = airports[i];
+    const prevA = airports[(i - 1 + airports.length) % airports.length];
+    const nextA = airports[(i + 1) % airports.length];
     const relPath = `airport/${a.slug}/index.html`;
     const base = getBasePrefix(relPath);
     const tdk = buildBrandTdk(a);
@@ -1330,6 +1461,19 @@ function buildAirportPages() {
 
           <h2 style="margin-top:2rem;">晚高峰节点测速与机房延迟参考表</h2>
           ${renderBrandBenchmarkBlock(a)}
+
+          ${renderPagerNav({
+            prevLabel: "上一家机场档案",
+            prevTitle: prevA.name,
+            prevMeta: `¥${prevA.startingPrice} · ${prevA.lineType}`,
+            prevHref: toRel(base, `airport/${prevA.slug}/index.html`),
+            nextLabel: "下一家机场档案",
+            nextTitle: nextA.name,
+            nextMeta: `¥${nextA.startingPrice} · ${nextA.lineType}`,
+            nextHref: toRel(base, `airport/${nextA.slug}/index.html`),
+            hubLabel: `返回全部 ${airports.length} 家机场资料库`,
+            hubHref: toRel(base, "airport/index.html")
+          })}
         </div>
       </section>
     `;
@@ -1416,7 +1560,10 @@ function buildReviewPages() {
     hubBody
   );
 
-  for (const a of airports) {
+  for (let i = 0; i < airports.length; i++) {
+    const a = airports[i];
+    const prevA = airports[(i - 1 + airports.length) % airports.length];
+    const nextA = airports[(i + 1) % airports.length];
     const relPath = `review/${a.slug}/index.html`;
     const base = getBasePrefix(relPath);
     const others = airports.filter((x) => x.slug !== a.slug).slice(0, 4);
@@ -1523,6 +1670,19 @@ function buildReviewPages() {
             <li>参考测速基准：jiediantuijian.shop（2026-11-26 晚高峰采样归档）</li>
             <li><strong>最后核验日期：</strong>${esc(a.lastVerified || LAST_UPDATED)}</li>
           </ul>
+
+          ${renderPagerNav({
+            prevLabel: "上一家深度评测",
+            prevTitle: `${prevA.name} 独立评测`,
+            prevMeta: `¥${prevA.startingPrice} · ${prevA.lineType}`,
+            prevHref: toRel(base, `review/${prevA.slug}/index.html`),
+            nextLabel: "下一家深度评测",
+            nextTitle: `${nextA.name} 独立评测`,
+            nextMeta: `¥${nextA.startingPrice} · ${nextA.lineType}`,
+            nextHref: toRel(base, `review/${nextA.slug}/index.html`),
+            hubLabel: `查看全部 ${airports.length} 家机场评测中心`,
+            hubHref: toRel(base, "review/index.html")
+          })}
         </article>
 
         <aside class="sidebar">
@@ -1724,12 +1884,16 @@ function buildGuidesPages() {
     hubBody
   );
 
-  for (const g of guides) {
+  for (let i = 0; i < guides.length; i++) {
+    const g = guides[i];
+    const prevG = guides[(i - 1 + guides.length) % guides.length];
+    const nextG = guides[(i + 1) % guides.length];
     const relPath = `guides/${g.slug}/index.html`;
     const base = getBasePrefix(relPath);
     const sameOs = guides.filter((x) => x.slug !== g.slug && x.osName === g.osName);
     const otherOs = guides.filter((x) => x.slug !== g.slug && x.osName !== g.osName);
     const otherGuides = [...sameOs, ...otherOs].slice(0, 6);
+    const usedTargets = new Set<string>();
 
     const body = `
       <section class="page-header">
@@ -1754,19 +1918,32 @@ function buildGuidesPages() {
             .map(
               (s) => `
           <h3>${esc(s.title)}</h3>
-          <p>${esc(s.detail)}</p>`
+          <p>${linkifyProseText(s.detail, base, relPath, usedTargets)}</p>`
             )
             .join("")}
 
           <h2>常见问题与排错技巧</h2>
           <ul>
-            ${g.tips.map((t) => `<li>${esc(t)}</li>`).join("")}
+            ${g.tips.map((t) => `<li>${linkifyProseText(t, base, relPath, usedTargets)}</li>`).join("")}
           </ul>
 
           <h2>相关知识百科</h2>
           <ul>
             ${g.relatedGlossary.map((r) => `<li><a href="${toRel(base, r.path)}">${esc(r.label)}</a></li>`).join("")}
           </ul>
+
+          ${renderPagerNav({
+            prevLabel: "上一篇教程",
+            prevTitle: prevG.h1,
+            prevMeta: `${prevG.osName} · ${prevG.clients[0] || ""}`,
+            prevHref: toRel(base, `guides/${prevG.slug}/index.html`),
+            nextLabel: "下一篇教程",
+            nextTitle: nextG.h1,
+            nextMeta: `${nextG.osName} · ${nextG.clients[0] || ""}`,
+            nextHref: toRel(base, `guides/${nextG.slug}/index.html`),
+            hubLabel: `返回全部 ${guides.length} 篇客户端教程目录`,
+            hubHref: toRel(base, "guides/index.html")
+          })}
         </article>
         <aside class="sidebar">
           <div class="sidebar-box">
@@ -1898,12 +2075,17 @@ function buildBlogPages() {
     hubBody
   );
 
-  for (const ar of articles) {
+  for (let i = 0; i < articles.length; i++) {
+    const ar = articles[i];
+    const prevAr = articles[(i - 1 + articles.length) % articles.length];
+    const nextAr = articles[(i + 1) % articles.length];
     const relPath = `blog/${ar.slug}/index.html`;
     const base = getBasePrefix(relPath);
     const sameCategory = articles.filter((x) => x.slug !== ar.slug && x.category === ar.category);
     const fallbackOthers = articles.filter((x) => x.slug !== ar.slug && x.category !== ar.category);
     const otherArticles = [...sameCategory, ...fallbackOthers].slice(0, 6);
+    const categoryHubLinks = getCategoryHubLinks(ar.category);
+    const usedTargets = new Set<string>(ar.relatedLinks.map((rl) => rl.path));
 
     const body = `
       <section class="page-header">
@@ -1928,8 +2110,8 @@ function buildBlogPages() {
             .map(
               (s) => `
           <h2 id="${esc(s.id)}">${esc(s.heading)}</h2>
-          ${s.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}
-          ${s.bullets ? `<ul>${s.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}`
+          ${s.paragraphs.map((p) => `<p>${linkifyProseText(p, base, relPath, usedTargets)}</p>`).join("")}
+          ${s.bullets ? `<ul>${s.bullets.map((b) => `<li>${linkifyProseText(b, base, relPath, usedTargets)}</li>`).join("")}</ul>` : ""}`
             )
             .join("")}
 
@@ -1955,6 +2137,19 @@ function buildBlogPages() {
             ${ar.sources.map((s) => `<li>${esc(s)}</li>`).join("")}
             ${ar.relatedLinks.map((rl) => `<li><a href="${toRel(base, rl.path)}">${esc(rl.label)}</a></li>`).join("")}
           </ul>
+
+          ${renderPagerNav({
+            prevLabel: "上一篇文章",
+            prevTitle: prevAr.h1,
+            prevMeta: `${prevAr.category} · ${prevAr.readTime}`,
+            prevHref: toRel(base, `blog/${prevAr.slug}/index.html`),
+            nextLabel: "下一篇文章",
+            nextTitle: nextAr.h1,
+            nextMeta: `${nextAr.category} · ${nextAr.readTime}`,
+            nextHref: toRel(base, `blog/${nextAr.slug}/index.html`),
+            hubLabel: `返回全部 ${articles.length} 篇文章目录（第 ${i + 1} / ${articles.length} 篇）`,
+            hubHref: toRel(base, "blog/index.html")
+          })}
         </article>
         <aside class="sidebar">
           <div class="sidebar-box">
@@ -1964,7 +2159,13 @@ function buildBlogPages() {
             </ul>
           </div>
           <div class="sidebar-box">
-            <h3>更多相关文章</h3>
+            <h3>所属专题与推荐工具</h3>
+            <ul class="sidebar-list">
+              ${categoryHubLinks.map((cl) => `<li><a href="${toRel(base, cl.path)}">${esc(cl.label)}</a></li>`).join("")}
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>同主题相关文章</h3>
             <ul class="sidebar-list">
               ${otherArticles.map((oa) => `<li><a href="${toRel(base, `blog/${oa.slug}/index.html`)}">${esc(oa.h1)}</a></li>`).join("")}
             </ul>
@@ -2071,7 +2272,10 @@ function buildGlossaryPages() {
     hubBody
   );
 
-  for (const gl of glossaryItems) {
+  for (let i = 0; i < glossaryItems.length; i++) {
+    const gl = glossaryItems[i];
+    const prevGl = glossaryItems[(i - 1 + glossaryItems.length) % glossaryItems.length];
+    const nextGl = glossaryItems[(i + 1) % glossaryItems.length];
     const relPath = `glossary/${gl.slug}/index.html`;
     const base = getBasePrefix(relPath);
     const others = glossaryItems.filter((x) => x.slug !== gl.slug);
@@ -2095,6 +2299,17 @@ function buildGlossaryPages() {
           <ul>
             ${gl.relatedGuides.map((r) => `<li><a href="${toRel(base, r.path)}">${esc(r.label)}</a></li>`).join("")}
           </ul>
+
+          ${renderPagerNav({
+            prevLabel: "上一百科词条",
+            prevTitle: prevGl.term,
+            prevHref: toRel(base, `glossary/${prevGl.slug}/index.html`),
+            nextLabel: "下一百科词条",
+            nextTitle: nextGl.term,
+            nextHref: toRel(base, `glossary/${nextGl.slug}/index.html`),
+            hubLabel: "返回知识百科首页",
+            hubHref: toRel(base, "glossary/index.html")
+          })}
         </article>
         <aside class="sidebar">
           <div class="sidebar-box">

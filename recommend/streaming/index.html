@@ -56,6 +56,12 @@
     </nav>
   </header>
 
+  <nav class="subnav-strip" aria-label="快捷导航">
+    <div class="container subnav-strip-inner">
+      <a class="subnav-pill" href="../../ranking/overall/index.html">综合榜</a><a class="subnav-pill" href="../../ranking/value/index.html">性价比榜</a><a class="subnav-pill" href="../../ranking/budget/index.html">低预算榜</a><a class="subnav-pill" href="../../ranking/stable/index.html">稳定性榜</a><a class="subnav-pill" href="../../recommend/ai/index.html">AI 机场推荐</a><a class="subnav-pill is-active" href="../../recommend/streaming/index.html">流媒体推荐</a><a class="subnav-pill" href="../../recommend/beginner/index.html">新手入门</a><a class="subnav-pill" href="../../compare/index.html">横向对比</a><a class="subnav-pill" href="../../review/index.html">14 家评测</a><a class="subnav-pill" href="../../guides/index.html">30 篇教程</a><a class="subnav-pill" href="../../blog/index.html">100 篇文章</a><a class="subnav-pill" href="../../glossary/index.html">知识百科</a>
+    </div>
+  </nav>
+
   <nav class="breadcrumb" aria-label="面包屑导航"><div class="container"><ol><li><a href="../../index.html">首页</a></li><li><a href="../../recommend/index.html">机场推荐</a></li><li aria-current="page">流媒体解锁机场节点推荐</li></ol></div></nav>
 
   <main>
@@ -68,6 +74,9 @@
       </section>
       <section class="section">
         <div class="container">
+          <div class="filter-bar" style="margin-bottom:1rem;">
+            <a class="filter-btn" href="../../recommend/budget/index.html">低预算与按量计费机场</a><a class="filter-btn" href="../../recommend/premium/index.html">高端 IEPL/IPLC 专线机场</a><a class="filter-btn" href="../../recommend/beginner/index.html">2026 新手入门梯子</a><a class="filter-btn" href="../../recommend/stable/index.html">稳定性优先机场</a><a class="filter-btn" href="../../recommend/ai/index.html">AI 服务（ChatGPT / Claude）适用机场</a><a class="filter-btn is-active" href="../../recommend/streaming/index.html">流媒体解锁机场节点</a>
+          </div>
           <div class="callout callout-info">
             <div class="callout-title">编辑选购提示</div>
             <p style="margin:0;">高码率 4K 流媒体消耗流量较快，建议核对清楚套餐总流量与节点是否存在高倍率扣除，避免月底提前耗尽。</p>
@@ -432,6 +441,7 @@
     </div>
   </div>
 
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="返回页面顶部">↑ 顶部</button>
   <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
   <script src="../../js/search-index.js"></script>
   <script src="../../js/main.js"></script>

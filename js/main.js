@@ -166,6 +166,22 @@
     }
   });
 
+  // Back-to-Top Floating Button
+  var topBtn = document.getElementById("back-to-top");
+  if (topBtn) {
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (window.scrollY > 360) topBtn.classList.add("is-visible");
+        else topBtn.classList.remove("is-visible");
+      },
+      { passive: true }
+    );
+    topBtn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")

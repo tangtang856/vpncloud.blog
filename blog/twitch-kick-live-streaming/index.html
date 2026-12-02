@@ -56,6 +56,12 @@
     </nav>
   </header>
 
+  <nav class="subnav-strip" aria-label="快捷导航">
+    <div class="container subnav-strip-inner">
+      <a class="subnav-pill" href="../../ranking/overall/index.html">综合榜</a><a class="subnav-pill" href="../../ranking/value/index.html">性价比榜</a><a class="subnav-pill" href="../../ranking/budget/index.html">低预算榜</a><a class="subnav-pill" href="../../ranking/stable/index.html">稳定性榜</a><a class="subnav-pill" href="../../recommend/ai/index.html">AI 机场推荐</a><a class="subnav-pill" href="../../recommend/streaming/index.html">流媒体推荐</a><a class="subnav-pill" href="../../recommend/beginner/index.html">新手入门</a><a class="subnav-pill" href="../../compare/index.html">横向对比</a><a class="subnav-pill" href="../../review/index.html">14 家评测</a><a class="subnav-pill" href="../../guides/index.html">30 篇教程</a><a class="subnav-pill" href="../../blog/index.html">100 篇文章</a><a class="subnav-pill" href="../../glossary/index.html">知识百科</a>
+    </div>
+  </nav>
+
   <nav class="breadcrumb" aria-label="面包屑导航"><div class="container"><ol><li><a href="../../index.html">首页</a></li><li><a href="../../blog/index.html">博客文章</a></li><li aria-current="page">观看 Twitch / Kick 高清直播卡顿的线路优化指南</li></ol></div></nav>
 
   <main>
@@ -83,7 +89,7 @@
           <p>YouTube 点播可以预先缓存未来 30–60 秒的视频块，哪怕途中抖动 2 秒也不影响观看；而实时直播几乎没有预缓存空间，只要节点晚高峰出现瞬间丢包，画面就会立即转圈。</p>
           
           <h2 id="s2">二、播放器与客户端调优</h2>
-          <p>点击 Twitch 视频右下角齿轮 → 高级 → 关闭「低延迟」，让播放器多缓存 3–5 秒容错；同时在机场客户端选择 IPLC/IEPL 专线节点而非高丢包的低价直连节点。</p>
+          <p>点击 Twitch 视频右下角齿轮 → 高级 → 关闭「低延迟」，让播放器多缓存 3–5 秒容错；同时在机场客户端选择 <a href="../../glossary/iepl-iplc/index.html">IPLC/IEPL</a> 专线节点而非高丢包的低价直连节点。</p>
           
           <h2 id="s3">三、聊天室弹幕 WebSocket 断连问题</h2>
           <p>如果画面流畅但右侧聊天室一直显示 Reconnecting，检查是否节点频繁切换或本地启用了冲突的浏览器广告过滤插件。</p>
@@ -103,6 +109,22 @@
             <li>vpncloud.blog 网络技术与流媒体公开资料整理（2026-12）</li>
             <li><a href="../../ranking/stable/index.html">稳定性维度机场参考榜</a></li><li><a href="../../blog/high-traffic-300gb-plans-compare/index.html">300GB–500GB 大流量机场对比</a></li>
           </ul>
+
+          <nav class="pager-nav" aria-label="上一篇与下一篇导航">
+  <a class="pager-card" href="../../blog/spotify-apple-music-region/index.html">
+    <span class="pager-label">← 上一篇文章</span>
+    <span class="pager-title">Spotify 与海外区 Apple Music 代理与分流策略</span>
+    <span class="pager-meta">流媒体指南 · 5 分钟</span>
+  </a>
+  <a class="pager-card pager-card--next" href="../../blog/telegram-proxy-socks5-mtproto/index.html">
+    <span class="pager-label">下一篇文章 →</span>
+    <span class="pager-title">Telegram 加载图片视频缓慢的代理优化技巧</span>
+    <span class="pager-meta">实用技巧 · 5 分钟</span>
+  </a>
+  <div class="pager-hub-link">
+    <a href="../../blog/index.html">返回全部 100 篇文章目录（第 50 / 100 篇）</a>
+  </div>
+</nav>
         </article>
         <aside class="sidebar">
           <div class="sidebar-box">
@@ -112,7 +134,13 @@
             </ul>
           </div>
           <div class="sidebar-box">
-            <h3>更多相关文章</h3>
+            <h3>所属专题与推荐工具</h3>
+            <ul class="sidebar-list">
+              <li><a href="../../recommend/streaming/index.html">流媒体解锁机场推荐</a></li><li><a href="../../guides/apple-tv-proxy-setup/index.html">Apple TV 4K 流媒体教程</a></li><li><a href="../../glossary/native-ip-unlock/index.html">原生 IP 与流媒体解锁</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>同主题相关文章</h3>
             <ul class="sidebar-list">
               <li><a href="../../blog/netflix-4k-bandwidth-traffic-calc/index.html">观看 Netflix 与 YouTube 4K 的机场流量消耗测算</a></li><li><a href="../../blog/netflix-self-vs-non-self-drama/index.html">Netflix 自制剧 vs 非自制剧解锁差异原理解析</a></li><li><a href="../../blog/disney-plus-hbo-region-guide/index.html">Disney+、Max（HBO）与 Hulu 节点地区选型指南</a></li><li><a href="../../blog/youtube-premium-4k-buffering/index.html">YouTube 看 4K 视频总是转圈缓冲的 4 个排查原因</a></li><li><a href="../../blog/bilibili-hk-tw-unlock-guide/index.html">Bilibili 港澳台限定与动画疯解锁设置教程</a></li><li><a href="../../blog/spotify-apple-music-region/index.html">Spotify 与海外区 Apple Music 代理与分流策略</a></li>
             </ul>
@@ -181,6 +209,7 @@
     </div>
   </div>
 
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="返回页面顶部">↑ 顶部</button>
   <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
   <script src="../../js/search-index.js"></script>
   <script src="../../js/main.js"></script>

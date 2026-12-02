@@ -199,6 +199,30 @@ export function renderPageShell(meta: PageMeta, bodyHtml: string): string {
     </nav>
   </header>
 
+  <nav class="subnav-strip" aria-label="快捷导航">
+    <div class="container subnav-strip-inner">
+      ${[
+        { label: "综合榜", target: "ranking/overall/index.html" },
+        { label: "性价比榜", target: "ranking/value/index.html" },
+        { label: "低预算榜", target: "ranking/budget/index.html" },
+        { label: "稳定性榜", target: "ranking/stable/index.html" },
+        { label: "AI 机场推荐", target: "recommend/ai/index.html" },
+        { label: "流媒体推荐", target: "recommend/streaming/index.html" },
+        { label: "新手入门", target: "recommend/beginner/index.html" },
+        { label: "横向对比", target: "compare/index.html" },
+        { label: "14 家评测", target: "review/index.html" },
+        { label: "30 篇教程", target: "guides/index.html" },
+        { label: "100 篇文章", target: "blog/index.html" },
+        { label: "知识百科", target: "glossary/index.html" }
+      ]
+        .map((it) => {
+          const active = meta.relPath === it.target ? " is-active" : "";
+          return `<a class="subnav-pill${active}" href="${toRel(base, it.target)}">${esc(it.label)}</a>`;
+        })
+        .join("")}
+    </div>
+  </nav>
+
   ${breadcrumbHtml}
 
   <main>
@@ -264,6 +288,7 @@ export function renderPageShell(meta: PageMeta, bodyHtml: string): string {
     </div>
   </div>
 
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="返回页面顶部">↑ 顶部</button>
   <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
   <script src="${toRel(base, "js/search-index.js")}"></script>
   <script src="${toRel(base, "js/main.js")}"></script>
@@ -271,6 +296,36 @@ export function renderPageShell(meta: PageMeta, bodyHtml: string): string {
 </body>
 </html>
 `;
+}
+
+export function renderPagerNav(opts: {
+  prevLabel: string;
+  prevTitle: string;
+  prevMeta?: string;
+  prevHref: string;
+  nextLabel: string;
+  nextTitle: string;
+  nextMeta?: string;
+  nextHref: string;
+  hubLabel: string;
+  hubHref: string;
+}): string {
+  return `
+<nav class="pager-nav" aria-label="上一篇与下一篇导航">
+  <a class="pager-card" href="${esc(opts.prevHref)}">
+    <span class="pager-label">← ${esc(opts.prevLabel)}</span>
+    <span class="pager-title">${esc(opts.prevTitle)}</span>
+    ${opts.prevMeta ? `<span class="pager-meta">${esc(opts.prevMeta)}</span>` : ""}
+  </a>
+  <a class="pager-card pager-card--next" href="${esc(opts.nextHref)}">
+    <span class="pager-label">${esc(opts.nextLabel)} →</span>
+    <span class="pager-title">${esc(opts.nextTitle)}</span>
+    ${opts.nextMeta ? `<span class="pager-meta">${esc(opts.nextMeta)}</span>` : ""}
+  </a>
+  <div class="pager-hub-link">
+    <a href="${esc(opts.hubHref)}">${esc(opts.hubLabel)}</a>
+  </div>
+</nav>`.trim();
 }
 
 export function breadcrumbSchema(items: { name: string; url?: string }[]): Record<string, unknown> {

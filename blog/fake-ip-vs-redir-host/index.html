@@ -56,6 +56,12 @@
     </nav>
   </header>
 
+  <nav class="subnav-strip" aria-label="快捷导航">
+    <div class="container subnav-strip-inner">
+      <a class="subnav-pill" href="../../ranking/overall/index.html">综合榜</a><a class="subnav-pill" href="../../ranking/value/index.html">性价比榜</a><a class="subnav-pill" href="../../ranking/budget/index.html">低预算榜</a><a class="subnav-pill" href="../../ranking/stable/index.html">稳定性榜</a><a class="subnav-pill" href="../../recommend/ai/index.html">AI 机场推荐</a><a class="subnav-pill" href="../../recommend/streaming/index.html">流媒体推荐</a><a class="subnav-pill" href="../../recommend/beginner/index.html">新手入门</a><a class="subnav-pill" href="../../compare/index.html">横向对比</a><a class="subnav-pill" href="../../review/index.html">14 家评测</a><a class="subnav-pill" href="../../guides/index.html">30 篇教程</a><a class="subnav-pill" href="../../blog/index.html">100 篇文章</a><a class="subnav-pill" href="../../glossary/index.html">知识百科</a>
+    </div>
+  </nav>
+
   <nav class="breadcrumb" aria-label="面包屑导航"><div class="container"><ol><li><a href="../../index.html">首页</a></li><li><a href="../../blog/index.html">博客文章</a></li><li aria-current="page">Fake-IP 与 Redir-Host 两种 DNS 运行模式深度对比</li></ol></div></nav>
 
   <main>
@@ -103,6 +109,22 @@
             <li>vpncloud.blog 网络技术与流媒体公开资料整理（2026-12）</li>
             <li><a href="../../guides/openwrt-openclash-setup/index.html">OpenWrt OpenClash 运行模式教程</a></li><li><a href="../../guides/dns-leak-check-fix/index.html">DNS 泄露检测与防泄露教程</a></li>
           </ul>
+
+          <nav class="pager-nav" aria-label="上一篇与下一篇导航">
+  <a class="pager-card" href="../../blog/sing-box-universal-core-guide/index.html">
+    <span class="pager-label">← 上一篇文章</span>
+    <span class="pager-title">下一代通用代理内核 sing-box 生态盘点</span>
+    <span class="pager-meta">客户端生态 · 5 分钟</span>
+  </a>
+  <a class="pager-card pager-card--next" href="../../blog/system-proxy-vs-tun-mode/index.html">
+    <span class="pager-label">下一篇文章 →</span>
+    <span class="pager-title">系统代理 vs TUN 虚拟网卡模式：原理与使用场景对比</span>
+    <span class="pager-meta">客户端生态 · 5 分钟</span>
+  </a>
+  <div class="pager-hub-link">
+    <a href="../../blog/index.html">返回全部 100 篇文章目录（第 73 / 100 篇）</a>
+  </div>
+</nav>
         </article>
         <aside class="sidebar">
           <div class="sidebar-box">
@@ -112,7 +134,13 @@
             </ul>
           </div>
           <div class="sidebar-box">
-            <h3>更多相关文章</h3>
+            <h3>所属专题与推荐工具</h3>
+            <ul class="sidebar-list">
+              <li><a href="../../glossary/trojan-vless-ss/index.html">Trojan / VLESS / SS 协议对比</a></li><li><a href="../../glossary/clash-rules-tun/index.html">Clash 分流规则与 TUN 模式</a></li><li><a href="../../guides/index.html">全平台 30 篇教程中心</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-box">
+            <h3>同主题相关文章</h3>
             <ul class="sidebar-list">
               <li><a href="../../blog/trojan-protocol-tls-principle/index.html">Trojan 代理协议核心原理与安全性解析</a></li><li><a href="../../blog/vless-reality-protocol-guide/index.html">VLESS 与 Reality 协议原理解析与客户端要求</a></li><li><a href="../../blog/hysteria2-quic-protocol-guide/index.html">Hysteria 2（QUIC）协议优势与使用局限分析</a></li><li><a href="../../blog/shadowsocks-2022-aead-guide/index.html">Shadowsocks 与 SS-2022 协议特点与应用场景</a></li><li><a href="../../blog/tls-fingerprint-utls-explained/index.html">科普：TLS 指纹（JA3 / uTLS）对代理稳定性的作用</a></li><li><a href="../../blog/how-to-choose-airport-2026/index.html">2026 新手如何选择靠谱机场与 VPN 节点</a></li>
             </ul>
@@ -181,6 +209,7 @@
     </div>
   </div>
 
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="返回页面顶部">↑ 顶部</button>
   <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
   <script src="../../js/search-index.js"></script>
   <script src="../../js/main.js"></script>
