@@ -1,96 +1,5 @@
 window.VPNCLOUD_AIRPORTS = [
   {
-    "id": "feiv",
-    "name": "飞V",
-    "slug": "feiv",
-    "description": "主打 ¥4.9 超低起步门槛与罕见 200GB 不限时流量包的轻量级机场，支持 Trojan 协议，适合预算极低或需要长期备用节点的用户。",
-    "officialUrl": "https://varnexa.flyvaff.com/#/?code=Ks7qO8qe",
-    "affiliateUrl": "https://varnexa.flyvaff.com/#/?code=Ks7qO8qe",
-    "startingPrice": 4.9,
-    "startingCycleLabel": "月付起步",
-    "currency": "CNY",
-    "lineType": "优化中转线路 + 不限时流量包",
-    "plans": [
-      {
-        "name": "轻量入门版",
-        "price": 4.9,
-        "currency": "CNY",
-        "billingCycle": "monthly",
-        "billingCycleLabel": "月付",
-        "trafficGb": 100,
-        "trafficLabel": "100 GB / 月",
-        "multiplier": 1,
-        "speedLimit": "300 Mbps",
-        "deviceLimit": "3台设备",
-        "note": "¥4.9/月起，超低试错门槛",
-        "verified": true
-      },
-      {
-        "name": "不限时海量版",
-        "price": 29,
-        "currency": "CNY",
-        "billingCycle": "payg",
-        "billingCycleLabel": "不限时",
-        "trafficGb": 200,
-        "trafficLabel": "200 GB（不限时）",
-        "multiplier": 1,
-        "speedLimit": "500 Mbps",
-        "deviceLimit": "5台设备",
-        "note": "流量永久不清零，适合应急备用",
-        "verified": true
-      }
-    ],
-    "protocols": [
-      "Trojan"
-    ],
-    "regions": [
-      "香港",
-      "日本",
-      "新加坡",
-      "台湾",
-      "美国",
-      "欧洲（德国/英国）"
-    ],
-    "deviceLimit": "3–5 台设备",
-    "aiSupport": [
-      "ChatGPT",
-      "Claude（参考资料提及支持，具体以实际落地节点为准）"
-    ],
-    "streamingSupport": [
-      "Netflix",
-      "Disney+",
-      "YouTube"
-    ],
-    "advantages": [
-      "月付仅 ¥4.9 起（100GB/月），试错成本极低",
-      "提供 ¥29 / 200GB 罕见不限时流量包，低频用户不浪费",
-      "支持主流 Trojan 安全协议，常见客户端直接兼容"
-    ],
-    "disadvantages": [
-      "基础入门版端口带宽上限 300 Mbps，高峰期带宽相对有限",
-      "节点总数相比高价纯专线机场偏精简",
-      "本站尚未进行独立本地三网长测"
-    ],
-    "suitableFor": [
-      "追求极低月付门槛或纯备用不限时节点的用户",
-      "轻中度日常网页检索与基础流媒体用户",
-      "首次接触机场、希望小额试水的入门新手"
-    ],
-    "categories": [
-      "budget",
-      "beginner"
-    ],
-    "sources": [
-      "参考导航站公开套餐归档（2026-12-02 核对）"
-    ],
-    "lastVerified": "2026-12-02",
-    "testStatus": "official-data",
-    "unverifiedNotes": [
-      "本地电信/联通/移动三网晚高峰实测延迟与丢包率：尚未核实",
-      "AI 与流媒体长期解锁稳定率：尚未核实"
-    ]
-  },
-  {
     "id": "breezenet",
     "name": "微风网络 Breezenet",
     "slug": "breezenet",
@@ -183,6 +92,95 @@ window.VPNCLOUD_AIRPORTS = [
     "unverifiedNotes": [
       "本地实测晚高峰吞吐速率与 Ping 值：尚未核实",
       "优惠码 weifeng90 的实时折扣比例与有效期：尚未核实"
+    ]
+  },
+  {
+    "id": "muguang",
+    "name": "暮光网络",
+    "slug": "muguang",
+    "description": "采用专线节点网络架构与 VLESS 协议的中高端机场，基础月付 ¥20 提供 120GB 流量，进阶月付 ¥38 提供 300GB 大配额。",
+    "officialUrl": "https://varnexa.twilightaff.com/#/?code=8EtJCnBT",
+    "affiliateUrl": "https://varnexa.twilightaff.com/#/?code=8EtJCnBT",
+    "startingPrice": 20,
+    "startingCycleLabel": "月付起步",
+    "currency": "CNY",
+    "lineType": "专线节点网络架构",
+    "plans": [
+      {
+        "name": "专线基础月付",
+        "price": 20,
+        "currency": "CNY",
+        "billingCycle": "monthly",
+        "billingCycleLabel": "月付",
+        "trafficGb": 120,
+        "trafficLabel": "120 GB / 月",
+        "multiplier": 1,
+        "speedLimit": "500 Mbps",
+        "deviceLimit": "4台设备",
+        "note": "¥20/月起，120GB/月专线节点",
+        "verified": true
+      },
+      {
+        "name": "海量进阶月付",
+        "price": 38,
+        "currency": "CNY",
+        "billingCycle": "monthly",
+        "billingCycleLabel": "月付",
+        "trafficGb": 300,
+        "trafficLabel": "300 GB / 月",
+        "multiplier": 1,
+        "speedLimit": "800 Mbps",
+        "deviceLimit": "6台设备",
+        "note": "大流量支持，满足多设备并发",
+        "verified": true
+      }
+    ],
+    "protocols": [
+      "VLESS"
+    ],
+    "regions": [
+      "香港",
+      "日本",
+      "新加坡",
+      "台湾",
+      "美国",
+      "欧洲（德国/英国）"
+    ],
+    "deviceLimit": "4–6 台设备",
+    "aiSupport": [
+      "ChatGPT",
+      "Claude"
+    ],
+    "streamingSupport": [
+      "Netflix",
+      "Disney+"
+    ],
+    "advantages": [
+      "专线网络架构定位清晰，120GB 起步流量满足日常看视频与办公",
+      "全面支持 VLESS 安全传输协议",
+      "进阶版 ¥38/300GB（折合约 ¥0.127/GB）在大流量专线中较均衡"
+    ],
+    "disadvantages": [
+      "设备并发上限限定在 4–6 台",
+      "无免费试用通道，首次需购买月付体验",
+      "本站尚未执行本地实测跑分"
+    ],
+    "suitableFor": [
+      "注重晚高峰平稳度、每天稳定观看海外视频与办公的用户",
+      "需要 VLESS 现代协议与中等大流量的个人用户"
+    ],
+    "categories": [
+      "stable",
+      "streaming",
+      "ai"
+    ],
+    "sources": [
+      "参考导航站公开套餐归档（2026-12-02 核对）"
+    ],
+    "lastVerified": "2026-12-02",
+    "testStatus": "official-data",
+    "unverifiedNotes": [
+      "本地实测速率与延迟：尚未核实"
     ]
   },
   {
@@ -279,96 +277,6 @@ window.VPNCLOUD_AIRPORTS = [
     ]
   },
   {
-    "id": "firefly",
-    "name": "萤火虫（Firefly）",
-    "slug": "firefly",
-    "description": "定位轻中度经济实用的 VLESS 线路机场，标准月付 ¥16 起步（160GB/月），另有年付折算约 ¥8/月（60GB/月）轻量套餐。",
-    "officialUrl": "https://vip02.fireflyaff.com/#/?code=uTKLkAyC",
-    "affiliateUrl": "https://vip02.fireflyaff.com/#/?code=uTKLkAyC",
-    "couponCode": "firefly",
-    "startingPrice": 16,
-    "startingCycleLabel": "月付 ¥16 起（年付折算约 ¥8/月）",
-    "currency": "CNY",
-    "lineType": "优质优化线路",
-    "plans": [
-      {
-        "name": "标准月付版",
-        "price": 16,
-        "currency": "CNY",
-        "billingCycle": "monthly",
-        "billingCycleLabel": "月付",
-        "trafficGb": 160,
-        "trafficLabel": "160 GB / 月",
-        "multiplier": 1,
-        "speedLimit": "600 Mbps",
-        "deviceLimit": "5台设备",
-        "note": "优质线路与 VLESS 协议支持，优惠码 firefly",
-        "verified": true
-      },
-      {
-        "name": "特惠年付折算",
-        "price": 96,
-        "currency": "CNY",
-        "billingCycle": "annual",
-        "billingCycleLabel": "年付",
-        "trafficGb": 720,
-        "trafficLabel": "60 GB/月 × 12 月（年共 720 GB）",
-        "multiplier": 1,
-        "speedLimit": "300 Mbps",
-        "deviceLimit": "3台设备",
-        "note": "年付折算约 ¥8/月，优惠码 firefly",
-        "verified": true
-      }
-    ],
-    "protocols": [
-      "VLESS"
-    ],
-    "regions": [
-      "香港",
-      "日本",
-      "新加坡",
-      "台湾",
-      "美国",
-      "欧洲（德国/英国）"
-    ],
-    "deviceLimit": "3–5 台设备",
-    "aiSupport": [
-      "ChatGPT",
-      "Claude（参考资料提及支持）"
-    ],
-    "streamingSupport": [
-      "Netflix",
-      "Disney+"
-    ],
-    "advantages": [
-      "年付折算约 ¥8/月、标准月付 ¥16/月，整体价格亲民",
-      "采用现代 VLESS 协议，抗检测与传输效率较好",
-      "可使用专属优惠码 firefly 获取折扣"
-    ],
-    "disadvantages": [
-      "入门年付档每月 60GB，仅适合轻中度网页/文字检索用户",
-      "端口峰值速率（300–600 Mbps）低于千兆高端专线",
-      "尚未在本站执行本地三网测速"
-    ],
-    "suitableFor": [
-      "日常浏览资料、收发邮件与轻量 AI 对话的轻中度用户",
-      "习惯使用 Clash Meta / Clash Verge Rev / Shadowrocket 的用户"
-    ],
-    "categories": [
-      "budget",
-      "beginner"
-    ],
-    "sources": [
-      "参考导航站公开套餐归档（2026-12-02 核对）"
-    ],
-    "lastVerified": "2026-12-02",
-    "testStatus": "official-data",
-    "unverifiedNotes": [
-      "本地实测晚高峰速率与丢包率：尚未核实",
-      "年付 60GB/月档位实时折扣变化：以官网为准"
-    ]
-  },
-  {
     "id": "wuyou",
     "name": "无忧",
     "slug": "wuyou",
@@ -461,48 +369,139 @@ window.VPNCLOUD_AIRPORTS = [
     ]
   },
   {
-    "id": "muguang",
-    "name": "暮光网络",
-    "slug": "muguang",
-    "description": "采用专线节点网络架构与 VLESS 协议的中高端机场，基础月付 ¥20 提供 120GB 流量，进阶月付 ¥38 提供 300GB 大配额。",
-    "officialUrl": "https://varnexa.twilightaff.com/#/?code=8EtJCnBT",
-    "affiliateUrl": "https://varnexa.twilightaff.com/#/?code=8EtJCnBT",
-    "startingPrice": 20,
+    "id": "lingmao",
+    "name": "灵猫",
+    "slug": "lingmao",
+    "description": "聚焦真实 IPLC 专线与原生 IP 解锁的中高端机场，基础 IPLC 专线版 ¥25/月（150GB），旗舰大流量版 ¥48/月（350GB/千兆带宽）。",
+    "officialUrl": "https://vip02.civetaff.com/#/?code=SXY8qyrG",
+    "affiliateUrl": "https://vip02.civetaff.com/#/?code=SXY8qyrG",
+    "startingPrice": 25,
     "startingCycleLabel": "月付起步",
     "currency": "CNY",
-    "lineType": "专线节点网络架构",
+    "lineType": "真实 IPLC 专线网络",
     "plans": [
       {
-        "name": "专线基础月付",
-        "price": 20,
+        "name": "IPLC 专线版",
+        "price": 25,
         "currency": "CNY",
         "billingCycle": "monthly",
         "billingCycleLabel": "月付",
-        "trafficGb": 120,
-        "trafficLabel": "120 GB / 月",
+        "trafficGb": 150,
+        "trafficLabel": "150 GB / 月",
         "multiplier": 1,
         "speedLimit": "500 Mbps",
         "deviceLimit": "4台设备",
-        "note": "¥20/月起，120GB/月专线节点",
+        "note": "¥25/月起，150GB/月真实 IPLC 专线",
         "verified": true
       },
       {
-        "name": "海量进阶月付",
-        "price": 38,
+        "name": "旗舰大流量版",
+        "price": 48,
         "currency": "CNY",
         "billingCycle": "monthly",
         "billingCycleLabel": "月付",
-        "trafficGb": 300,
-        "trafficLabel": "300 GB / 月",
+        "trafficGb": 350,
+        "trafficLabel": "350 GB / 月",
         "multiplier": 1,
-        "speedLimit": "800 Mbps",
+        "speedLimit": "1000 Mbps",
         "deviceLimit": "6台设备",
-        "note": "大流量支持，满足多设备并发",
+        "note": "全节点原生 IP 流媒体与 AI 解锁定位",
         "verified": true
       }
     ],
     "protocols": [
-      "VLESS"
+      "Shadowsocks / Trojan（以实时订阅列表为准）"
+    ],
+    "regions": [
+      "香港",
+      "日本",
+      "新加坡",
+      "台湾",
+      "美国",
+      "欧洲（德国/英国）"
+    ],
+    "deviceLimit": "4–6 台设备",
+    "aiSupport": [
+      "ChatGPT",
+      "Claude（参考资料提及原生支持）"
+    ],
+    "streamingSupport": [
+      "Netflix",
+      "Disney+",
+      "原生流媒体解锁"
+    ],
+    "advantages": [
+      "纯正 IPLC 专线架构定位，抗波动与跨境延迟表现较好",
+      "150GB/月起配额充足，旗舰版提供 350GB 与千兆端口",
+      "兼顾原生流媒体与 AI 工具解锁场景"
+    ],
+    "disadvantages": [
+      "¥25 月付起步处于专线常规区间，非超低价路线",
+      "本站尚未执行独立实测跑分"
+    ],
+    "suitableFor": [
+      "需要原生 IP 解锁流媒体和 AI 工具的日常主力用户",
+      "希望一步到位使用 IPLC 专线的稳定优先用户"
+    ],
+    "categories": [
+      "premium",
+      "stable",
+      "ai",
+      "streaming"
+    ],
+    "sources": [
+      "参考导航站公开套餐归档（2026-12-02 核对）"
+    ],
+    "lastVerified": "2026-12-02",
+    "testStatus": "official-data",
+    "unverifiedNotes": [
+      "各地区原生 IP 实际解锁状态与本地测速：尚未核实"
+    ]
+  },
+  {
+    "id": "flashleap",
+    "name": "闪跃 FlashLeap",
+    "slug": "flashleap",
+    "description": "定位电竞级低延迟的 IPLC 纯专线机场，¥24/月起提供 150GB 流量，支持专属优惠码 shanyue 与千兆级进阶方案。",
+    "officialUrl": "https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3",
+    "affiliateUrl": "https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3",
+    "couponCode": "shanyue",
+    "startingPrice": 24,
+    "startingCycleLabel": "月付起步",
+    "currency": "CNY",
+    "lineType": "IPLC 纯专线骨干",
+    "plans": [
+      {
+        "name": "纯专线入门版",
+        "price": 24,
+        "currency": "CNY",
+        "billingCycle": "monthly",
+        "billingCycleLabel": "月付",
+        "trafficGb": 150,
+        "trafficLabel": "150 GB / 月",
+        "multiplier": 1,
+        "speedLimit": "500 Mbps",
+        "deviceLimit": "4台设备",
+        "note": "¥24/月起，150GB/月 IPLC 纯专线，优惠码 shanyue",
+        "verified": true
+      },
+      {
+        "name": "纯专线进阶版",
+        "price": 46,
+        "currency": "CNY",
+        "billingCycle": "monthly",
+        "billingCycleLabel": "月付",
+        "trafficGb": 360,
+        "trafficLabel": "360 GB / 月",
+        "multiplier": 1,
+        "speedLimit": "1000 Mbps",
+        "deviceLimit": "6台设备",
+        "note": "面向低延迟外服联机与 4K 流媒体",
+        "verified": true
+      }
+    ],
+    "protocols": [
+      "Shadowsocks / Trojan（以实时订阅列表为准）"
     ],
     "regions": [
       "香港",
@@ -519,26 +518,28 @@ window.VPNCLOUD_AIRPORTS = [
     ],
     "streamingSupport": [
       "Netflix",
-      "Disney+"
+      "Disney+",
+      "Bilibili 港澳台"
     ],
     "advantages": [
-      "专线网络架构定位清晰，120GB 起步流量满足日常看视频与办公",
-      "全面支持 VLESS 安全传输协议",
-      "进阶版 ¥38/300GB（折合约 ¥0.127/GB）在大流量专线中较均衡"
+      "IPLC 纯专线直连定位，主打外服游戏低延迟与晚高峰稳定",
+      "150GB–360GB 流量配额充裕，进阶版每 GB 折合约 ¥0.128",
+      "可使用专属优惠码 shanyue 获取立减"
     ],
     "disadvantages": [
-      "设备并发上限限定在 4–6 台",
-      "无免费试用通道，首次需购买月付体验",
+      "大型活动期间部分热门套餐或节点可能需关注库存",
+      "24 元月付起步定位中高端专线人群",
       "本站尚未执行本地实测跑分"
     ],
     "suitableFor": [
-      "注重晚高峰平稳度、每天稳定观看海外视频与办公的用户",
-      "需要 VLESS 现代协议与中等大流量的个人用户"
+      "外服联机游戏玩家及对抖动/延迟极其敏感的用户",
+      "追求 4K 流媒体秒开与稳定 AI 访问的用户"
     ],
     "categories": [
+      "premium",
       "stable",
-      "streaming",
-      "ai"
+      "ai",
+      "streaming"
     ],
     "sources": [
       "参考导航站公开套餐归档（2026-12-02 核对）"
@@ -546,7 +547,97 @@ window.VPNCLOUD_AIRPORTS = [
     "lastVerified": "2026-12-02",
     "testStatus": "official-data",
     "unverifiedNotes": [
-      "本地实测速率与延迟：尚未核实"
+      "本地三网实际游戏延迟与晚高峰实测：尚未核实"
+    ]
+  },
+  {
+    "id": "firefly",
+    "name": "萤火虫（Firefly）",
+    "slug": "firefly",
+    "description": "定位轻中度经济实用的 VLESS 线路机场，标准月付 ¥16 起步（160GB/月），另有年付折算约 ¥8/月（60GB/月）轻量套餐。",
+    "officialUrl": "https://vip02.fireflyaff.com/#/?code=uTKLkAyC",
+    "affiliateUrl": "https://vip02.fireflyaff.com/#/?code=uTKLkAyC",
+    "couponCode": "firefly",
+    "startingPrice": 16,
+    "startingCycleLabel": "月付 ¥16 起（年付折算约 ¥8/月）",
+    "currency": "CNY",
+    "lineType": "优质优化线路",
+    "plans": [
+      {
+        "name": "标准月付版",
+        "price": 16,
+        "currency": "CNY",
+        "billingCycle": "monthly",
+        "billingCycleLabel": "月付",
+        "trafficGb": 160,
+        "trafficLabel": "160 GB / 月",
+        "multiplier": 1,
+        "speedLimit": "600 Mbps",
+        "deviceLimit": "5台设备",
+        "note": "优质线路与 VLESS 协议支持，优惠码 firefly",
+        "verified": true
+      },
+      {
+        "name": "特惠年付折算",
+        "price": 96,
+        "currency": "CNY",
+        "billingCycle": "annual",
+        "billingCycleLabel": "年付",
+        "trafficGb": 720,
+        "trafficLabel": "60 GB/月 × 12 月（年共 720 GB）",
+        "multiplier": 1,
+        "speedLimit": "300 Mbps",
+        "deviceLimit": "3台设备",
+        "note": "年付折算约 ¥8/月，优惠码 firefly",
+        "verified": true
+      }
+    ],
+    "protocols": [
+      "VLESS"
+    ],
+    "regions": [
+      "香港",
+      "日本",
+      "新加坡",
+      "台湾",
+      "美国",
+      "欧洲（德国/英国）"
+    ],
+    "deviceLimit": "3–5 台设备",
+    "aiSupport": [
+      "ChatGPT",
+      "Claude（参考资料提及支持）"
+    ],
+    "streamingSupport": [
+      "Netflix",
+      "Disney+"
+    ],
+    "advantages": [
+      "年付折算约 ¥8/月、标准月付 ¥16/月，整体价格亲民",
+      "采用现代 VLESS 协议，抗检测与传输效率较好",
+      "可使用专属优惠码 firefly 获取折扣"
+    ],
+    "disadvantages": [
+      "入门年付档每月 60GB，仅适合轻中度网页/文字检索用户",
+      "端口峰值速率（300–600 Mbps）低于千兆高端专线",
+      "尚未在本站执行本地三网测速"
+    ],
+    "suitableFor": [
+      "日常浏览资料、收发邮件与轻量 AI 对话的轻中度用户",
+      "习惯使用 Clash Meta / Clash Verge Rev / Shadowrocket 的用户"
+    ],
+    "categories": [
+      "budget",
+      "beginner"
+    ],
+    "sources": [
+      "参考导航站公开套餐归档（2026-12-02 核对）"
+    ],
+    "lastVerified": "2026-12-02",
+    "testStatus": "official-data",
+    "unverifiedNotes": [
+      "本地实测晚高峰速率与丢包率：尚未核实",
+      "年付 60GB/月档位实时折扣变化：以官网为准"
     ]
   },
   {
@@ -636,6 +727,367 @@ window.VPNCLOUD_AIRPORTS = [
     "testStatus": "official-data",
     "unverifiedNotes": [
       "库存补货周期与本地晚高峰实测延迟：尚未核实"
+    ]
+  },
+  {
+    "id": "yinxingren",
+    "name": "隐形人",
+    "slug": "yinxingren",
+    "description": "高端 IEPL 纯专线架构机场，¥24/月起提供 144GB 流量并支持高达 8 台设备并发，主打无视晚高峰波动与 AI/流媒体原生双 ISP 落地。",
+    "officialUrl": "https://varnexa.invisibleaff.com/#/?code=5BkMj6bD",
+    "affiliateUrl": "https://varnexa.invisibleaff.com/#/?code=5BkMj6bD",
+    "couponCode": "yxr888",
+    "startingPrice": 24,
+    "startingCycleLabel": "月付起步",
+    "currency": "CNY",
+    "lineType": "IEPL 纯专线架构",
+    "plans": [
+      {
+        "name": "纯专线入门版",
+        "price": 24,
+        "currency": "CNY",
+        "billingCycle": "monthly",
+        "billingCycleLabel": "月付",
+        "trafficGb": 144,
+        "trafficLabel": "144 GB / 月",
+        "multiplier": 1,
+        "speedLimit": "500 Mbps",
+        "deviceLimit": "5台设备",
+        "note": "¥24/月起，144GB/月 IEPL 纯专线，优惠码 yxr888",
+        "verified": true
+      },
+      {
+        "name": "纯专线主力版",
+        "price": 48,
+        "currency": "CNY",
+        "billingCycle": "monthly",
+        "billingCycleLabel": "月付",
+        "trafficGb": 350,
+        "trafficLabel": "350 GB / 月",
+        "multiplier": 1,
+        "speedLimit": "1000 Mbps",
+        "deviceLimit": "8台设备",
+        "note": "千兆大带宽，面向高频晚高峰稳定需求",
+        "verified": true
+      }
+    ],
+    "protocols": [
+      "Shadowsocks / Trojan / VLESS（以实时订阅为准）"
+    ],
+    "regions": [
+      "香港",
+      "日本",
+      "新加坡",
+      "台湾",
+      "美国",
+      "欧洲（德国/英国）",
+      "韩国"
+    ],
+    "deviceLimit": "5–8 台设备",
+    "aiSupport": [
+      "ChatGPT",
+      "Claude（参考资料提及针对 AI 与流媒体双 ISP 原生落地）"
+    ],
+    "streamingSupport": [
+      "Netflix",
+      "Disney+",
+      "TikTok",
+      "韩区流媒体"
+    ],
+    "advantages": [
+      "IEPL 纯专线定位，主打晚高峰抗拥堵与高稳定性",
+      "入门版即支持 5 台设备，主力版支持高达 8 台设备与千兆端口",
+      "提供专属优惠码 yxr888，覆含韩国在内的 7 大核心区域"
+    ],
+    "disadvantages": [
+      "月付起步价（¥24）高于普通公网中转机场",
+      "无免费无限期试用，首次需按月购买体验",
+      "本站尚未执行本地实测跑分"
+    ],
+    "suitableFor": [
+      "重度依赖晚高峰稳定性的远程办公、开发与 AI 生产力用户",
+      "设备数量较多（5–8 台）且需要原生流媒体/AI 解锁的用户"
+    ],
+    "categories": [
+      "premium",
+      "stable",
+      "ai",
+      "streaming"
+    ],
+    "sources": [
+      "参考导航站公开套餐归档（2026-12-02 核对）"
+    ],
+    "lastVerified": "2026-12-02",
+    "testStatus": "official-data",
+    "unverifiedNotes": [
+      "本地晚高峰实测丢包率与速率：尚未核实"
+    ]
+  },
+  {
+    "id": "feiv",
+    "name": "飞V",
+    "slug": "feiv",
+    "description": "主打 ¥4.9 超低起步门槛与罕见 200GB 不限时流量包的轻量级机场，支持 Trojan 协议，适合预算极低或需要长期备用节点的用户。",
+    "officialUrl": "https://varnexa.flyvaff.com/#/?code=Ks7qO8qe",
+    "affiliateUrl": "https://varnexa.flyvaff.com/#/?code=Ks7qO8qe",
+    "startingPrice": 4.9,
+    "startingCycleLabel": "月付起步",
+    "currency": "CNY",
+    "lineType": "优化中转线路 + 不限时流量包",
+    "plans": [
+      {
+        "name": "轻量入门版",
+        "price": 4.9,
+        "currency": "CNY",
+        "billingCycle": "monthly",
+        "billingCycleLabel": "月付",
+        "trafficGb": 100,
+        "trafficLabel": "100 GB / 月",
+        "multiplier": 1,
+        "speedLimit": "300 Mbps",
+        "deviceLimit": "3台设备",
+        "note": "¥4.9/月起，超低试错门槛",
+        "verified": true
+      },
+      {
+        "name": "不限时海量版",
+        "price": 29,
+        "currency": "CNY",
+        "billingCycle": "payg",
+        "billingCycleLabel": "不限时",
+        "trafficGb": 200,
+        "trafficLabel": "200 GB（不限时）",
+        "multiplier": 1,
+        "speedLimit": "500 Mbps",
+        "deviceLimit": "5台设备",
+        "note": "流量永久不清零，适合应急备用",
+        "verified": true
+      }
+    ],
+    "protocols": [
+      "Trojan"
+    ],
+    "regions": [
+      "香港",
+      "日本",
+      "新加坡",
+      "台湾",
+      "美国",
+      "欧洲（德国/英国）"
+    ],
+    "deviceLimit": "3–5 台设备",
+    "aiSupport": [
+      "ChatGPT",
+      "Claude（参考资料提及支持，具体以实际落地节点为准）"
+    ],
+    "streamingSupport": [
+      "Netflix",
+      "Disney+",
+      "YouTube"
+    ],
+    "advantages": [
+      "月付仅 ¥4.9 起（100GB/月），试错成本极低",
+      "提供 ¥29 / 200GB 罕见不限时流量包，低频用户不浪费",
+      "支持主流 Trojan 安全协议，常见客户端直接兼容"
+    ],
+    "disadvantages": [
+      "基础入门版端口带宽上限 300 Mbps，高峰期带宽相对有限",
+      "节点总数相比高价纯专线机场偏精简",
+      "本站尚未进行独立本地三网长测"
+    ],
+    "suitableFor": [
+      "追求极低月付门槛或纯备用不限时节点的用户",
+      "轻中度日常网页检索与基础流媒体用户",
+      "首次接触机场、希望小额试水的入门新手"
+    ],
+    "categories": [
+      "budget",
+      "beginner"
+    ],
+    "sources": [
+      "参考导航站公开套餐归档（2026-12-02 核对）"
+    ],
+    "lastVerified": "2026-12-02",
+    "testStatus": "official-data",
+    "unverifiedNotes": [
+      "本地电信/联通/移动三网晚高峰实测延迟与丢包率：尚未核实",
+      "AI 与流媒体长期解锁稳定率：尚未核实"
+    ]
+  },
+  {
+    "id": "laddercloud",
+    "name": "梯子云 LadderCloud",
+    "slug": "laddercloud",
+    "description": "兼顾优化中转与高带宽专线的大流量机场，¥25/月起提供 125GB 流量，高阶方案最高支持 350GB–500GB 弹性重度配额。",
+    "officialUrl": "https://varnexa.ladderaff.com/#/?code=eC6eLAbq",
+    "affiliateUrl": "https://varnexa.ladderaff.com/#/?code=eC6eLAbq",
+    "startingPrice": 25,
+    "startingCycleLabel": "月付起步",
+    "currency": "CNY",
+    "lineType": "优化中转与专线结合",
+    "plans": [
+      {
+        "name": "中转基础版",
+        "price": 25,
+        "currency": "CNY",
+        "billingCycle": "monthly",
+        "billingCycleLabel": "月付",
+        "trafficGb": 125,
+        "trafficLabel": "125 GB / 月",
+        "multiplier": 1,
+        "speedLimit": "500 Mbps",
+        "deviceLimit": "4台设备",
+        "note": "¥25/月起，125GB 高速中转",
+        "verified": true
+      },
+      {
+        "name": "海量专线版",
+        "price": 48,
+        "currency": "CNY",
+        "billingCycle": "monthly",
+        "billingCycleLabel": "月付",
+        "trafficGb": 350,
+        "trafficLabel": "350 GB / 月（另提供最高 500GB 方案）",
+        "multiplier": 1,
+        "speedLimit": "1000 Mbps",
+        "deviceLimit": "6台设备",
+        "note": "千兆高带宽上限，面向大文件下载与重度用户",
+        "verified": true
+      }
+    ],
+    "protocols": [
+      "Shadowsocks / Trojan / VLESS（以实时订阅列表为准）"
+    ],
+    "regions": [
+      "香港",
+      "日本",
+      "新加坡",
+      "台湾",
+      "美国",
+      "欧洲（德国/英国）"
+    ],
+    "deviceLimit": "4–6 台设备",
+    "aiSupport": [
+      "ChatGPT",
+      "Claude"
+    ],
+    "streamingSupport": [
+      "Netflix",
+      "Disney+"
+    ],
+    "advantages": [
+      "中转与专线结合，兼顾高带宽大文件下载稳定性",
+      "套餐体系最高可扩展至 500GB 级重度使用需求",
+      "端口上限 500–1000 Mbps 宽裕"
+    ],
+    "disadvantages": [
+      "¥25 起步档（125GB）折算每 GB 成本为 ¥0.20，高于入门经济型机场",
+      "本站尚未执行独立晚高峰测速"
+    ],
+    "suitableFor": [
+      "有大文件拉取、高清视频与重度开发依赖的用户",
+      "需要弹性升级至 350GB–500GB 档位的稳定主力用户"
+    ],
+    "categories": [
+      "premium",
+      "stable",
+      "streaming"
+    ],
+    "sources": [
+      "参考导航站公开套餐归档（2026-12-02 核对）"
+    ],
+    "lastVerified": "2026-12-02",
+    "testStatus": "official-data",
+    "unverifiedNotes": [
+      "500GB 更高阶档位实时价格与本地实测速率：尚未核实"
+    ]
+  },
+  {
+    "id": "wavenet",
+    "name": "浪网 WaveNet",
+    "slug": "wavenet",
+    "description": "主打自研客户端优化线路与 VLESS 先进加密协议的进阶机场，起步 ¥30/月（150GB），旗舰版 ¥58/月支持 360GB 与 8 台设备。",
+    "officialUrl": "https://varnexa.wavenetaff.com/#/?code=8fwQQBdy",
+    "affiliateUrl": "https://varnexa.wavenetaff.com/#/?code=8fwQQBdy",
+    "startingPrice": 30,
+    "startingCycleLabel": "月付起步",
+    "currency": "CNY",
+    "lineType": "自研客户端优化线路",
+    "plans": [
+      {
+        "name": "自研优化版",
+        "price": 30,
+        "currency": "CNY",
+        "billingCycle": "monthly",
+        "billingCycleLabel": "月付",
+        "trafficGb": 150,
+        "trafficLabel": "150 GB / 月",
+        "multiplier": 1,
+        "speedLimit": "600 Mbps",
+        "deviceLimit": "5台设备",
+        "note": "¥30/月起，150GB/月自研客户端优化线路",
+        "verified": true
+      },
+      {
+        "name": "自研旗舰版",
+        "price": 58,
+        "currency": "CNY",
+        "billingCycle": "monthly",
+        "billingCycleLabel": "月付",
+        "trafficGb": 360,
+        "trafficLabel": "360 GB / 月",
+        "multiplier": 1,
+        "speedLimit": "1000 Mbps",
+        "deviceLimit": "8台设备",
+        "note": "VLESS 先进协议高流量与多设备方案",
+        "verified": true
+      }
+    ],
+    "protocols": [
+      "VLESS"
+    ],
+    "regions": [
+      "香港",
+      "日本",
+      "新加坡",
+      "台湾",
+      "美国",
+      "欧洲（德国/英国）"
+    ],
+    "deviceLimit": "5–8 台设备",
+    "aiSupport": [
+      "ChatGPT",
+      "Claude"
+    ],
+    "streamingSupport": [
+      "Netflix",
+      "Disney+"
+    ],
+    "advantages": [
+      "提供自研客户端线路优化，注重抗干扰与抗拥塞体验",
+      "150GB 起步配额充裕，支持 5–8 台多设备并发",
+      "采用现代 VLESS 加密协议"
+    ],
+    "disadvantages": [
+      "¥30 月付起步门槛较高，主要面向进阶及严肃需求用户",
+      "本站尚未执行独立本地实测"
+    ],
+    "suitableFor": [
+      "多设备（5–8 台）且不想过度折腾复杂配置的进阶用户",
+      "把抗干扰能力放在首位、预算充足的工作与生产力用户"
+    ],
+    "categories": [
+      "premium",
+      "stable",
+      "ai"
+    ],
+    "sources": [
+      "参考导航站公开套餐归档（2026-12-02 核对）"
+    ],
+    "lastVerified": "2026-12-02",
+    "testStatus": "official-data",
+    "unverifiedNotes": [
+      "自研客户端平台支持清单与本地实测延迟：尚未核实"
     ]
   },
   {
@@ -814,458 +1266,6 @@ window.VPNCLOUD_AIRPORTS = [
     "testStatus": "official-data",
     "unverifiedNotes": [
       "优惠码 tt88 实时可用状态与本地实测延迟：尚未核实"
-    ]
-  },
-  {
-    "id": "yinxingren",
-    "name": "隐形人",
-    "slug": "yinxingren",
-    "description": "高端 IEPL 纯专线架构机场，¥24/月起提供 144GB 流量并支持高达 8 台设备并发，主打无视晚高峰波动与 AI/流媒体原生双 ISP 落地。",
-    "officialUrl": "https://varnexa.invisibleaff.com/#/?code=5BkMj6bD",
-    "affiliateUrl": "https://varnexa.invisibleaff.com/#/?code=5BkMj6bD",
-    "couponCode": "yxr888",
-    "startingPrice": 24,
-    "startingCycleLabel": "月付起步",
-    "currency": "CNY",
-    "lineType": "IEPL 纯专线架构",
-    "plans": [
-      {
-        "name": "纯专线入门版",
-        "price": 24,
-        "currency": "CNY",
-        "billingCycle": "monthly",
-        "billingCycleLabel": "月付",
-        "trafficGb": 144,
-        "trafficLabel": "144 GB / 月",
-        "multiplier": 1,
-        "speedLimit": "500 Mbps",
-        "deviceLimit": "5台设备",
-        "note": "¥24/月起，144GB/月 IEPL 纯专线，优惠码 yxr888",
-        "verified": true
-      },
-      {
-        "name": "纯专线主力版",
-        "price": 48,
-        "currency": "CNY",
-        "billingCycle": "monthly",
-        "billingCycleLabel": "月付",
-        "trafficGb": 350,
-        "trafficLabel": "350 GB / 月",
-        "multiplier": 1,
-        "speedLimit": "1000 Mbps",
-        "deviceLimit": "8台设备",
-        "note": "千兆大带宽，面向高频晚高峰稳定需求",
-        "verified": true
-      }
-    ],
-    "protocols": [
-      "Shadowsocks / Trojan / VLESS（以实时订阅为准）"
-    ],
-    "regions": [
-      "香港",
-      "日本",
-      "新加坡",
-      "台湾",
-      "美国",
-      "欧洲（德国/英国）",
-      "韩国"
-    ],
-    "deviceLimit": "5–8 台设备",
-    "aiSupport": [
-      "ChatGPT",
-      "Claude（参考资料提及针对 AI 与流媒体双 ISP 原生落地）"
-    ],
-    "streamingSupport": [
-      "Netflix",
-      "Disney+",
-      "TikTok",
-      "韩区流媒体"
-    ],
-    "advantages": [
-      "IEPL 纯专线定位，主打晚高峰抗拥堵与高稳定性",
-      "入门版即支持 5 台设备，主力版支持高达 8 台设备与千兆端口",
-      "提供专属优惠码 yxr888，覆含韩国在内的 7 大核心区域"
-    ],
-    "disadvantages": [
-      "月付起步价（¥24）高于普通公网中转机场",
-      "无免费无限期试用，首次需按月购买体验",
-      "本站尚未执行本地实测跑分"
-    ],
-    "suitableFor": [
-      "重度依赖晚高峰稳定性的远程办公、开发与 AI 生产力用户",
-      "设备数量较多（5–8 台）且需要原生流媒体/AI 解锁的用户"
-    ],
-    "categories": [
-      "premium",
-      "stable",
-      "ai",
-      "streaming"
-    ],
-    "sources": [
-      "参考导航站公开套餐归档（2026-12-02 核对）"
-    ],
-    "lastVerified": "2026-12-02",
-    "testStatus": "official-data",
-    "unverifiedNotes": [
-      "本地晚高峰实测丢包率与速率：尚未核实"
-    ]
-  },
-  {
-    "id": "flashleap",
-    "name": "闪跃 FlashLeap",
-    "slug": "flashleap",
-    "description": "定位电竞级低延迟的 IPLC 纯专线机场，¥24/月起提供 150GB 流量，支持专属优惠码 shanyue 与千兆级进阶方案。",
-    "officialUrl": "https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3",
-    "affiliateUrl": "https://vip02.flashleapaff.com/#/?code=8ZIV6HQ3",
-    "couponCode": "shanyue",
-    "startingPrice": 24,
-    "startingCycleLabel": "月付起步",
-    "currency": "CNY",
-    "lineType": "IPLC 纯专线骨干",
-    "plans": [
-      {
-        "name": "纯专线入门版",
-        "price": 24,
-        "currency": "CNY",
-        "billingCycle": "monthly",
-        "billingCycleLabel": "月付",
-        "trafficGb": 150,
-        "trafficLabel": "150 GB / 月",
-        "multiplier": 1,
-        "speedLimit": "500 Mbps",
-        "deviceLimit": "4台设备",
-        "note": "¥24/月起，150GB/月 IPLC 纯专线，优惠码 shanyue",
-        "verified": true
-      },
-      {
-        "name": "纯专线进阶版",
-        "price": 46,
-        "currency": "CNY",
-        "billingCycle": "monthly",
-        "billingCycleLabel": "月付",
-        "trafficGb": 360,
-        "trafficLabel": "360 GB / 月",
-        "multiplier": 1,
-        "speedLimit": "1000 Mbps",
-        "deviceLimit": "6台设备",
-        "note": "面向低延迟外服联机与 4K 流媒体",
-        "verified": true
-      }
-    ],
-    "protocols": [
-      "Shadowsocks / Trojan（以实时订阅列表为准）"
-    ],
-    "regions": [
-      "香港",
-      "日本",
-      "新加坡",
-      "台湾",
-      "美国",
-      "欧洲（德国/英国）"
-    ],
-    "deviceLimit": "4–6 台设备",
-    "aiSupport": [
-      "ChatGPT",
-      "Claude"
-    ],
-    "streamingSupport": [
-      "Netflix",
-      "Disney+",
-      "Bilibili 港澳台"
-    ],
-    "advantages": [
-      "IPLC 纯专线直连定位，主打外服游戏低延迟与晚高峰稳定",
-      "150GB–360GB 流量配额充裕，进阶版每 GB 折合约 ¥0.128",
-      "可使用专属优惠码 shanyue 获取立减"
-    ],
-    "disadvantages": [
-      "大型活动期间部分热门套餐或节点可能需关注库存",
-      "24 元月付起步定位中高端专线人群",
-      "本站尚未执行本地实测跑分"
-    ],
-    "suitableFor": [
-      "外服联机游戏玩家及对抖动/延迟极其敏感的用户",
-      "追求 4K 流媒体秒开与稳定 AI 访问的用户"
-    ],
-    "categories": [
-      "premium",
-      "stable",
-      "ai",
-      "streaming"
-    ],
-    "sources": [
-      "参考导航站公开套餐归档（2026-12-02 核对）"
-    ],
-    "lastVerified": "2026-12-02",
-    "testStatus": "official-data",
-    "unverifiedNotes": [
-      "本地三网实际游戏延迟与晚高峰实测：尚未核实"
-    ]
-  },
-  {
-    "id": "lingmao",
-    "name": "灵猫",
-    "slug": "lingmao",
-    "description": "聚焦真实 IPLC 专线与原生 IP 解锁的中高端机场，基础 IPLC 专线版 ¥25/月（150GB），旗舰大流量版 ¥48/月（350GB/千兆带宽）。",
-    "officialUrl": "https://vip02.civetaff.com/#/?code=SXY8qyrG",
-    "affiliateUrl": "https://vip02.civetaff.com/#/?code=SXY8qyrG",
-    "startingPrice": 25,
-    "startingCycleLabel": "月付起步",
-    "currency": "CNY",
-    "lineType": "真实 IPLC 专线网络",
-    "plans": [
-      {
-        "name": "IPLC 专线版",
-        "price": 25,
-        "currency": "CNY",
-        "billingCycle": "monthly",
-        "billingCycleLabel": "月付",
-        "trafficGb": 150,
-        "trafficLabel": "150 GB / 月",
-        "multiplier": 1,
-        "speedLimit": "500 Mbps",
-        "deviceLimit": "4台设备",
-        "note": "¥25/月起，150GB/月真实 IPLC 专线",
-        "verified": true
-      },
-      {
-        "name": "旗舰大流量版",
-        "price": 48,
-        "currency": "CNY",
-        "billingCycle": "monthly",
-        "billingCycleLabel": "月付",
-        "trafficGb": 350,
-        "trafficLabel": "350 GB / 月",
-        "multiplier": 1,
-        "speedLimit": "1000 Mbps",
-        "deviceLimit": "6台设备",
-        "note": "全节点原生 IP 流媒体与 AI 解锁定位",
-        "verified": true
-      }
-    ],
-    "protocols": [
-      "Shadowsocks / Trojan（以实时订阅列表为准）"
-    ],
-    "regions": [
-      "香港",
-      "日本",
-      "新加坡",
-      "台湾",
-      "美国",
-      "欧洲（德国/英国）"
-    ],
-    "deviceLimit": "4–6 台设备",
-    "aiSupport": [
-      "ChatGPT",
-      "Claude（参考资料提及原生支持）"
-    ],
-    "streamingSupport": [
-      "Netflix",
-      "Disney+",
-      "原生流媒体解锁"
-    ],
-    "advantages": [
-      "纯正 IPLC 专线架构定位，抗波动与跨境延迟表现较好",
-      "150GB/月起配额充足，旗舰版提供 350GB 与千兆端口",
-      "兼顾原生流媒体与 AI 工具解锁场景"
-    ],
-    "disadvantages": [
-      "¥25 月付起步处于专线常规区间，非超低价路线",
-      "本站尚未执行独立实测跑分"
-    ],
-    "suitableFor": [
-      "需要原生 IP 解锁流媒体和 AI 工具的日常主力用户",
-      "希望一步到位使用 IPLC 专线的稳定优先用户"
-    ],
-    "categories": [
-      "premium",
-      "stable",
-      "ai",
-      "streaming"
-    ],
-    "sources": [
-      "参考导航站公开套餐归档（2026-12-02 核对）"
-    ],
-    "lastVerified": "2026-12-02",
-    "testStatus": "official-data",
-    "unverifiedNotes": [
-      "各地区原生 IP 实际解锁状态与本地测速：尚未核实"
-    ]
-  },
-  {
-    "id": "laddercloud",
-    "name": "梯子云 LadderCloud",
-    "slug": "laddercloud",
-    "description": "兼顾优化中转与高带宽专线的大流量机场，¥25/月起提供 125GB 流量，高阶方案最高支持 350GB–500GB 弹性重度配额。",
-    "officialUrl": "https://varnexa.ladderaff.com/#/?code=eC6eLAbq",
-    "affiliateUrl": "https://varnexa.ladderaff.com/#/?code=eC6eLAbq",
-    "startingPrice": 25,
-    "startingCycleLabel": "月付起步",
-    "currency": "CNY",
-    "lineType": "优化中转与专线结合",
-    "plans": [
-      {
-        "name": "中转基础版",
-        "price": 25,
-        "currency": "CNY",
-        "billingCycle": "monthly",
-        "billingCycleLabel": "月付",
-        "trafficGb": 125,
-        "trafficLabel": "125 GB / 月",
-        "multiplier": 1,
-        "speedLimit": "500 Mbps",
-        "deviceLimit": "4台设备",
-        "note": "¥25/月起，125GB 高速中转",
-        "verified": true
-      },
-      {
-        "name": "海量专线版",
-        "price": 48,
-        "currency": "CNY",
-        "billingCycle": "monthly",
-        "billingCycleLabel": "月付",
-        "trafficGb": 350,
-        "trafficLabel": "350 GB / 月（另提供最高 500GB 方案）",
-        "multiplier": 1,
-        "speedLimit": "1000 Mbps",
-        "deviceLimit": "6台设备",
-        "note": "千兆高带宽上限，面向大文件下载与重度用户",
-        "verified": true
-      }
-    ],
-    "protocols": [
-      "Shadowsocks / Trojan / VLESS（以实时订阅列表为准）"
-    ],
-    "regions": [
-      "香港",
-      "日本",
-      "新加坡",
-      "台湾",
-      "美国",
-      "欧洲（德国/英国）"
-    ],
-    "deviceLimit": "4–6 台设备",
-    "aiSupport": [
-      "ChatGPT",
-      "Claude"
-    ],
-    "streamingSupport": [
-      "Netflix",
-      "Disney+"
-    ],
-    "advantages": [
-      "中转与专线结合，兼顾高带宽大文件下载稳定性",
-      "套餐体系最高可扩展至 500GB 级重度使用需求",
-      "端口上限 500–1000 Mbps 宽裕"
-    ],
-    "disadvantages": [
-      "¥25 起步档（125GB）折算每 GB 成本为 ¥0.20，高于入门经济型机场",
-      "本站尚未执行独立晚高峰测速"
-    ],
-    "suitableFor": [
-      "有大文件拉取、高清视频与重度开发依赖的用户",
-      "需要弹性升级至 350GB–500GB 档位的稳定主力用户"
-    ],
-    "categories": [
-      "premium",
-      "stable",
-      "streaming"
-    ],
-    "sources": [
-      "参考导航站公开套餐归档（2026-12-02 核对）"
-    ],
-    "lastVerified": "2026-12-02",
-    "testStatus": "official-data",
-    "unverifiedNotes": [
-      "500GB 更高阶档位实时价格与本地实测速率：尚未核实"
-    ]
-  },
-  {
-    "id": "wavenet",
-    "name": "浪网 WaveNet",
-    "slug": "wavenet",
-    "description": "主打自研客户端优化线路与 VLESS 先进加密协议的进阶机场，起步 ¥30/月（150GB），旗舰版 ¥58/月支持 360GB 与 8 台设备。",
-    "officialUrl": "https://varnexa.wavenetaff.com/#/?code=8fwQQBdy",
-    "affiliateUrl": "https://varnexa.wavenetaff.com/#/?code=8fwQQBdy",
-    "startingPrice": 30,
-    "startingCycleLabel": "月付起步",
-    "currency": "CNY",
-    "lineType": "自研客户端优化线路",
-    "plans": [
-      {
-        "name": "自研优化版",
-        "price": 30,
-        "currency": "CNY",
-        "billingCycle": "monthly",
-        "billingCycleLabel": "月付",
-        "trafficGb": 150,
-        "trafficLabel": "150 GB / 月",
-        "multiplier": 1,
-        "speedLimit": "600 Mbps",
-        "deviceLimit": "5台设备",
-        "note": "¥30/月起，150GB/月自研客户端优化线路",
-        "verified": true
-      },
-      {
-        "name": "自研旗舰版",
-        "price": 58,
-        "currency": "CNY",
-        "billingCycle": "monthly",
-        "billingCycleLabel": "月付",
-        "trafficGb": 360,
-        "trafficLabel": "360 GB / 月",
-        "multiplier": 1,
-        "speedLimit": "1000 Mbps",
-        "deviceLimit": "8台设备",
-        "note": "VLESS 先进协议高流量与多设备方案",
-        "verified": true
-      }
-    ],
-    "protocols": [
-      "VLESS"
-    ],
-    "regions": [
-      "香港",
-      "日本",
-      "新加坡",
-      "台湾",
-      "美国",
-      "欧洲（德国/英国）"
-    ],
-    "deviceLimit": "5–8 台设备",
-    "aiSupport": [
-      "ChatGPT",
-      "Claude"
-    ],
-    "streamingSupport": [
-      "Netflix",
-      "Disney+"
-    ],
-    "advantages": [
-      "提供自研客户端线路优化，注重抗干扰与抗拥塞体验",
-      "150GB 起步配额充裕，支持 5–8 台多设备并发",
-      "采用现代 VLESS 加密协议"
-    ],
-    "disadvantages": [
-      "¥30 月付起步门槛较高，主要面向进阶及严肃需求用户",
-      "本站尚未执行独立本地实测"
-    ],
-    "suitableFor": [
-      "多设备（5–8 台）且不想过度折腾复杂配置的进阶用户",
-      "把抗干扰能力放在首位、预算充足的工作与生产力用户"
-    ],
-    "categories": [
-      "premium",
-      "stable",
-      "ai"
-    ],
-    "sources": [
-      "参考导航站公开套餐归档（2026-12-02 核对）"
-    ],
-    "lastVerified": "2026-12-02",
-    "testStatus": "official-data",
-    "unverifiedNotes": [
-      "自研客户端平台支持清单与本地实测延迟：尚未核实"
     ]
   }
 ];

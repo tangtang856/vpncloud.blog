@@ -7,7 +7,7 @@
 
   var base = document.documentElement.getAttribute("data-base") || ".";
   var airports = window.VPNCLOUD_AIRPORTS;
-  var selected = ["breezenet", "feiv", "yinxingren"];
+  var selected = ["breezenet", "muguang", "feimaoyun"];
 
   function rel(path) {
     return base === "." ? path : base + "/" + path;
@@ -225,7 +225,7 @@
     var resetBtn = document.getElementById("compare-reset");
     if (resetBtn) {
       resetBtn.addEventListener("click", function () {
-        selected = ["breezenet", "feiv", "yinxingren"];
+        selected = ["breezenet", "muguang", "feimaoyun"];
         render();
       });
     }
