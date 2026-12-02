@@ -41,6 +41,10 @@
         <a href="../index.html">首页</a><a href="../recommend/index.html">机场推荐</a><a href="../ranking/index.html">机场排行</a><a href="../review/index.html">机场评测</a><a href="../compare/index.html">机场对比</a><a href="../guides/index.html">使用教程</a><a href="../blog/index.html">博客文章</a>
       </nav>
       <div class="header-actions">
+        <button type="button" class="btn-contact-pill" data-open-contact aria-label="联络我们">
+          <span class="contact-dot" aria-hidden="true"></span>
+          <span>联络我们</span>
+        </button>
         <button type="button" class="btn-search-pill" data-open-search aria-label="站内搜索">
           <span>搜索全站</span>
           <span class="kbd-hint">Ctrl+K</span>
@@ -52,6 +56,7 @@
     </div>
     <nav id="mobile-drawer" class="mobile-drawer" aria-label="移动端导航">
       <a href="../index.html">首页</a><a href="../recommend/index.html">机场推荐</a><a href="../ranking/index.html">机场排行</a><a href="../review/index.html">机场评测</a><a href="../compare/index.html">机场对比</a><a href="../guides/index.html">使用教程</a><a href="../blog/index.html">博客文章</a>
+      <button type="button" class="btn-contact-pill" style="margin-top:0.55rem;width:100%;justify-content:center;" data-open-contact>联络我们（Gmail / Telegram）</button>
     </nav>
   </header>
 
@@ -74,6 +79,7 @@
       <section class="section">
         <div class="container">
           <article class="prose" style="max-width:860px;">
+            
             <h2>信息参考性质</h2><p>本站展示的各类机场品牌简介、参考价格与功能特性均整理自互联网公开资料，仅供技术研究与网络工具选型参考。代理服务的稳定性、域名可用性与退款政策完全由第三方服务商独立负责，本站不提供任何形式的背书或收益/可用性担保。</p><h2>合规使用提醒</h2><p>请用户在使用任何跨境网络工具与客户端软件时，自觉遵守所在地法律法规，仅用于合法合规的学术检索、跨境开发文档访问与技术研究用途。</p>
             <p style="margin-top:1.5rem;font-size:0.88rem;color:var(--text-muted);">最近更新日期：2026-12-02</p>
           </article>
@@ -138,6 +144,44 @@
         <button type="button" id="site-search-close" class="btn btn-secondary btn-sm">关闭</button>
       </div>
       <div id="site-search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <div id="contact-modal" class="search-backdrop" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+    <div class="contact-dialog">
+      <div class="contact-modal-head">
+        <div>
+          <h2 id="contact-modal-title">联络我们 · 官方对接与资料勘误</h2>
+          <p>如需反馈机场套餐价格变动、链接勘误或咨询合规商务合作，欢迎通过以下官方渠道直连维护团队。</p>
+        </div>
+        <button type="button" id="contact-modal-close" class="btn btn-ghost-dark btn-sm">关闭</button>
+      </div>
+      <div class="contact-modal-body">
+        <div class="contact-channel-grid">
+          <div class="contact-channel-card">
+            <span class="contact-channel-label">Gmail 官方邮箱</span>
+            <div class="contact-channel-value">xintangtang888@gmail.com</div>
+            <p style="margin:0;font-size:0.82rem;color:var(--text-secondary);">适合发送详细商务合作方案、品牌档案勘误表与正式授权函件。</p>
+            <div class="contact-channel-actions">
+              <a class="btn btn-primary btn-sm" href="mailto:xintangtang888@gmail.com">发送 Gmail 邮件</a>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-text="xintangtang888@gmail.com">复制邮箱</button>
+            </div>
+          </div>
+          <div class="contact-channel-card">
+            <span class="contact-channel-label">Telegram 即时联络</span>
+            <div class="contact-channel-value">@xintangtang</div>
+            <p style="margin:0;font-size:0.82rem;color:var(--text-secondary);">适合快速同步入口域名更新、限时优惠码通知与即时沟通。</p>
+            <div class="contact-channel-actions">
+              <a class="btn btn-teal btn-sm" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer nofollow">打开 Telegram</a>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-text="@xintangtang">复制账号</button>
+            </div>
+          </div>
+        </div>
+        <div class="contact-policy-note">
+          <strong>回复时效与合作原则：</strong>邮件与 Telegram 消息通常于 24 小时内处理回复。本站坚持客观核验原则，不接受以隐藏风险或虚构测速跑分为条件的推广合作。
+          <a href="../contact/index.html" style="font-weight:700;margin-left:0.35rem;">查看完整联系页面 →</a>
+        </div>
+      </div>
     </div>
   </div>
 

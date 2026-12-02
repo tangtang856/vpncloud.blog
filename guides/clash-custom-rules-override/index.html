@@ -42,6 +42,10 @@
         <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html" aria-current="page">使用教程</a><a href="../../blog/index.html">博客文章</a>
       </nav>
       <div class="header-actions">
+        <button type="button" class="btn-contact-pill" data-open-contact aria-label="联络我们">
+          <span class="contact-dot" aria-hidden="true"></span>
+          <span>联络我们</span>
+        </button>
         <button type="button" class="btn-search-pill" data-open-search aria-label="站内搜索">
           <span>搜索全站</span>
           <span class="kbd-hint">Ctrl+K</span>
@@ -53,6 +57,7 @@
     </div>
     <nav id="mobile-drawer" class="mobile-drawer" aria-label="移动端导航">
       <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html" aria-current="page">使用教程</a><a href="../../blog/index.html">博客文章</a>
+      <button type="button" class="btn-contact-pill" style="margin-top:0.55rem;width:100%;justify-content:center;" data-open-contact>联络我们（Gmail / Telegram）</button>
     </nav>
   </header>
 
@@ -196,6 +201,44 @@
         <button type="button" id="site-search-close" class="btn btn-secondary btn-sm">关闭</button>
       </div>
       <div id="site-search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <div id="contact-modal" class="search-backdrop" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+    <div class="contact-dialog">
+      <div class="contact-modal-head">
+        <div>
+          <h2 id="contact-modal-title">联络我们 · 官方对接与资料勘误</h2>
+          <p>如需反馈机场套餐价格变动、链接勘误或咨询合规商务合作，欢迎通过以下官方渠道直连维护团队。</p>
+        </div>
+        <button type="button" id="contact-modal-close" class="btn btn-ghost-dark btn-sm">关闭</button>
+      </div>
+      <div class="contact-modal-body">
+        <div class="contact-channel-grid">
+          <div class="contact-channel-card">
+            <span class="contact-channel-label">Gmail 官方邮箱</span>
+            <div class="contact-channel-value">xintangtang888@gmail.com</div>
+            <p style="margin:0;font-size:0.82rem;color:var(--text-secondary);">适合发送详细商务合作方案、品牌档案勘误表与正式授权函件。</p>
+            <div class="contact-channel-actions">
+              <a class="btn btn-primary btn-sm" href="mailto:xintangtang888@gmail.com">发送 Gmail 邮件</a>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-text="xintangtang888@gmail.com">复制邮箱</button>
+            </div>
+          </div>
+          <div class="contact-channel-card">
+            <span class="contact-channel-label">Telegram 即时联络</span>
+            <div class="contact-channel-value">@xintangtang</div>
+            <p style="margin:0;font-size:0.82rem;color:var(--text-secondary);">适合快速同步入口域名更新、限时优惠码通知与即时沟通。</p>
+            <div class="contact-channel-actions">
+              <a class="btn btn-teal btn-sm" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer nofollow">打开 Telegram</a>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-text="@xintangtang">复制账号</button>
+            </div>
+          </div>
+        </div>
+        <div class="contact-policy-note">
+          <strong>回复时效与合作原则：</strong>邮件与 Telegram 消息通常于 24 小时内处理回复。本站坚持客观核验原则，不接受以隐藏风险或虚构测速跑分为条件的推广合作。
+          <a href="../../contact/index.html" style="font-weight:700;margin-left:0.35rem;">查看完整联系页面 →</a>
+        </div>
+      </div>
     </div>
   </div>
 

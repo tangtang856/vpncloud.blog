@@ -2413,17 +2413,38 @@ function buildTrustAndUtilityPages() {
     },
     {
       slug: "contact",
-      title: "联系我们与资料纠错反馈 | vpncloud.blog",
-      h1: "联系方式与资料纠错",
-      desc: "如发现机场套餐价格变动、链接失效或需要更正公开资料，欢迎通过 GitHub Issues 提交反馈。",
+      title: "联系我们与资料纠错反馈（Gmail / Telegram） | vpncloud.blog",
+      h1: "联系方式与官方对接渠道",
+      desc: "如需反馈机场套餐价格变动、入口链接更新或咨询商务合作，可通过 Gmail (xintangtang888@gmail.com) 与 Telegram (@xintangtang) 联系我们。",
+      extraHtml: `
+        <div class="contact-channel-grid" style="margin:1.25rem 0 1.5rem;">
+          <div class="contact-channel-card">
+            <span class="contact-channel-label">Gmail 官方邮箱</span>
+            <div class="contact-channel-value">xintangtang888@gmail.com</div>
+            <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">适合发送正式商务对接、品牌公开资料勘误与长篇图文说明。</p>
+            <div class="contact-channel-actions">
+              <a class="btn btn-primary btn-sm" href="mailto:xintangtang888@gmail.com">发送 Gmail 邮件</a>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-text="xintangtang888@gmail.com">复制邮箱</button>
+            </div>
+          </div>
+          <div class="contact-channel-card">
+            <span class="contact-channel-label">Telegram 即时联络</span>
+            <div class="contact-channel-value">@xintangtang</div>
+            <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">适合快速沟通域名变动、优惠码上新通知与实时反馈。</p>
+            <div class="contact-channel-actions">
+              <a class="btn btn-teal btn-sm" href="https://t.me/xintangtang" target="_blank" rel="noopener noreferrer nofollow">打开 Telegram (@xintangtang)</a>
+              <button type="button" class="btn btn-secondary btn-sm" data-copy-text="@xintangtang">复制账号</button>
+            </div>
+          </div>
+        </div>`,
       sections: [
         {
           h: "资料纠错与更新提交",
-          p: "由于代理服务商的套餐定价和入口域名可能随时调整，如果你发现本站某项公开参考价格与官方最新面板不一致，欢迎前往本站代码仓库提交 Issue 或 Pull Request：https://github.com/tangtang856/vpncloud.blog/issues"
+          p: "由于代理服务商的套餐定价、优惠码和入口域名可能随时调整，如果你发现本站某项公开参考价格与官方最新面板不一致，欢迎直接通过上述 Gmail 或 Telegram 联系我们，也可前往代码仓库提交 Issue：https://github.com/tangtang856/vpncloud.blog/issues"
         },
         {
           h: "合作与合规声明",
-          p: "本站不接受任何以篡改评测客观性、隐藏缺点或虚构测速数据为条件的付费软文投放。"
+          p: "我们通常于 24 小时内处理邮件与 Telegram 讯息。本站严格遵守编辑政策，不接受任何以篡改评测客观性、隐藏风险或虚构测速数据为条件的付费软文投放。"
         }
       ]
     },
@@ -2473,6 +2494,7 @@ function buildTrustAndUtilityPages() {
       <section class="section">
         <div class="container">
           <article class="prose" style="max-width:860px;">
+            ${(tp as any).extraHtml || ""}
             ${tp.sections.map((s) => `<h2>${esc(s.h)}</h2><p>${esc(s.p)}</p>`).join("")}
             <p style="margin-top:1.5rem;font-size:0.88rem;color:var(--text-muted);">最近更新日期：${LAST_UPDATED}</p>
           </article>

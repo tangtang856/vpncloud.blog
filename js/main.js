@@ -91,12 +91,49 @@
   }
 
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closeSearch();
+    if (e.key === "Escape") {
+      closeSearch();
+      closeContact();
+    }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
       openSearch();
     }
   });
+
+  // Contact Modal
+  var contactModal = document.getElementById("contact-modal");
+  var contactCloseBtn = document.getElementById("contact-modal-close");
+
+  function openContact() {
+    if (!contactModal) return;
+    contactModal.classList.add("is-open");
+  }
+
+  function closeContact() {
+    if (!contactModal) return;
+    contactModal.classList.remove("is-open");
+  }
+
+  document.querySelectorAll("[data-open-contact]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (drawer && drawer.classList.contains("is-open")) {
+        drawer.classList.remove("is-open");
+        if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+      }
+      openContact();
+    });
+  });
+
+  if (contactCloseBtn) {
+    contactCloseBtn.addEventListener("click", closeContact);
+  }
+
+  if (contactModal) {
+    contactModal.addEventListener("click", function (e) {
+      if (e.target === contactModal) closeContact();
+    });
+  }
 
   // Hub Filter + Optional Live Keyword Filter
   function applyHubFilters(targetId) {
@@ -148,21 +185,26 @@
   }
 
   document.addEventListener("click", function (e) {
-    var btn = e.target.closest("[data-copy-coupon]");
-    if (!btn) return;
-    var code = btn.getAttribute("data-copy-coupon");
-    if (!code) return;
+    var couponBtn = e.target.closest("[data-copy-coupon]");
+    var textBtn = e.target.closest("[data-copy-text]");
+    var val = couponBtn
+      ? couponBtn.getAttribute("data-copy-coupon")
+      : textBtn
+      ? textBtn.getAttribute("data-copy-text")
+      : null;
+    if (!val) return;
+    var prefix = couponBtn ? "已复制优惠码：" : "已复制联系方式：";
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(code).then(
+      navigator.clipboard.writeText(val).then(
         function () {
-          showToast("已复制优惠码：" + code);
+          showToast(prefix + val);
         },
         function () {
-          showToast("优惠码：" + code);
+          showToast(val);
         }
       );
     } else {
-      showToast("优惠码：" + code);
+      showToast(val);
     }
   });
 
