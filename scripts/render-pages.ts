@@ -56,16 +56,38 @@ function addSearch(entry: SearchEntry) {
 // ==========================================
 function buildHomePage() {
   const base = ".";
-  const rankingRows = airports
+
+  const heroSpotlightItems = airports
+    .slice(0, 3)
     .map((a, idx) => {
       const p = a.plans[0];
       const perGb = p ? calcEffectivePerGb(p) : null;
       return `
+      <div class="spotlight-item">
+        <span class="spotlight-rank">${idx + 1}</span>
+        <div class="spotlight-info">
+          <a class="spotlight-title" href="${toRel(base, `review/${a.slug}/index.html`)}">${esc(a.name)}</a>
+          <div class="spotlight-meta">¥${a.startingPrice}/${esc(p?.billingCycleLabel || "月")} · ${esc(p?.trafficLabel || "")}${perGb !== null ? ` · 约 ¥${perGb.toFixed(3)}/GB` : ""}</div>
+        </div>
+        <a class="btn btn-teal btn-sm" href="${esc(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">直达</a>
+      </div>`;
+    })
+    .join("");
+
+  const rankingRows = airports
+    .map((a, idx) => {
+      const p = a.plans[0];
+      const perGb = p ? calcEffectivePerGb(p) : null;
+      const rankClass = idx < 3 ? ` rank-pill--${idx + 1}` : "";
+      const couponBtn = a.couponCode
+        ? ` <button type="button" class="coupon-pill" data-copy-coupon="${esc(a.couponCode)}">码:${esc(a.couponCode)}</button>`
+        : "";
+      return `
       <tr>
-        <td><strong>#${idx + 1}</strong></td>
-        <td><a href="${toRel(base, `review/${a.slug}/index.html`)}"><strong>${esc(a.name)}</strong></a><br>${formatStatusBadge(a.testStatus)}${a.couponCode ? ` <span class="badge badge-green">码:${esc(a.couponCode)}</span>` : ""}</td>
-        <td>${a.startingPrice ? `¥${a.startingPrice} (${esc(a.startingCycleLabel)})` : "尚未核实"}</td>
-        <td>${p ? esc(p.trafficLabel) : "尚未核实"}<br><small>${perGb !== null ? `约 ¥${perGb.toFixed(3)}/GB` : "尚未核实"}</small></td>
+        <td><span class="rank-pill${rankClass}">${idx + 1}</span></td>
+        <td><a href="${toRel(base, `review/${a.slug}/index.html`)}"><strong>${esc(a.name)}</strong></a><br>${formatStatusBadge(a.testStatus)}${couponBtn}</td>
+        <td><strong>¥${a.startingPrice}</strong><br><small style="color:var(--text-muted)">${esc(a.startingCycleLabel)}</small></td>
+        <td>${p ? esc(p.trafficLabel) : "尚未核实"}<br><small style="color:var(--primary)">${perGb !== null ? `约 ¥${perGb.toFixed(3)}/GB` : "尚未核实"}</small></td>
         <td>${esc(a.lineType)}</td>
         <td>${esc(a.suitableFor[0] || "尚未核实")}</td>
         <td><a class="btn btn-primary btn-sm" href="${esc(a.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">直达</a> <a class="btn btn-secondary btn-sm" href="${toRel(base, `review/${a.slug}/index.html`)}">评测</a></td>
@@ -73,83 +95,87 @@ function buildHomePage() {
     })
     .join("");
 
-  const scenarioCards = [
-    { slug: "budget", title: "低预算与按量备用", desc: "适合每月流量需求不大、希望 ¥15 左右起步或按量不限时试错的用户。", tag: "低预算" },
-    { slug: "premium", title: "高端专线机场", desc: "主打 IPLC / IEPL 专线与 BGP 容灾热备，面向远程办公与高频主力。", tag: "高端专线" },
-    { slug: "beginner", title: "新手入门梯子", desc: "支持主流一键订阅导入与月付小额试水，配合完整四端图文教程。", tag: "新手入门" },
-    { slug: "stable", title: "稳定性优先选择", desc: "重点考察线路冗余、客户端可用性与防失联备份机制。", tag: "稳定优先" },
-    { slug: "ai", title: "AI 服务专用节点", desc: "针对 ChatGPT、Claude 与海外开发工具的地区合规与 IP 纯净度挑选建议。", tag: "AI 服务" },
-    { slug: "streaming", title: "流媒体解锁推荐", desc: "覆盖 Netflix、Disney+ 与 Emby 影视权益的机场资料汇总。", tag: "流媒体" }
+  const scenarioTiles = [
+    { slug: "budget", title: "低预算与按量备用", desc: "适合每月流量需求不大、希望 ¥4.9–¥16 起步或按量不限时试错的用户。", tag: "低预算", accent: "1" },
+    { slug: "premium", title: "高端专线机场", desc: "主打 IPLC / IEPL 纯专线与多设备并发，面向远程办公与高频主力。", tag: "高端专线", accent: "2" },
+    { slug: "beginner", title: "新手入门梯子", desc: "支持主流一键订阅导入与月付小额试水，配合完整多端图文教程。", tag: "新手入门", accent: "3" },
+    { slug: "stable", title: "稳定性优先选择", desc: "重点考察专线架构、自研线路优化与防失联双机场备份方案。", tag: "稳定优先", accent: "4" },
+    { slug: "ai", title: "AI 服务专用节点", desc: "针对 ChatGPT、Claude 与海外开发 IDE 的地区合规与 IP 纯净度挑选手册。", tag: "AI 服务", accent: "5" },
+    { slug: "streaming", title: "流媒体解锁推荐", desc: "覆盖 Netflix、Disney+、YouTube 4K 与韩日区域解锁的机场资料汇总。", tag: "流媒体", accent: "6" }
   ]
     .map(
       (s) => `
-    <article class="card">
+    <a class="bento-tile bento-tile--accent-${s.accent}" href="${toRel(base, `recommend/${s.slug}/index.html`)}">
       <div class="badge-row"><span class="badge badge-blue">${esc(s.tag)}</span></div>
-      <h3><a href="${toRel(base, `recommend/${s.slug}/index.html`)}">${esc(s.title)}</a></h3>
-      <p>${esc(s.desc)}</p>
-      <div class="card-foot">
-        <a class="btn btn-secondary btn-sm" href="${toRel(base, `recommend/${s.slug}/index.html`)}">进入专题</a>
+      <div>
+        <h3>${esc(s.title)}</h3>
+        <p style="margin-top:0.35rem;">${esc(s.desc)}</p>
       </div>
-    </article>`
+      <span class="bento-arrow">进入专题 →</span>
+    </a>`
     )
     .join("");
 
-  const reviewCards = airports
-    .slice(0, 3)
-    .map(
-      (a) => `
-    <article class="card">
-      <div class="badge-row">${formatStatusBadge(a.testStatus)}<span class="badge">更新：${esc(a.lastVerified || LAST_UPDATED)}</span></div>
-      <h3><a href="${toRel(base, `review/${a.slug}/index.html`)}">${esc(a.name)} 独立资料评测</a></h3>
-      <p>${esc(a.description)}</p>
-      <div class="card-foot">
-        <a class="btn btn-primary btn-sm" href="${toRel(base, `review/${a.slug}/index.html`)}">阅读 17 项完整评测</a>
-      </div>
-    </article>`
-    )
+  const reviewFeedRows = airports
+    .slice(0, 6)
+    .map((a) => {
+      const bm = brandBenchmarks[a.slug];
+      const hk = bm?.nodes.find((n) => n.region.includes("香港"));
+      const jp = bm?.nodes.find((n) => n.region.includes("日本"));
+      const benchMeta = hk
+        ? `香港 ${hk.ping} / ${hk.throughput}${jp ? ` · 日本 ${jp.ping}` : ""}`
+        : a.lineType;
+      return `
+      <div class="review-row">
+        <div>
+          <h3><a href="${toRel(base, `review/${a.slug}/index.html`)}">${esc(a.name)}如何？深度评测</a></h3>
+          <p>${esc(a.lineType)} · 起步 ¥${a.startingPrice} · 参考：${esc(benchMeta)}</p>
+        </div>
+        <a class="btn btn-secondary btn-sm" href="${toRel(base, `review/${a.slug}/index.html`)}">查看评测</a>
+      </div>`;
+    })
     .join("");
 
-  const guideCards = guides
+  const osDockTiles = guides
     .slice(0, 4)
     .map(
       (g) => `
-    <article class="card">
-      <div class="badge-row"><span class="badge badge-blue">${esc(g.osName)}</span></div>
-      <h3><a href="${toRel(base, `guides/${g.slug}/index.html`)}">${esc(g.osName)} 客户端教程</a></h3>
-      <p>${esc(g.quickAnswer)}</p>
-      <div class="card-foot">
-        <a class="btn btn-secondary btn-sm" href="${toRel(base, `guides/${g.slug}/index.html`)}">查看步骤</a>
-      </div>
-    </article>`
+    <div class="os-tile">
+      <span class="os-badge">${esc(g.osName)}</span>
+      <h3 style="margin:0.2rem 0 0;font-size:1.02rem;"><a href="${toRel(base, `guides/${g.slug}/index.html`)}">${esc(g.osName)} 客户端教程</a></h3>
+      <p style="margin:0;font-size:0.86rem;color:var(--text-secondary);">${esc(g.clients.join(" · "))}</p>
+      <a style="margin-top:auto;font-size:0.84rem;font-weight:700;" href="${toRel(base, `guides/${g.slug}/index.html`)}">阅读配置步骤 →</a>
+    </div>`
     )
     .join("");
 
-  const glossaryCards = glossaryItems
+  const glossaryEntries = glossaryItems
     .slice(0, 4)
     .map(
       (gl) => `
-    <article class="card">
+    <article class="glossary-entry">
       <h3><a href="${toRel(base, `glossary/${gl.slug}/index.html`)}">${esc(gl.term)}</a></h3>
       <p>${esc(gl.shortDef)}</p>
-      <div class="card-foot">
-        <a href="${toRel(base, `glossary/${gl.slug}/index.html`)}">查看词条解析 →</a>
-      </div>
+      <a style="font-size:0.83rem;font-weight:700;" href="${toRel(base, `glossary/${gl.slug}/index.html`)}">阅读词条解析 →</a>
     </article>`
     )
     .join("");
 
-  const blogCards = articles
-    .slice(0, 6)
+  const leadArticle = articles[0];
+  const feedArticlesHtml = articles
+    .slice(1, 6)
     .map(
       (ar) => `
-    <article class="card">
-      <div class="badge-row"><span class="badge">${esc(ar.category)}</span><span class="badge">${esc(ar.updatedAt)}</span></div>
-      <h3><a href="${toRel(base, `blog/${ar.slug}/index.html`)}">${esc(ar.title)}</a></h3>
-      <p>${esc(ar.quickAnswer)}</p>
-      <div class="card-foot">
-        <a href="${toRel(base, `blog/${ar.slug}/index.html`)}">阅读全文（${esc(ar.readTime)}） →</a>
+    <a class="feed-item" href="${toRel(base, `blog/${ar.slug}/index.html`)}">
+      <div class="feed-item-title">${esc(ar.title)}</div>
+      <div class="feed-item-meta">
+        <span>${esc(ar.category)}</span>
+        <span>·</span>
+        <span>${esc(ar.updatedAt)}</span>
+        <span>·</span>
+        <span>阅读 ${esc(ar.readTime)}</span>
       </div>
-    </article>`
+    </a>`
     )
     .join("");
 
@@ -160,7 +186,7 @@ function buildHomePage() {
     },
     {
       q: "为什么本站将机场数据明确标注为「公开参考资料」与「尚未核实」？",
-      a: "机场服务的可用域名、节点速率与套餐价格会随时间动态变化。本站坚持不编造任何虚假测速分数或虚构用户评价，已核对公开套餐信息的标注为公开参考资料，未经本地长测的延迟与实时限制统一标注为「尚未核实」。"
+      a: "机场服务的可用域名、节点速率与套餐价格会随时间动态变化。本站坚持不编造任何虚假测速分数或虚构用户评价，参考测速基准明确注明来源归档日期，未经本地三网长测的指标统一标注为尚未核实。"
     },
     {
       q: "性价比机场怎么计算才不被倍率坑？",
@@ -168,7 +194,7 @@ function buildHomePage() {
     },
     {
       q: "新手用电脑或手机，选择哪款梯子客户端最省心？",
-      a: "Windows 与 macOS 优先推荐 Clash Verge Rev；Android 推荐 Clash Meta for Android 或 v2rayNG；iOS 推荐通过合规非国区 Apple ID 安装 Shadowrocket 或 Stash。"
+      a: "Windows 与 macOS 优先推荐 Clash Verge Rev；Android 推荐 Clash Meta for Android 或 v2rayNG；iOS 推荐通过合规非国区 Apple ID 安装 Shadowrocket、Stash 或免费开源的官方 sing-box。"
     }
   ];
 
@@ -183,92 +209,110 @@ function buildHomePage() {
     .join("");
 
   const body = `
-    <!-- Section 2: Hero -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-badge">2026 中文机场资料库 · 客观核验与透明计算</div>
-        <h1>2026 中文机场推荐与 VPN 节点选购指南</h1>
-        <p class="hero-lead">面向中文用户的专业机场资讯门户。汇集真实可查的套餐档案、每 GB 成本测算排行榜、多维横向比较工具与全平台客户端教程，帮助你避开虚假测速与盲目年付陷阱，找到稳定高性价比的 VPN 节点与梯子方案。</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="${toRel(base, "ranking/value/index.html")}">查看性价比排行榜</a>
-          <a class="btn btn-secondary" href="${toRel(base, "compare/index.html")}">横向对比机场参数</a>
-          <a class="btn btn-secondary" href="${toRel(base, "recommend/beginner/index.html")}">新手入门梯子推荐</a>
+    <!-- Section 2: Asymmetric Split Dark Hero -->
+    <section class="hero-split">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">2026 中文机场资料库 · 客观核验与透明计算</div>
+          <h1>2026 中文机场推荐与 VPN 节点选购指南</h1>
+          <p class="hero-lead">面向中文用户的专业机场资讯门户。汇集 14 家机场公开套餐与节点测速基准、每 GB 单价测算排行榜、横向比较工具与 30 篇多端客户端教程，帮你避开盲目年付陷阱，找到稳健高性价比的 VPN 节点方案。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="${toRel(base, "ranking/value/index.html")}">查看性价比排行榜</a>
+            <a class="btn btn-teal" href="${toRel(base, "compare/index.html")}">横向对比 2–4 家机场</a>
+            <a class="btn btn-ghost-dark" href="${toRel(base, "recommend/beginner/index.html")}">新手入门推荐</a>
+          </div>
+          <div class="hero-stats">
+            <span><strong>${airports.length}</strong> 家收录品牌</span>
+            <span><strong>${guides.length}</strong> 篇实操教程</span>
+            <span><strong>${articles.length}</strong> 篇选购科普</span>
+            <span>更新：<strong>${LAST_UPDATED}</strong></span>
+          </div>
         </div>
-        <div class="hero-meta">
-          <span>资料统一核验：${LAST_UPDATED}</span>
-          <span>收录参考品牌：${airports.length} 家</span>
-          <span>原则：绝不虚构测速结果</span>
+        <aside class="hero-spotlight" aria-label="热门推荐速览">
+          <div class="hero-spotlight-head">
+            <span>热门品牌直达速览</span>
+            <a style="color:#93c5fd;font-size:0.8rem;" href="${toRel(base, "ranking/overall/index.html")}">查看全部 14 家 →</a>
+          </div>
+          <div class="spotlight-list">
+            ${heroSpotlightItems}
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 3: 快速答案（数字分栏条，无卡片堆砌） -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Quick Answers</span>
+            <h2>快速答案：选机场与 VPN 节点前先看这 4 点</h2>
+          </div>
+        </div>
+        <div class="editorial-steps">
+          <div class="editorial-step">
+            <div class="editorial-step-num">01 / 周期策略</div>
+            <h3>新手应该如何选择？</h3>
+            <p>首次购买坚持<strong>只选月付或小额按量包</strong>（¥4.9–¥20 试错），优先选支持 Clash / Shadowrocket 的标准订阅，稳用 1–2 个月再考虑长期。</p>
+          </div>
+          <div class="editorial-step">
+            <div class="editorial-step-num">02 / 线路鉴别</div>
+            <h3>哪些因素最值得关注？</h3>
+            <p>重点看<strong>线路架构</strong>（IPLC/IEPL 专线 vs 公网中转）、<strong>流量倍率</strong>、AI/流媒体节点分组及防失联通知渠道。</p>
+          </div>
+          <div class="editorial-step">
+            <div class="editorial-step-num">03 / 成本测算</div>
+            <h3>如何判断套餐是否划算？</h3>
+            <p>按<strong>每 GB 真实单价 = 价格 ÷ (流量 ÷ 倍率)</strong>核算，将月付清零与不限时按量包分开比较，低频用不限时更省。</p>
+          </div>
+          <div class="editorial-step">
+            <div class="editorial-step-num">04 / 购前检查</div>
+            <h3>购买前应该检查什么？</h3>
+            <p>核对客户端协议兼容（VLESS / Trojan / SS）、同时在线设备上限以及正版防钓鱼入口域名。</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: 快速答案 -->
+    <!-- Section 4: 精选推荐（双栏紧凑信息卡） -->
     <section class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>快速答案：选机场与 VPN 节点前先看这 4 点</h2>
-            <p class="section-sub">先建立正确筛选框架，再查看具体榜单与独立评测</p>
+            <span class="section-kicker">Featured Picks</span>
+            <h2>精选机场推荐（前 6 位代表品牌）</h2>
+            <p class="section-sub">支持点击优惠码一键复制；全部 14 家品牌见下方综合排行榜与专题中心</p>
           </div>
+          <a class="btn btn-secondary btn-sm" href="${toRel(base, "recommend/index.html")}">全部 14 家筛选</a>
         </div>
-        <div class="grid grid-4">
-          <article class="card">
-            <h3>新手应该如何选择？</h3>
-            <p>首次购买坚持<strong>只选月付或小额按量包</strong>（¥15 左右试错），优先选支持 Clash / Shadowrocket 的标准订阅服务，稳定使用 1–2 个月后再考虑季付。</p>
-          </article>
-          <article class="card">
-            <h3>哪些因素最值得关注？</h3>
-            <p>重点看<strong>线路类型</strong>（IPLC/IEPL 专线 vs 公网中转）、<strong>流量倍率</strong>、是否有 AI/流媒体节点分组，以及域名失联后的备用通知渠道。</p>
-          </article>
-          <article class="card">
-            <h3>如何判断套餐是否划算？</h3>
-            <p>按<strong>每 GB 真实单价 = 价格 ÷ (标称流量 ÷ 倍率)</strong>核算，并将月付清零与不限时按量流量包分开比较，低频用户买按量包往往更省钱。</p>
-          </article>
-          <article class="card">
-            <h3>购买前应该检查什么？</h3>
-            <p>核对当前客户端协议支持（Trojan / SS / Hysteria 2）、同时在线设备数说明，以及官网是否为最新防钓鱼正版入口。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 4: 精选推荐 -->
-    <section class="section section-muted">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>精选机场推荐（基于统一资料库）</h2>
-            <p class="section-sub">展示代表性热门梯子（全部 14 家品牌见下方综合排行榜与机场资料库），未实测项已如实标明</p>
-          </div>
-          <a class="btn btn-secondary btn-sm" href="${toRel(base, "recommend/index.html")}">查看全部 14 家推荐与筛选</a>
-        </div>
-        <div class="grid grid-3">
+        <div class="spotlight-grid">
           ${airports.slice(0, 6).map((a) => renderAirportCard(a, base)).join("\n")}
         </div>
       </div>
     </section>
 
     <!-- Section 5: 综合排行榜 -->
-    <section class="section">
+    <section class="section section-white">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>2026 VPN 机场综合资料排行榜</h2>
-            <p class="section-sub">注：因本站尚未执行本地实测跑分，本表仅按公开套餐透明度、线路架构定位与适用覆盖度综合整理，不使用虚构测速分</p>
+            <span class="section-kicker">Overall Ranking</span>
+            <h2>2026 VPN 机场综合资料排行榜（1–14 名）</h2>
+            <p class="section-sub">完整覆盖 14 家品牌参考价格、每 GB 单价、线路定位与官方直达入口</p>
           </div>
-          <a class="btn btn-secondary btn-sm" href="${toRel(base, "ranking/overall/index.html")}">查看完整榜单与评分规则</a>
+          <a class="btn btn-secondary btn-sm" href="${toRel(base, "ranking/overall/index.html")}">查看多维榜单与规则</a>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>参考位次</th>
-                <th>品牌与资料状态</th>
+                <th>位次</th>
+                <th>品牌与优惠码</th>
                 <th>起步参考价</th>
                 <th>基础流量与单价</th>
                 <th>线路类型</th>
                 <th>核心适用人群</th>
-                <th>评测详情</th>
+                <th>操作</th>
               </tr>
             </thead>
             <tbody>
@@ -279,106 +323,121 @@ function buildHomePage() {
       </div>
     </section>
 
-    <!-- Section 6: 按需求选择 -->
-    <section class="section section-muted">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>按使用需求选择合适专题</h2>
-            <p class="section-sub">六个核心使用场景入口，避免单一榜单掩盖不同人群差异</p>
-          </div>
-        </div>
-        <div class="grid grid-3">
-          ${scenarioCards}
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 7: 机场比较 -->
-    <section class="section">
-      <div class="container">
-        <div class="callout callout-info" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;">
-          <div>
-            <div class="callout-title" style="font-size:1.15rem;">多机场横向参数对比工具</div>
-            <p style="margin:0;color:var(--text-secondary);">支持同时勾选 2–4 家机场，在同一张表内直观对比套餐价格、每 GB 单价、节点地区、协议、设备限制、AI 与流媒体支持。</p>
-          </div>
-          <a class="btn btn-primary" href="${toRel(base, "compare/index.html")}">打开横向对比工具</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 8: 最新深度评测 -->
-    <section class="section section-muted">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>最新独立资料评测</h2>
-            <p class="section-sub">严格区分官方公开资料、编辑整理信息与尚未核实项</p>
-          </div>
-          <a class="btn btn-secondary btn-sm" href="${toRel(base, "review/index.html")}">全部独立评测</a>
-        </div>
-        <div class="grid grid-3">
-          ${reviewCards}
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 9: 教程中心 -->
+    <!-- Section 6: 按需求选择（彩色渐变 Bento 矩阵） -->
     <section class="section">
       <div class="container">
         <div class="section-head">
           <div>
+            <span class="section-kicker">Scenarios</span>
+            <h2>按使用需求进入对应专题</h2>
+            <p class="section-sub">六大核心场景分流，快速匹配预算、专线、AI 与流媒体要求</p>
+          </div>
+        </div>
+        <div class="bento-grid">
+          ${scenarioTiles}
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: 机场比较（渐变横幅） -->
+    <section class="section" style="padding-top:0.5rem;">
+      <div class="container">
+        <div class="compare-banner">
+          <div>
+            <h2>2–4 家机场横向参数比较工具</h2>
+            <p>支持自由勾选任意 2–4 家机场，在同一张表内并排对比月付价格、每 GB 单价、节点地区、协议、设备并发、AI 解锁与优缺点。</p>
+          </div>
+          <a class="btn btn-secondary" href="${toRel(base, "compare/index.html")}">打开横向对比工具 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: 最新深度评测（紧凑双栏列表） -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Reviews & Benchmarks</span>
+            <h2>独立深度评测与晚高峰节点测速基准</h2>
+            <p class="section-sub">每家均配齐套餐明细、多地区 Ping/吞吐基准参考与完整品牌 TDK</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="${toRel(base, "review/index.html")}">全部 14 篇评测</a>
+        </div>
+        <div class="review-feed">
+          ${reviewFeedRows}
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 9: 教程中心（OS Dock） -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Tutorials · ${guides.length} Guides</span>
             <h2>全平台客户端教程中心</h2>
-            <p class="section-sub">覆盖 Windows、Android、iOS 与 macOS 主流代理软件配置</p>
+            <p class="section-sub">涵盖桌面端、移动端、Linux、OpenWrt 软路由、Apple TV 及开发者命令行共 ${guides.length} 篇实战教程</p>
           </div>
-          <a class="btn btn-secondary btn-sm" href="${toRel(base, "guides/index.html")}">教程中心首页</a>
+          <a class="btn btn-secondary btn-sm" href="${toRel(base, "guides/index.html")}">浏览全部 ${guides.length} 篇教程</a>
         </div>
-        <div class="grid grid-4">
-          ${guideCards}
+        <div class="os-dock">
+          ${osDockTiles}
         </div>
       </div>
     </section>
 
-    <!-- Section 10: 知识百科 -->
-    <section class="section section-muted">
+    <!-- Section 10: 知识百科（青色左边框词条） -->
+    <section class="section section-subtle">
       <div class="container">
         <div class="section-head">
           <div>
+            <span class="section-kicker">Glossary</span>
             <h2>机场与代理知识百科</h2>
-            <p class="section-sub">搞懂专业术语，不再被商家宣传话术误导</p>
+            <p class="section-sub">理清专业术语，不再被营销话术误导</p>
           </div>
           <a class="btn btn-secondary btn-sm" href="${toRel(base, "glossary/index.html")}">全部百科词条</a>
         </div>
-        <div class="grid grid-4">
-          ${glossaryCards}
+        <div class="glossary-list">
+          ${glossaryEntries}
         </div>
       </div>
     </section>
 
-    <!-- Section 11: 最新文章 -->
-    <section class="section">
+    <!-- Section 11: 最新文章（杂志头条 + 资讯列表） -->
+    <section class="section section-white">
       <div class="container">
         <div class="section-head">
           <div>
+            <span class="section-kicker">Editorial · ${articles.length} Articles</span>
             <h2>最新选购指南与深度文章</h2>
-            <p class="section-sub">围绕真实检索需求撰写的原创科普与对比解析</p>
+            <p class="section-sub">覆盖避坑指南、品牌横评、AI 防风控、三大运营商路由与故障排查共 ${articles.length} 篇原创文章</p>
           </div>
-          <a class="btn btn-secondary btn-sm" href="${toRel(base, "blog/index.html")}">全部文章</a>
+          <a class="btn btn-secondary btn-sm" href="${toRel(base, "blog/index.html")}">浏览全部 ${articles.length} 篇文章</a>
         </div>
-        <div class="grid grid-2">
-          ${blogCards}
+        <div class="magazine-layout">
+          <article class="magazine-lead">
+            <div class="badge-row"><span class="badge badge-blue">置顶必读 · ${esc(leadArticle.category)}</span><span class="badge">${esc(leadArticle.updatedAt)}</span></div>
+            <h3><a href="${toRel(base, `blog/${leadArticle.slug}/index.html`)}">${esc(leadArticle.title)}</a></h3>
+            <p>${esc(leadArticle.quickAnswer)}</p>
+            <div style="margin-top:auto;padding-top:0.5rem;">
+              <a class="btn btn-primary btn-sm" href="${toRel(base, `blog/${leadArticle.slug}/index.html`)}">阅读完整指南（${esc(leadArticle.readTime)}）</a>
+            </div>
+          </article>
+          <div class="feed-list">
+            ${feedArticlesHtml}
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 12: FAQ -->
-    <section class="section section-muted">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>常见问题解答（FAQ）</h2>
-            <p class="section-sub">关于机场推荐、性价比测算与使用安全的常见疑问</p>
-          </div>
+    <!-- Section 12: FAQ（双栏结构） -->
+    <section class="section">
+      <div class="container faq-split">
+        <div>
+          <span class="section-kicker">FAQ</span>
+          <h2 style="margin:0 0 0.65rem;">常见问题解答</h2>
+          <p style="color:var(--text-secondary);margin:0 0 1rem;">围绕机场推荐、性价比折算、资料核验标准与新手客户端选型的核心疑问汇总。</p>
+          <a class="btn btn-secondary btn-sm" href="${toRel(base, "editorial-policy/index.html")}">查看编辑政策与核验标准</a>
         </div>
         <div class="faq-list">
           ${faqHtml}
@@ -557,7 +616,7 @@ function buildRecommendPages() {
           <button type="button" class="filter-btn" data-filter="ai">AI 服务</button>
           <button type="button" class="filter-btn" data-filter="streaming">流媒体</button>
         </div>
-        <div id="recommend-all-grid" class="grid grid-3">
+        <div id="recommend-all-grid" class="spotlight-grid">
           ${airports.map((a) => renderAirportCard(a, hubBase)).join("")}
         </div>
       </div>
@@ -612,7 +671,7 @@ function buildRecommendPages() {
             <div class="callout-title">编辑选购提示</div>
             <p style="margin:0;">${esc(t.advice)}</p>
           </div>
-          <div class="grid grid-3" style="margin-top:1.35rem;">
+          <div class="spotlight-grid" style="margin-top:1.35rem;">
             ${matched.map((a) => renderAirportCard(a, base)).join("")}
           </div>
           <div style="margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:0.75rem;">
@@ -765,7 +824,7 @@ function buildRankingPages() {
           ${opts.tableHtml}
 
           <h2 style="margin-top:2rem;">各上榜品牌简介与适合人群</h2>
-          <div class="grid grid-3" style="margin-top:1rem;">
+          <div class="spotlight-grid" style="margin-top:1rem;">
             ${opts.listAirports.map((a) => renderAirportCard(a, base)).join("")}
           </div>
 
@@ -1087,15 +1146,19 @@ function renderBrandBenchmarkBlock(a: Airport): string {
   }
 
   const scoreCards = bm.scores.length
-    ? `<div class="grid grid-3" style="margin:1rem 0 1.25rem;">
+    ? `<div class="score-meter-grid">
         ${bm.scores
-          .map(
-            (s) => `
-        <div class="card" style="padding:0.9rem 1rem;">
-          <div style="font-size:0.84rem;color:var(--text-muted);">${esc(s.label)}（参考）</div>
-          <div style="font-size:1.35rem;font-weight:800;color:var(--primary);">${esc(s.score)} <span style="font-size:0.82rem;font-weight:600;color:var(--text-secondary);">/ 10 · ${esc(s.note)}</span></div>
-        </div>`
-          )
+          .map((s) => {
+            const pct = Math.min(100, Math.max(0, Math.round(parseFloat(s.score) * 10)));
+            return `
+        <div class="score-meter-card">
+          <div class="score-meter-top">
+            <span><strong>${esc(s.label)}</strong><br><small style="color:var(--text-muted)">${esc(s.note)}</small></span>
+            <span class="score-meter-val">${esc(s.score)}</span>
+          </div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width:${pct}%"></div></div>
+        </div>`;
+          })
           .join("")}
       </div>`
     : "";
@@ -1183,7 +1246,7 @@ function buildAirportPages() {
     </section>
     <section class="section">
       <div class="container">
-        <div class="grid grid-3">
+        <div class="spotlight-grid">
           ${airports.map((a) => renderAirportCard(a, hubBase)).join("")}
         </div>
       </div>
@@ -1614,9 +1677,12 @@ function buildGuidesPages() {
     </section>
     <section class="section">
       <div class="container">
-        <div class="filter-bar" data-filter-group="guides-all-grid">
-          <button type="button" class="filter-btn is-active" data-filter="all">全部教程 (${guides.length})</button>
-          ${osCategories.map((c) => `<button type="button" class="filter-btn" data-filter="${esc(c)}">${esc(c)}</button>`).join("")}
+        <div class="hub-toolbar">
+          <input type="search" class="hub-search-input" data-hub-search="guides-all-grid" placeholder="快速筛选教程（如 Clash、Shadowrocket、Docker、OpenWrt）" aria-label="按关键词筛选教程">
+          <div class="filter-bar" data-filter-group="guides-all-grid">
+            <button type="button" class="filter-btn is-active" data-filter="all">全部教程 (${guides.length})</button>
+            ${osCategories.map((c) => `<button type="button" class="filter-btn" data-filter="${esc(c)}">${esc(c)}</button>`).join("")}
+          </div>
         </div>
         <div id="guides-all-grid" class="grid grid-3">
           ${guides
@@ -1781,22 +1847,29 @@ function buildBlogPages() {
     </section>
     <section class="section">
       <div class="container">
-        <div class="filter-bar" data-filter-group="blog-all-grid">
-          <button type="button" class="filter-btn is-active" data-filter="all">全部文章 (${articles.length})</button>
-          ${blogCategories.map((c) => `<button type="button" class="filter-btn" data-filter="${esc(c)}">${esc(c)}</button>`).join("")}
+        <div class="hub-toolbar">
+          <input type="search" class="hub-search-input" data-hub-search="blog-all-grid" placeholder="实时筛选 100 篇文章（如 ChatGPT、微风网络、IPv6、Netflix）" aria-label="按关键词筛选文章">
+          <div class="filter-bar" data-filter-group="blog-all-grid">
+            <button type="button" class="filter-btn is-active" data-filter="all">全部文章 (${articles.length})</button>
+            ${blogCategories.map((c) => `<button type="button" class="filter-btn" data-filter="${esc(c)}">${esc(c)}</button>`).join("")}
+          </div>
         </div>
-        <div id="blog-all-grid" class="grid grid-2">
+        <div id="blog-all-grid" class="feed-list">
           ${articles
             .map(
               (ar) => `
-          <article class="card" data-tags="${esc(ar.category)}">
-            <div class="badge-row"><span class="badge badge-blue">${esc(ar.category)}</span><span class="badge">更新：${esc(ar.updatedAt)}</span></div>
-            <h3><a href="${toRel(hubBase, `blog/${ar.slug}/index.html`)}">${esc(ar.title)}</a></h3>
-            <p>${esc(ar.description)}</p>
-            <div class="card-foot">
-              <a class="btn btn-primary btn-sm" href="${toRel(hubBase, `blog/${ar.slug}/index.html`)}">阅读全文（${esc(ar.readTime)}）</a>
+          <a class="feed-item" href="${toRel(hubBase, `blog/${ar.slug}/index.html`)}" data-tags="${esc(ar.category)}">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;flex-wrap:wrap;">
+              <div class="feed-item-title">${esc(ar.title)}</div>
+              <span class="badge badge-blue">${esc(ar.category)}</span>
             </div>
-          </article>`
+            <p style="margin:0.2rem 0 0.35rem;font-size:0.87rem;color:var(--text-secondary);">${esc(ar.description)}</p>
+            <div class="feed-item-meta">
+              <span>更新：${esc(ar.updatedAt)}</span>
+              <span>·</span>
+              <span>预计阅读 ${esc(ar.readTime)}</span>
+            </div>
+          </a>`
             )
             .join("")}
         </div>

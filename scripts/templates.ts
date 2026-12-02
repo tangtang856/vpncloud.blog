@@ -56,46 +56,46 @@ export function formatStatusBadge(status: Airport["testStatus"]): string {
 
 export function renderAirportCard(airport: Airport, base: string): string {
   const firstPlan = airport.plans[0];
-  const priceText = airport.startingPrice
-    ? `¥${airport.startingPrice} 起（${esc(airport.startingCycleLabel)}）`
-    : "尚未核实";
+  const priceMain = airport.startingPrice ? `¥${airport.startingPrice}` : "尚未核实";
   const trafficText = firstPlan ? esc(firstPlan.trafficLabel) : "尚未核实";
   const perGb = firstPlan ? calcEffectivePerGb(firstPlan) : null;
-  const perGbText = perGb !== null ? `约 ¥${perGb.toFixed(3)} / GB` : "尚未核实";
-  const couponBadge = airport.couponCode
-    ? `<span class="badge badge-green">优惠码：${esc(airport.couponCode)}</span>`
+  const perGbText = perGb !== null ? `¥${perGb.toFixed(3)}/GB` : "尚未核实";
+  const couponBtn = airport.couponCode
+    ? `<button type="button" class="coupon-pill" data-copy-coupon="${esc(airport.couponCode)}" title="点击复制优惠码">码: ${esc(airport.couponCode)}</button>`
     : "";
 
   return `
-<article class="card" data-tags="${esc(airport.categories.join(","))}">
-  <div class="badge-row">
-    ${formatStatusBadge(airport.testStatus)}
-    <span class="badge">${esc(airport.lineType)}</span>
-    ${couponBadge}
+<article class="airport-spotlight-card" data-tags="${esc(airport.categories.join(","))}">
+  <div class="airport-card-top">
+    <div>
+      <div class="badge-row">
+        ${formatStatusBadge(airport.testStatus)}
+        <span class="badge">${esc(airport.lineType)}</span>
+        ${couponBtn}
+      </div>
+      <h3><a href="${toRel(base, `review/${airport.slug}/index.html`)}">${esc(airport.name)}</a></h3>
+    </div>
+    <div class="price-tag">
+      <strong>${priceMain}</strong>
+      <span>${esc(airport.startingCycleLabel)}</span>
+    </div>
   </div>
-  <h3><a href="${toRel(base, `review/${airport.slug}/index.html`)}">${esc(airport.name)}</a></h3>
-  <p>${esc(airport.description)}</p>
-  <ul class="spec-list">
-    <li><span>适合人群</span><span>${esc(airport.suitableFor[0] || "尚未核实")}</span></li>
-    <li><span>起步价格</span><span>${priceText}</span></li>
-    <li><span>基础流量</span><span>${trafficText}</span></li>
-    <li><span>参考单价</span><span>${perGbText}</span></li>
-    <li><span>主要协议</span><span>${esc(airport.protocols.join(" / "))}</span></li>
-  </ul>
-  <div class="pros-cons">
-    <div>
-      <strong>主要特点</strong>
-      <span>${esc(airport.advantages[0] || "尚未核实")}</span>
-    </div>
-    <div>
-      <strong>注意事项</strong>
-      <span>${esc(airport.disadvantages[0] || "尚未核实")}</span>
-    </div>
+  <p style="margin:0;color:var(--text-secondary);font-size:0.9rem;">${esc(airport.description)}</p>
+  <div class="metrics-strip">
+    <div><span>基础流量</span><strong>${trafficText}</strong></div>
+    <div><span>参考单价</span><strong>${perGbText}</strong></div>
+    <div><span>并发/协议</span><strong>${esc(airport.protocols[0] || "—")} · ${esc(airport.deviceLimit)}</strong></div>
+  </div>
+  <div class="inline-notes">
+    <div><strong>亮点：</strong>${esc(airport.advantages[0] || "尚未核实")}</div>
+    <div><strong>注意：</strong>${esc(airport.disadvantages[0] || "尚未核实")}</div>
   </div>
   <div class="card-foot">
-    <a class="btn btn-primary btn-sm" href="${esc(airport.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>
-    <a class="btn btn-secondary btn-sm" href="${toRel(base, `review/${airport.slug}/index.html`)}">深度评测</a>
-    <a class="btn btn-secondary btn-sm" href="${toRel(base, `airport/${airport.slug}/index.html`)}">资料卡</a>
+    <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+      <a class="btn btn-primary btn-sm" href="${esc(airport.affiliateUrl)}" target="_blank" rel="noopener noreferrer nofollow">直达官网</a>
+      <a class="btn btn-secondary btn-sm" href="${toRel(base, `review/${airport.slug}/index.html`)}">深度评测</a>
+    </div>
+    <a class="btn btn-secondary btn-sm" href="${toRel(base, `airport/${airport.slug}/index.html`)}">资料档案</a>
   </div>
 </article>`.trim();
 }
@@ -168,19 +168,26 @@ export function renderPageShell(meta: PageMeta, bodyHtml: string): string {
   ${schemaBlocks}
 </head>
 <body>
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span><strong>vpncloud.blog</strong> · 2026 中文机场评测、每 GB 透明计算与全平台客户端教程</span>
+      <span>更新日期：${esc(meta.updatedAt || LAST_UPDATED)} · 14 家品牌 · 30 篇教程 · 100 篇文章</span>
+    </div>
+  </div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-logo" href="${toRel(base, "index.html")}">
         <span class="brand-mark" aria-hidden="true">VC</span>
         <span>vpncloud.blog</span>
-        <span class="brand-tag">中文机场资讯</span>
+        <span class="brand-tag">数据核验站</span>
       </a>
       <nav class="main-nav" aria-label="主导航">
         ${navHtml}
       </nav>
       <div class="header-actions">
-        <button type="button" class="btn-icon" data-open-search aria-label="站内搜索">
-          <span>搜索</span>
+        <button type="button" class="btn-search-pill" data-open-search aria-label="站内搜索">
+          <span>搜索全站</span>
+          <span class="kbd-hint">Ctrl+K</span>
         </button>
         <button type="button" id="mobile-menu-toggle" class="btn-icon mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="展开导航菜单">
           <span>菜单</span>
@@ -257,6 +264,7 @@ export function renderPageShell(meta: PageMeta, bodyHtml: string): string {
     </div>
   </div>
 
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
   <script src="${toRel(base, "js/search-index.js")}"></script>
   <script src="${toRel(base, "js/main.js")}"></script>
   ${extraScripts}

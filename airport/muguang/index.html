@@ -24,19 +24,26 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://vpncloud.blog/"},{"@type":"ListItem","position":2,"name":"机场资料库","item":"https://vpncloud.blog/airport/"},{"@type":"ListItem","position":3,"name":"暮光网络","item":"https://vpncloud.blog/airport/muguang/"}]}</script>
 </head>
 <body>
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span><strong>vpncloud.blog</strong> · 2026 中文机场评测、每 GB 透明计算与全平台客户端教程</span>
+      <span>更新日期：2026-12-02 · 14 家品牌 · 30 篇教程 · 100 篇文章</span>
+    </div>
+  </div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-logo" href="../../index.html">
         <span class="brand-mark" aria-hidden="true">VC</span>
         <span>vpncloud.blog</span>
-        <span class="brand-tag">中文机场资讯</span>
+        <span class="brand-tag">数据核验站</span>
       </a>
       <nav class="main-nav" aria-label="主导航">
         <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html" aria-current="page">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html">使用教程</a><a href="../../blog/index.html">博客文章</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="btn-icon" data-open-search aria-label="站内搜索">
-          <span>搜索</span>
+        <button type="button" class="btn-search-pill" data-open-search aria-label="站内搜索">
+          <span>搜索全站</span>
+          <span class="kbd-hint">Ctrl+K</span>
         </button>
         <button type="button" id="mobile-menu-toggle" class="btn-icon mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="展开导航菜单">
           <span>菜单</span>
@@ -134,27 +141,42 @@
       <div class="callout-title">测速数据口径声明</div>
       <p style="margin:0;">以下节点延迟、抖动、晚高峰丢包率、峰值吞吐及维度评分引用自参考站（jiediantuijian.shop）2026-11-26 晚高峰 20:30–22:30 千兆对称宽带抽测归档数据，非 vpncloud.blog 本站本地实测，仅供选型参考。</p>
     </div>
-    <div class="grid grid-3" style="margin:1rem 0 1.25rem;">
+    <div class="score-meter-grid">
         
-        <div class="card" style="padding:0.9rem 1rem;">
-          <div style="font-size:0.84rem;color:var(--text-muted);">晚高峰稳定性（参考）</div>
-          <div style="font-size:1.35rem;font-weight:800;color:var(--primary);">9.3 <span style="font-size:0.82rem;font-weight:600;color:var(--text-secondary);">/ 10 · 丢包率极低</span></div>
+        <div class="score-meter-card">
+          <div class="score-meter-top">
+            <span><strong>晚高峰稳定性</strong><br><small style="color:var(--text-muted)">丢包率极低</small></span>
+            <span class="score-meter-val">9.3</span>
+          </div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width:93%"></div></div>
         </div>
-        <div class="card" style="padding:0.9rem 1rem;">
-          <div style="font-size:0.84rem;color:var(--text-muted);">带宽下行速率（参考）</div>
-          <div style="font-size:1.35rem;font-weight:800;color:var(--primary);">9.4 <span style="font-size:0.82rem;font-weight:600;color:var(--text-secondary);">/ 10 · 4K极速秒开</span></div>
+        <div class="score-meter-card">
+          <div class="score-meter-top">
+            <span><strong>带宽下行速率</strong><br><small style="color:var(--text-muted)">4K极速秒开</small></span>
+            <span class="score-meter-val">9.4</span>
+          </div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width:94%"></div></div>
         </div>
-        <div class="card" style="padding:0.9rem 1rem;">
-          <div style="font-size:0.84rem;color:var(--text-muted);">性价比与单价（参考）</div>
-          <div style="font-size:1.35rem;font-weight:800;color:var(--primary);">9.4 <span style="font-size:0.82rem;font-weight:600;color:var(--text-secondary);">/ 10 · 流量倍率折算</span></div>
+        <div class="score-meter-card">
+          <div class="score-meter-top">
+            <span><strong>性价比与单价</strong><br><small style="color:var(--text-muted)">流量倍率折算</small></span>
+            <span class="score-meter-val">9.4</span>
+          </div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width:94%"></div></div>
         </div>
-        <div class="card" style="padding:0.9rem 1rem;">
-          <div style="font-size:0.84rem;color:var(--text-muted);">流媒体与AI解锁（参考）</div>
-          <div style="font-size:1.35rem;font-weight:800;color:var(--primary);">9.1 <span style="font-size:0.82rem;font-weight:600;color:var(--text-secondary);">/ 10 · 双ISP原生支持</span></div>
+        <div class="score-meter-card">
+          <div class="score-meter-top">
+            <span><strong>流媒体与AI解锁</strong><br><small style="color:var(--text-muted)">双ISP原生支持</small></span>
+            <span class="score-meter-val">9.1</span>
+          </div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width:91%"></div></div>
         </div>
-        <div class="card" style="padding:0.9rem 1rem;">
-          <div style="font-size:0.84rem;color:var(--text-muted);">工单售后时效（参考）</div>
-          <div style="font-size:1.35rem;font-weight:800;color:var(--primary);">8.9 <span style="font-size:0.82rem;font-weight:600;color:var(--text-secondary);">/ 10 · 响应及时率</span></div>
+        <div class="score-meter-card">
+          <div class="score-meter-top">
+            <span><strong>工单售后时效</strong><br><small style="color:var(--text-muted)">响应及时率</small></span>
+            <span class="score-meter-val">8.9</span>
+          </div>
+          <div class="score-bar-track"><div class="score-bar-fill" style="width:89%"></div></div>
         </div>
       </div>
     <div class="table-wrap">
@@ -289,6 +311,7 @@
     </div>
   </div>
 
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
   <script src="../../js/search-index.js"></script>
   <script src="../../js/main.js"></script>
   

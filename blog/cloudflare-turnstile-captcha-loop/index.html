@@ -25,19 +25,26 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"访问海外网站频繁触发人机验证（Captcha）的原因与缓解","description":"解释 Cloudflare Turnstile 验证打转或无法通过的网络原因，提供节点切换、IPv6 关闭与浏览器检查方案。","datePublished":"2026-11-29","dateModified":"2026-12-02","author":{"@type":"Organization","name":"vpncloud.blog"},"publisher":{"@type":"Organization","name":"vpncloud.blog"}}</script>
 </head>
 <body>
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span><strong>vpncloud.blog</strong> · 2026 中文机场评测、每 GB 透明计算与全平台客户端教程</span>
+      <span>更新日期：2026-12-02 · 14 家品牌 · 30 篇教程 · 100 篇文章</span>
+    </div>
+  </div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand-logo" href="../../index.html">
         <span class="brand-mark" aria-hidden="true">VC</span>
         <span>vpncloud.blog</span>
-        <span class="brand-tag">中文机场资讯</span>
+        <span class="brand-tag">数据核验站</span>
       </a>
       <nav class="main-nav" aria-label="主导航">
         <a href="../../index.html">首页</a><a href="../../recommend/index.html">机场推荐</a><a href="../../ranking/index.html">机场排行</a><a href="../../review/index.html">机场评测</a><a href="../../compare/index.html">机场对比</a><a href="../../guides/index.html">使用教程</a><a href="../../blog/index.html" aria-current="page">博客文章</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="btn-icon" data-open-search aria-label="站内搜索">
-          <span>搜索</span>
+        <button type="button" class="btn-search-pill" data-open-search aria-label="站内搜索">
+          <span>搜索全站</span>
+          <span class="kbd-hint">Ctrl+K</span>
         </button>
         <button type="button" id="mobile-menu-toggle" class="btn-icon mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="展开导航菜单">
           <span>菜单</span>
@@ -174,6 +181,7 @@
     </div>
   </div>
 
+  <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
   <script src="../../js/search-index.js"></script>
   <script src="../../js/main.js"></script>
   
